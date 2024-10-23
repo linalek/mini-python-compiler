@@ -1,9 +1,9 @@
-# [Project Name] Compiler
+# Mini Python Compiler
 
 
     How to Use the Template:
 
-    1. Replace [Project Name] with your compiler's name.
+    1. Replace Mini Python with your compiler's name.
     1. Fill in placeholders like [language], [tool version], and other details specific to your project.
     1. You can expand on the sections, such as providing detailed usage instructions or more examples.
 
@@ -26,16 +26,16 @@
 
 ## Introduction
 
-The **[Project Name] Compiler** is a [insert language(s)] compiler designed to [brief description of the compiler's purpose]. It translates [language name] source code into [output (e.g., machine code, bytecode, intermediate representation)] and includes optimizations for [specific features or targets].
+The **Mini Python Compiler** is a Java compiler designed to write the lexical and syntactic analyzers, and implement the construction of the abstract tree. It translates Python fragement source code into abstract tree and includes optimizations for [specific features or targets].
 
 ### Team
 
-- Willie Dietrich
-- Geoffrey Streich
-- Casey Cronin
-- Wilson Rogahn DVM
+- Lucine GIRAUD
+- Lina LEKBOURI
+- Julien MARLAND
+- Hugo WERCK
 
-### Why use [Project Name]?
+### Why use Mini Python?
 
 - Fast and efficient compilation
 - Support for [languages or standards]
@@ -43,7 +43,7 @@ The **[Project Name] Compiler** is a [insert language(s)] compiler designed to [
 
 ## Features
 
-- **Cross-platform:** Runs on [list of supported platforms]
+- **Cross-platform:** Runs on Linux, MacOs, Windows
 - **Optimization:** Implements advanced optimizations like [list of optimizations: e.g., constant folding, dead code elimination]
 - **Error Reporting:** Detailed syntax and semantic error messages
 - **[Other features]**
@@ -65,7 +65,7 @@ $ sudo apt-get install [required-dependencies]
 Clone the repository and install any required dependencies:
 
 ```bash
-$ git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/compil/[project-name].git
+$ git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/compil/pcl-grp28.git
 $ cd [project-name]
 $ ./configure
 $ make
@@ -76,7 +76,7 @@ $ sudo make install
 
 ### Basic Command
 
-To compile a [language] source file:
+To compile a Mini Python source file:
 
 ```bash
 $ [project-name] [options] [source-file]
@@ -105,7 +105,7 @@ $ [project-name] --debug example.lang
 
 ## Examples
 
-Here are some sample programs you can compile using [Project Name]:
+Here are some sample programs you can compile using Mini Python:
 
 1. **Hello World:**
 
