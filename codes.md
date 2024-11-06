@@ -29,18 +29,6 @@
     code 9 : >
     code 10 : !=
     code 11 : ==
-p:  
-    code 1 : +
-    code 2 : -
-    code 3 : *
-    code 4 : //
-    code 5 : %
-    code 6 : <=
-    code 7 : >=
-    code 8 : <
-    code 9 : >
-    code 10 : !=
-    code 11 : ==
 
     code 30 : and
     code 31 : or
