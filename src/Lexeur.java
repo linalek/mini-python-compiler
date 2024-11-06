@@ -42,7 +42,7 @@ public class Lexeur {
             else if (getChar() == '"') {
                 readString();
             }
-            else if (isInOp(String.valueOf(getChar()))) {
+            else if (isBinOp(String.valueOf(getChar()))) {
                 readBinop();
             }
             else{
@@ -102,8 +102,8 @@ public class Lexeur {
             }
         }
 
-        //ne peuvent suivre un entier que les caractères : "+-*/%<>!= \n"
-        String nextPossible = "+-*/%<>!= \n)],";
+        //ne peuvent suivre un entier que les caractères : "+-*/%<>!= \n([]),:"
+        String nextPossible = "+-*/%<>!= \n([]),:";
         if (!(nextPossible.contains(String.valueOf(getChar())))){
             throw new LexicalException("caractère après entier impossible : " + this.text.charAt(this.position-1) + getChar());
         }
@@ -137,7 +137,7 @@ public class Lexeur {
             char nextChar = getChar();
             String possibleTwoCharOp = binop + nextChar;
 
-            if (isInOp(possibleTwoCharOp)) {
+            if (isBinOp(possibleTwoCharOp)) {
                 binop = possibleTwoCharOp; 
                 this.position++;  
             }
@@ -151,7 +151,7 @@ public class Lexeur {
         }
     }
 
-    public boolean isInOp(String s) {
+    public boolean isBinOp(String s) {
         for (String op : Op) {
             if (op.equals(s)) {
                 return true;
@@ -166,18 +166,19 @@ public class Lexeur {
 
     private void readIdentifier() {
         String value = "";
-        String nextPossible = "+-*/%<>!= \n)],";
+        String nextPossible = "+-*/%<>!= \n([]),:";
         while (this.position < this.length && !(nextPossible.contains(String.valueOf(getChar())))){
             value += getChar();
             this.position++;
         }
         int code=isThatAKeyword(value);
 
-        if (code>=20) {
-            tokens.add(new Keyword(value, code));
-        }
-        else if (code==30 || code==31) {
+        
+        if (code==30 || code==31) {
             tokens.add(new Binop(value, code));
+        }
+        else if (code>=20) {
+            tokens.add(new Keyword(value, code));
         }
         else {
             tokens.add(new Ident(value,41));

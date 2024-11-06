@@ -23,10 +23,10 @@ public class Main {
         Lexeur lexeur = new Lexeur(readFile("src/test/test1.txt"));
         try{
             lexeur.analyze();
+            printTokens(lexeur.tokens);
         } catch (LexicalException e) {
             System.err.println("Erreur lexicale : " + e.getMessage());
         }
-        printTokens(lexeur.tokens);
     }
 
     public static void printTokens(ArrayList<Token> tokens){
