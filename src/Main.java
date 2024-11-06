@@ -19,7 +19,6 @@ public class Main {
 
     //classe pour faire des tests pour l'instant
     public static void main(String[] args) {
-        System.out.println(readFile("src/test/test1.txt"));
         Lexeur lexeur = new Lexeur(readFile("src/test/test1.txt"));
         try{
             lexeur.analyze();

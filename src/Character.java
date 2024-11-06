@@ -4,4 +4,5 @@ public class Character extends Token {
     public Character(String value, int code){
         super(value, code);
     }
+
 }

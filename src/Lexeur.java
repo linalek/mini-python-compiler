@@ -4,10 +4,11 @@ import java.util.Arrays;
 public class Lexeur {
     private String text;
     private int length;
-    private int position;
+    private int position; //indice du caractère en cours de lecture
     private ArrayList<Integer> listofindentation; // liste des longeurs d'indentations
-    public ArrayList<Token> tokens;
-    private String[] Op;
+    public ArrayList<Token> tokens; //ce qui nous interresse à la fin
+    private String[] symbols_binop;
+    private String[] symbols_characters;
     private ArrayList<String> listofkeywords;
 
     public Lexeur(String text) {
@@ -17,9 +18,10 @@ public class Lexeur {
         listofindentation = new ArrayList<>();
         listofindentation.add(0);
         listofkeywords = new ArrayList<>();
-        listofkeywords.addAll(Arrays.asList("NEWLINE", "BEGIN", "END" , "if" , "then" , "else" , "for" , "in" , "return" , "def" , "and" , "or" , "True" , "False" , "None" , "print" , "not"));
+        listofkeywords.addAll(Arrays.asList("NEWLINE", "BEGIN", "END", "if" , "then" , "else" , "for" , "in" , "return" , "def" , "and" , "or" , "True" , "False" , "None" , "print" , "not", "EOF"));
         tokens = new ArrayList<Token>();
-        Op = new String[]{"+", "*", "-", "//", "%", "<=", ">=", "<", ">", "!=", "=="};
+        symbols_binop = new String[]{"+", "-", "*", "//", "%", "<=", ">=", "<", ">", "!=", "=="};
+        symbols_characters = new String[]{"(", ")", "[", "]", ",", ":"}; //le = est lu avec les binop
     }
 
     public void analyze() throws LexicalException {
@@ -42,13 +44,17 @@ public class Lexeur {
             else if (getChar() == '"') {
                 readString();
             }
-            else if (isBinOp(String.valueOf(getChar()))) {
+            else if (canBeBinOp(getChar())) {
                 readBinop();
+            } 
+            else if (isSimpleChar(getChar())){
+                readSimpleCharacter();
             }
             else{
-                this.position++;
+                throw new LexicalException("Caractère non reconnu : " + getChar());
             }
         }
+        readEndOfFile();
     }
 
     private boolean isLetter(char c) { // vérifie si le caractère est une lettre majuscule ou minuscule
@@ -59,9 +65,34 @@ public class Lexeur {
         return c >= '0' && c <= '9';
     }
 
+    private boolean isSimpleChar(char c) { //vérifie si le caractère
+        String s = "()[],:";
+        return s.contains(String.valueOf(c));
+    }
+
+    public boolean canBeBinOp(char c) {//vérifie si le caractère est une opération binaire
+        String s = "+-*/%<>!=";
+        return s.contains(String.valueOf(c));
+    }
+
+    private int isThatAKeyword(String keyword){ // retourne 19 si ce n'est pas un keyword et le code du keyword si s'en est un
+        return listofkeywords.indexOf(keyword)+20; 
+    }
+
+    private int getOpCode(String operator) {
+        int index = Arrays.asList(symbols_binop).indexOf(operator);
+        return index != -1 ? index + 1 : -1;
+    }
+
+    private int getCharCode(char character) {
+        int index = Arrays.asList(symbols_characters).indexOf(String.valueOf(character));
+        return index != -1 ? index + 44 : -1;
+    }
+
     private char getChar(){ //donne le caractère en cours de lecture
         return this.text.charAt(this.position);
     }
+
 
     private void readNewLine() { // gère l'indentation et ajoute les tokens NEWLINE BEGIN et END
         this.tokens.add(new Keyword("NEWLINE", 20)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
@@ -137,9 +168,11 @@ public class Lexeur {
             char nextChar = getChar();
             String possibleTwoCharOp = binop + nextChar;
 
-            if (isBinOp(possibleTwoCharOp)) {
-                binop = possibleTwoCharOp; 
-                this.position++;  
+            for (String op: symbols_binop){
+                if (possibleTwoCharOp.equals(op)){
+                    binop = possibleTwoCharOp;
+                    this.position++;
+                }
             }
         }
         
@@ -147,21 +180,11 @@ public class Lexeur {
         if (code != -1) {
             tokens.add(new Binop(binop, code)); 
         } else {
+            if (binop == "="){
+                tokens.add(new Character("=",50));
+            }
             throw new LexicalException("Opérateur non reconnu : " + binop);
         }
-    }
-
-    public boolean isBinOp(String s) {
-        for (String op : Op) {
-            if (op.equals(s)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private int isThatAKeyword(String keyword){
-        return listofkeywords.indexOf(keyword)+20; // retourne 19 si ce n'est pas un keyword et le code du keyword si s'en est un
     }
 
     private void readIdentifier() {
@@ -174,10 +197,10 @@ public class Lexeur {
         int code=isThatAKeyword(value);
 
         
-        if (code==30 || code==31) {
+        if (code==30 || code==31) { //or ou and
             tokens.add(new Binop(value, code));
         }
-        else if (code>=20) {
+        else if (code>=20) { //si c'est un keyword
             tokens.add(new Keyword(value, code));
         }
         else {
@@ -186,8 +209,17 @@ public class Lexeur {
 
     }
 
-    int getOpCode(String operator) {
-        int index = Arrays.asList(Op).indexOf(operator);
-        return index != -1 ? index + 1 : -1;
+    private void readSimpleCharacter(){
+        char character = getChar();
+        Integer code = getCharCode(character);
+        tokens.add(new Character(String.valueOf(character), code)); 
+        this.position++;
+    }
+
+    private void readEndOfFile(){
+        for (int i = 0; i < listofindentation.size()-1;i++){ //si il reste des begin non fermé
+            tokens.add(new Keyword("END", 22));
+        } 
+        tokens.add(new Keyword("EOF", 38));  //on finit par EOF
     }
 }
