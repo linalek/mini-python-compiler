@@ -19,7 +19,7 @@ public class Main {
 
     //classe pour faire des tests pour l'instant
     public static void main(String[] args) {
-        Lexeur lexeur = new Lexeur(readFile("src/test/test1.txt"));
+        Lexeur lexeur = new Lexeur(readFile("src/test/test0.txt"));
         try{
             lexeur.analyze();
             printTokens(lexeur.tokens);

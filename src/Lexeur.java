@@ -98,7 +98,7 @@ public class Lexeur {
         this.tokens.add(new Keyword("NEWLINE", 20)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
         this.position++;    
         int i = 0;
-        while (getChar() == ' ') {
+        while (this.position < this.length && getChar() == ' ') {
             i++;
             this.position++;
         }
@@ -115,9 +115,8 @@ public class Lexeur {
     }
 
     private void readComment(){  //gère la lecture des commentaires
-        this.position ++;
-
-        while (getChar() != '\n'){
+        this.position++;
+        while (this.position < this.length && getChar() != '\n') {
             this.position++;
         }
     }
