@@ -167,7 +167,6 @@ public class Lexeur {
         if (this.position < this.length) {
             char nextChar = getChar();
             String possibleTwoCharOp = binop + nextChar;
-
             for (String op: symbols_binop){
                 if (possibleTwoCharOp.equals(op)){
                     binop = possibleTwoCharOp;
@@ -180,10 +179,12 @@ public class Lexeur {
         if (code != -1) {
             tokens.add(new Binop(binop, code)); 
         } else {
-            if (binop == "="){
+            if (binop.equals("=")){
                 tokens.add(new Character("=",50));
             }
-            throw new LexicalException("Opérateur non reconnu : " + binop);
+            else {
+                throw new LexicalException("Opérateur non reconnu : " + binop);
+            }
         }
     }
 
@@ -220,6 +221,6 @@ public class Lexeur {
         for (int i = 0; i < listofindentation.size()-1;i++){ //si il reste des begin non fermé
             tokens.add(new Keyword("END", 22));
         } 
-        tokens.add(new Keyword("EOF", 38));  //on finit par EOF
+        tokens.add(new Keyword("EOF", 37));  //on finit par EOF
     }
 }
