@@ -144,7 +144,7 @@ public class Lexeur {
         }
         
         Integer code = getOpCode(binop);
-        if (code != null) {
+        if (code != -1) {
             tokens.add(new Binop(binop, code)); 
         } else {
             throw new LexicalException("Opérateur non reconnu : " + binop);
