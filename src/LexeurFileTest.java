@@ -1,0 +1,115 @@
+import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.io.IOException;
+
+public class LexeurFileTest {
+
+    private static String readFile(String name) {
+        try {
+            return new String(Files.readAllBytes(Paths.get(name)));
+        } catch (IOException e) {
+            System.err.println("Erreur lors de la lecture du fichier : " + e.getMessage());
+            return null;
+        }
+    }
+
+    private static void assertTokens(ArrayList<Token> tokens, String[] expectedValues, int[] expectedCodes) {
+        System.out.println("tokens size : " + tokens.size());
+        System.out.println("expected values length : " + expectedValues.length);
+    
+        // Afficher les tokens générés
+        System.out.println("tokens :");
+        for (Token token : tokens) {
+            System.out.println("Token: " + token.getValue() + ", Code: " + token.getCode());
+        }
+    
+        // Afficher les valeurs attendues
+        System.out.println("expected values :");
+        for (int i = 0; i < expectedValues.length; i++) {
+            System.out.println("Expected Value: " + expectedValues[i] + ", Expected Code: " + expectedCodes[i]);
+        }
+    
+        if (tokens.size() != expectedValues.length) {
+            System.err.println("Erreur : Nombre de tokens incorrect");
+            return;
+        }
+        for (int i = 0; i < expectedValues.length; i++) {
+            if (!tokens.get(i).getValue().equals(expectedValues[i])) {
+                System.err.println("Erreur : Valeur de token incorrecte à l'index " + i);
+                System.err.println("Expected: " + expectedValues[i] + ", Actual: " + tokens.get(i).getValue());
+                return;
+            }
+            if (tokens.get(i).getCode() != expectedCodes[i]) {
+                System.err.println("Erreur : Code de token incorrect à l'index " + i);
+                System.err.println("Expected: " + expectedCodes[i] + ", Actual: " + tokens.get(i).getCode());
+                return;
+            }
+        }
+        System.out.println("Test réussi pour le fichier.");
+    }
+ 
+    public static void testFile(String filePath, String[] expectedValues, int[] expectedCodes) {
+        String input = readFile(filePath);
+        if (input == null) {
+            return;
+        }
+        Lexeur lexeur = new Lexeur(input);
+        try {
+            lexeur.analyze();
+            ArrayList<Token> tokens = lexeur.tokens;
+            assertTokens(tokens, expectedValues, expectedCodes);
+        } catch (LexicalException e) {
+            System.err.println("LexicalException was thrown: " + e.getMessage());
+        }
+    }
+
+    // Valeurs attendues pour test0.txt
+    private static final String[] expectedOutput1Values = {
+        "test", "NEWLINE", "test", "NEWLINE", "85", "7", "*", "6", "a", "0", "1", "+", "10", "j45", "NEWLINE", "test", "yolo", "EOF"
+    };
+    private static final int[] expectedOutput1Codes = {
+        41, 20, 41, 20, 42, 42, 2, 42, 41, 42, 42, 1, 42, 41, 20, 41, 43, 37
+    };
+
+    // Valeurs attendues pour test1.txt
+    private static final String[] expectedOutput2Values = {
+        "10", "*", "(", "5", "+", "3", ")", "NEWLINE", "x", "=", "ceci est un test", "NEWLINE", "y", "=", "None", "NEWLINE"
+    };
+    private static final int[] expectedOutput2Codes = {
+        42, 2, 44, 42, 1, 42, 45, 3, 42, 4, 42, 20, 41, 7, 43, 20, 41, 7, 34, 20
+    };
+
+    // Valeurs attendues pour test2.txt
+    private static final String[] expectedOutput3Values = {
+        "if", "x", ">", "10", ":", "NEWLINE", "BEGIN", "y", "=", "x", "NEWLINE", "END", "else", ":", "NEWLINE", "BEGIN", "y", "=", "-", "x", "NEWLINE", "END"
+    };
+    private static final int[] expectedOutput3Codes = {
+        23, 41, 6, 42, 46, 20, 21, 41, 7, 41, 20, 22, 25, 46, 20, 21, 41, 7, 3, 41, 20, 22
+    };
+
+    // Valeurs attendues pour test3.txt
+    private static final String[] expectedOutput4Values = {
+        "for", "i", "in", "range", "(", "5", ")", ":", "NEWLINE", "BEGIN", "print", "(", "i", ")", "NEWLINE", "END"
+    };
+    private static final int[] expectedOutput4Codes = {
+        26, 41, 27, 41, 44, 42, 45, 46, 20, 21, 35, 44, 41, 45, 20, 22
+    };
+
+    // Valeurs attendues pour test4.txt
+    private static final String[] expectedOutput5Values = {
+        "def", "add", "(", "a", ",", "b", ")", ":", "NEWLINE", "BEGIN", "return", "a", "+", "b", "NEWLINE", "END", "result", "=", "add", "(", "3", ",", "4", ")", "NEWLINE"
+    };
+    private static final int[] expectedOutput5Codes = {
+        29, 41, 44, 41, 46, 41, 45, 46, 20, 21, 28, 41, 1, 41, 20, 22, 41, 7, 41, 44, 42, 46, 42, 45, 20
+    };
+
+    public static void main(String[] args) {
+        testFile("src/test/test0.txt", expectedOutput1Values, expectedOutput1Codes);
+        testFile("src/test/test1.txt", expectedOutput2Values, expectedOutput2Codes);
+        testFile("src/test/test2.txt", expectedOutput3Values, expectedOutput3Codes);
+        testFile("src/test/test3.txt", expectedOutput4Values, expectedOutput4Codes);
+        testFile("src/test/test4.txt", expectedOutput5Values, expectedOutput5Codes);
+    }
+}
+
