@@ -10,6 +10,7 @@ public class Lexeur {
     private String[] symbols_binop;
     private String[] symbols_characters;
     private ArrayList<String> listofkeywords;
+    private int maxLengthIdentifier = 40;
 
     public Lexeur(String text) {
         this.text = text;
@@ -187,12 +188,17 @@ public class Lexeur {
         }
     }
 
-    private void readIdentifier() {
+    private void readIdentifier() throws LexicalException {
+        int i = 0;
         String value = "";
         String nextPossible = "+-*/%<>!= \n([]),:";
-        while (this.position < this.length && !(nextPossible.contains(String.valueOf(getChar())))){
+        while (this.position < this.length && !(nextPossible.contains(String.valueOf(getChar()))) && i<maxLengthIdentifier){
             value += getChar();
             this.position++;
+            i++;
+        }
+        if (i>=maxLengthIdentifier){
+            throw new LexicalException("Identificateur trop long : " + value);
         }
         int code=isThatAKeyword(value);
 
