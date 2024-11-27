@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.io.IOException;
 
-public class LexeurFileTest {
+public class TestLexeur {
 
     private static String readFile(String name) {
         try {
@@ -104,7 +104,7 @@ public class LexeurFileTest {
         29, 41, 44, 41, 48, 41, 45, 49, 20, 21, 28, 41, 1, 41, 20, 22, 41, 50, 41, 44, 42, 48, 42, 45, 37
     };
 
-    public static void main(String[] args) {
+    public static void testLexeurFiles() {
         testFile("src/test/test0.txt", expectedOutput1Values, expectedOutput1Codes);
         testFile("src/test/test1.txt", expectedOutput2Values, expectedOutput2Codes);
         testFile("src/test/test2.txt", expectedOutput3Values, expectedOutput3Codes);
