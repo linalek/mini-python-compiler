@@ -1,4 +1,5 @@
-abstract class Token {
+package terminaux;
+public abstract class Token {
     protected String value;
     protected int code;
 

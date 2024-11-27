@@ -3,6 +3,8 @@ import java.nio.file.Paths;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import terminaux.Token;
+
 public class Main {
 
     //fonction pour lire un fichier et retourner une chaine de caractère
@@ -30,7 +32,7 @@ public class Main {
 
     public static void printTokens(ArrayList<Token> tokens){
         for (Token token : tokens){
-            System.out.println(token.getClass().getName() + " : " + token.value);
+            System.out.println(token.getClass().getName() + " : " + token.getValue());
         }
     }
 }

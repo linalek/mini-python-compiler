@@ -1,3 +1,4 @@
+package terminaux;
 public class Ident extends Token {
     private static int number = 0;
     

@@ -1,3 +1,4 @@
+package terminaux;
 public class Integ extends Token {
     private int number;
     

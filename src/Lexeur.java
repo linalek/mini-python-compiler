@@ -1,6 +1,14 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import terminaux.Binop;
+import terminaux.Character;
+import terminaux.Ident;
+import terminaux.Integ;
+import terminaux.Keyword;
+import terminaux.Str;
+import terminaux.Token;
+
 public class Lexeur {
     private String text;
     private int length;

@@ -1,3 +1,4 @@
+package terminaux;
 public class Character extends Token {
     
     // Listes des caractères : ()[],=:
