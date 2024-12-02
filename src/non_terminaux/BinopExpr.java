@@ -24,4 +24,14 @@ public class BinopExpr {
     public void setExprBis(ExprBis exprBis) {
         this.exprBis = exprBis;
     }
+
+    public Binop getBinop() {
+        return binop;
+    }
+    public Expr getExpr() {
+        return expr;
+    }
+    public ExprBis getExprBis() {
+        return exprBis;
+    }
 }

@@ -18,4 +18,11 @@ public class Affectation {
     public void setExpr(Expr expr){
         this.expr = expr;
     }
+
+    public Ident getIdent(){
+        return this.ident;
+    }
+    public Expr getExpr(){
+        return this.expr;
+    }
 }

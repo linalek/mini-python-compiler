@@ -15,4 +15,8 @@ public class IsThereElse implements CanBeEmpty{
     public Boolean isItEmpty() {
         return suite == null;
     }
+
+    public Suite getSuite() {
+        return suite;
+    }
 }

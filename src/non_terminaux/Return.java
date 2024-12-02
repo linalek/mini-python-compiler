@@ -11,4 +11,7 @@ public class Return {
         this.expr = expr;
     }
 
+    public Expr getExpr(){
+        return this.expr;
+    }
 }

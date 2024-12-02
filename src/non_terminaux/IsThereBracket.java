@@ -22,4 +22,11 @@ public class IsThereBracket implements CanBeEmpty{
     public Boolean isItEmpty() {
         return expr1 == null || expr2 == null;
     }
+
+    public Expr getExpr1() {
+        return expr1;
+    }
+    public Expr getExpr2() {
+        return expr2;
+    }
 }

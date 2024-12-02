@@ -16,4 +16,11 @@ public class SimpleExprParanthesis {
     public void setExprBis(ExprBis exprBis) {
         this.exprBis = exprBis;
     }
+
+    public Expr getExpr() {
+        return this.expr;
+    }
+    public ExprBis getExprBis() {
+        return this.exprBis;
+    }
 }

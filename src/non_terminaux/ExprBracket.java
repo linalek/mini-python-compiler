@@ -18,5 +18,15 @@ public class ExprBracket {
     public void setExprBis(ExprBis exprBis) {
         this.exprBis = exprBis;
     }
+
+    public ArrayList<Expr> getExpr() {
+        return expr;
+    }
+    public Expr getExpr(int i) {
+        return expr.get(i);
+    }
+    public ExprBis getExprBis() {
+        return exprBis;
+    }
 }
 

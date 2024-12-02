@@ -26,4 +26,17 @@ public class Def {
     public void addParam(Ident ident) {
         this.params.add(ident);
     }
+
+    public Ident getIdent() {
+        return this.ident;
+    }
+    public ArrayList<Ident> getParams() {
+        return this.params;
+    }
+    public Ident getParam(int i) {
+        return this.params.get(i);
+    }
+    public Suite getSuite() {
+        return this.suite;
+    }
 }

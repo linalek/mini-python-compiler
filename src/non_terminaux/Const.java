@@ -4,7 +4,7 @@ import terminaux.Integ;
 import terminaux.Keyword;
 import terminaux.Str;
 
-public class Const {
+public class Const implements AlternativeRule {
     private Integ integer;
     private Str string;
     private Keyword keywordTrue;
@@ -39,7 +39,7 @@ public class Const {
         this.keywordNone = keyword;
     }
 
-    public Object getNonNullAttribute() {
+    public Object findNotNull() {
         if (integer != null) {
             return integer;
         }

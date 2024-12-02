@@ -12,4 +12,11 @@ public class Block {
     public void addStmt(Stmt stmt) {
         this.stmts.add(stmt);
     }
+
+    public ArrayList<Stmt> getStmts() {
+        return stmts;
+    }
+    public Stmt getStmt(int index) {
+        return stmts.get(index);
+    }
 }

@@ -16,4 +16,11 @@ public class ConstExpr {
     public void setExprBis(ExprBis exprBis) {
         this.exprBis = exprBis;
     }
+
+    public Const getConstConst() {
+        return this.constItem;
+    }
+    public ExprBis getExprBis() {
+        return exprBis;
+    }
 }

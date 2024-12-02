@@ -16,4 +16,11 @@ public class ExprIsThereBracket {
     public void setIsThereBracket(IsThereBracket isThereBracket){
         this.isThereBracket = isThereBracket;
     }
+
+    public Expr getExpr(){
+        return this.expr;
+    }
+    public IsThereBracket getIsThereBracket(){
+        return this.isThereBracket;
+    }
 }

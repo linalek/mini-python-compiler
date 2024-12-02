@@ -22,4 +22,13 @@ public class If {
     public void setIsThereElse(IsThereElse isThereElse) {
         this.isThereElse = isThereElse;
     }
+    public Expr getExpr(){
+        return expr;
+    }
+    public Suite getSuite(){
+        return suite;
+    }
+    public IsThereElse getIsThereElse(){
+        return isThereElse;
+    }
 }

@@ -18,4 +18,10 @@ public class IdentWhat {
     public void setWhatIdentIsIt(WhatIdentIsIt whatIdentIsIt) {
         this.whatIdentIsIt = whatIdentIsIt;
     }
+    public Ident getIdent() {
+        return ident;
+    }
+    public WhatIdentIsIt getWhatIdentIsIt() {
+        return whatIdentIsIt;
+    }
 }

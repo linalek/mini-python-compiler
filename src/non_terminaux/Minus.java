@@ -16,4 +16,11 @@ public class Minus {
     public void setExprBis(ExprBis exprBis) {
         this.exprBis = exprBis;
     }
+
+    public Expr getExpr() {
+        return expr;
+    }
+    public ExprBis getExprBis() {
+        return exprBis;
+    }
 }

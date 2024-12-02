@@ -20,4 +20,17 @@ public class File {
     public void addStmt(Stmt stmt){
         stmts.add(stmt);
     }
+
+    public ArrayList<Def> getDefs(){
+        return defs;
+    }
+    public Def getDef(int i){
+        return defs.get(i);
+    }
+    public ArrayList<Stmt> getStmts(){
+        return stmts;
+    }
+    public Stmt getStmt(int i){
+        return stmts.get(i);
+    }
 }

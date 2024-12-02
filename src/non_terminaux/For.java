@@ -24,4 +24,13 @@ public class For {
     public void setSuite(Suite suite){
         this.suite = suite;
     }
+    public Ident getIdent(){
+        return this.ident;
+    }
+    public Expr getExpr(){
+        return this.expr;
+    }
+    public Suite getSuite(){
+        return this.suite;
+    }
 }

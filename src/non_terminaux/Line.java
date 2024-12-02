@@ -12,4 +12,7 @@ public class Line {
     public void setSimpleStmt(SimpleStmt simpleStmt) {
         this.simpleStmt = simpleStmt;
     }
+    public SimpleStmt getSimpleStmt() {
+        return simpleStmt;
+    }
 }

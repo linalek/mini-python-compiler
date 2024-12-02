@@ -10,4 +10,7 @@ public class Print {
     public void setExpr(Expr expr){
         this.expr = expr;
     }
+    public Expr getExpr(){
+        return expr;
+    }
 }
