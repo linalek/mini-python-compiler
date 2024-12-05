@@ -3,8 +3,9 @@ package non_terminaux;
 import java.util.ArrayList;
 
 import terminaux.Keyword;
+import terminaux.Token;
 
-public class File {
+public class File  {
     private ArrayList<Def> defs;
     private ArrayList<Stmt> stmts;
 
@@ -32,5 +33,9 @@ public class File {
     }
     public Stmt getStmt(int i){
         return stmts.get(i);
+    }
+
+    public static File read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

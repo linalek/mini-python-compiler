@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class Stmt implements AlternativeRule {
     private Line line;
     private If ifItem;
@@ -33,6 +37,10 @@ public class Stmt implements AlternativeRule {
         if (this.forItem != null){
             return this.forItem;
         }
+        return null;
+    }
+
+    public static Stmt read(ArrayList<Token> tokens) throws SyntaxException {
         return null;
     }
 

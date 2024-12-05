@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class Expr implements AlternativeRule {
     private ConstExpr constExpr;
     private IdentWhat identWhat;
@@ -61,6 +65,10 @@ public class Expr implements AlternativeRule {
         if (simpleExprParanthesis != null) {
             return simpleExprParanthesis;
         }
+        return null;
+    }
+
+    public static Expr read(ArrayList<Token> tokens) throws SyntaxException {
         return null;
     }
 }

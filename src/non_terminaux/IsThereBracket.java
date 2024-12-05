@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class IsThereBracket implements CanBeEmpty{
 
     private Expr expr1;
@@ -28,5 +32,9 @@ public class IsThereBracket implements CanBeEmpty{
     }
     public Expr getExpr2() {
         return expr2;
+    }
+
+    public static IsThereBracket read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

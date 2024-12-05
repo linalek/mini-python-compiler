@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class If {
     private Expr expr;
     private Suite suite;
@@ -30,5 +34,9 @@ public class If {
     }
     public IsThereElse getIsThereElse(){
         return isThereElse;
+    }
+
+    public static If read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

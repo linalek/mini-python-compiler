@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class IsThereElse implements CanBeEmpty{
     private Suite suite;
 
@@ -18,5 +22,9 @@ public class IsThereElse implements CanBeEmpty{
 
     public Suite getSuite() {
         return suite;
+    }
+
+    public static IsThereElse read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

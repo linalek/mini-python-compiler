@@ -1,6 +1,7 @@
 package non_terminaux;
 
 import terminaux.Ident;
+import terminaux.Token;
 
 import java.util.ArrayList;
 
@@ -38,5 +39,9 @@ public class Def {
     }
     public Suite getSuite() {
         return this.suite;
+    }
+
+    public static Def read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

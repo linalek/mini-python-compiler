@@ -1,5 +1,7 @@
 package non_terminaux;
 
+import terminaux.Token;
+
 import java.util.ArrayList;
 
 public class ExprBracket {
@@ -27,6 +29,10 @@ public class ExprBracket {
     }
     public ExprBis getExprBis() {
         return exprBis;
+    }
+
+    public static ExprBracket read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }
 

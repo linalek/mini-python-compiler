@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class Return {
     private Expr expr;
 
@@ -13,5 +17,9 @@ public class Return {
 
     public Expr getExpr(){
         return this.expr;
+    }
+
+    public static Return read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

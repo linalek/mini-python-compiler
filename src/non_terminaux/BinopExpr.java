@@ -1,6 +1,9 @@
 package non_terminaux;
 
 import terminaux.Binop;
+import terminaux.Token;
+
+import java.util.ArrayList;
 
 public class BinopExpr {
     private Binop binop;
@@ -33,5 +36,9 @@ public class BinopExpr {
     }
     public ExprBis getExprBis() {
         return exprBis;
+    }
+
+    public static BinopExpr read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

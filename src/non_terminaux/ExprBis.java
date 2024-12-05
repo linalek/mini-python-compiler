@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class ExprBis implements CanBeEmpty, AlternativeRule{
     private SimpleExprBracket simpleExprBracket;
     private BinopExpr binopExpr;
@@ -31,5 +35,9 @@ public class ExprBis implements CanBeEmpty, AlternativeRule{
     @Override
     public Boolean isItEmpty() {
         return simpleExprBracket == null && binopExpr == null;
+    }
+
+    public static ExprBis read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

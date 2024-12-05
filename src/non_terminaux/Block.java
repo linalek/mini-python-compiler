@@ -1,5 +1,7 @@
 package non_terminaux;
 
+import terminaux.Token;
+
 import java.util.ArrayList;
 
 public class Block {
@@ -18,5 +20,9 @@ public class Block {
     }
     public Stmt getStmt(int index) {
         return stmts.get(index);
+    }
+
+    public static Block read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

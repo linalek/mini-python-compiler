@@ -3,6 +3,9 @@ package non_terminaux;
 import terminaux.Integ;
 import terminaux.Keyword;
 import terminaux.Str;
+import terminaux.Token;
+
+import java.util.ArrayList;
 
 public class Const implements AlternativeRule {
     private Integ integer;
@@ -55,6 +58,10 @@ public class Const implements AlternativeRule {
         if (keywordNone != null) {
             return keywordNone;
         }
+        return null;
+    }
+
+    public static Const read(ArrayList<Token> tokens) throws SyntaxException {
         return null;
     }
 }

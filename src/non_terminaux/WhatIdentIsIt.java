@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class WhatIdentIsIt implements AlternativeRule{
     private ExprBis exprBis;
     private ExprParanthesis exprParanthesis;
@@ -24,6 +28,10 @@ public class WhatIdentIsIt implements AlternativeRule{
         if (exprParanthesis != null) {
             return exprParanthesis;
         }
+        return null;
+    }
+
+    public static WhatIdentIsIt read(ArrayList<Token> tokens) throws SyntaxException {
         return null;
     }
 }

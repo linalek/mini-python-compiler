@@ -1,5 +1,7 @@
 package non_terminaux;
 
+import terminaux.Token;
+
 import java.util.ArrayList;
 
 public class ExprParanthesis {
@@ -27,6 +29,10 @@ public class ExprParanthesis {
     }
     public ExprBis getExprBis() {
         return exprBis;
+    }
+
+    public static ExprParanthesis read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }
 

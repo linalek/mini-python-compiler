@@ -1,8 +1,11 @@
 package non_terminaux;
 
 import terminaux.Keyword;
+import terminaux.Token;
 
-public class Line {
+import java.util.ArrayList;
+
+public class Line  {
     private SimpleStmt simpleStmt;
 
     public Line(){
@@ -14,5 +17,9 @@ public class Line {
     }
     public SimpleStmt getSimpleStmt() {
         return simpleStmt;
+    }
+
+    public static Line read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

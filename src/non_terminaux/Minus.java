@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class Minus {
     private Expr expr;
     private ExprBis exprBis;
@@ -22,5 +26,9 @@ public class Minus {
     }
     public ExprBis getExprBis() {
         return exprBis;
+    }
+
+    public static Minus read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

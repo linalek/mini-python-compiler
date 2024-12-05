@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class ConstExpr {
     private Const constItem;
     private ExprBis exprBis;
@@ -22,5 +26,9 @@ public class ConstExpr {
     }
     public ExprBis getExprBis() {
         return exprBis;
+    }
+
+    public static ConstExpr read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

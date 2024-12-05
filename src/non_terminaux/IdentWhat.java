@@ -1,6 +1,9 @@
 package non_terminaux;
 
 import terminaux.Ident;
+import terminaux.Token;
+
+import java.util.ArrayList;
 
 public class IdentWhat {
     private Ident ident;
@@ -23,5 +26,9 @@ public class IdentWhat {
     }
     public WhatIdentIsIt getWhatIdentIsIt() {
         return whatIdentIsIt;
+    }
+
+    public static IdentWhat read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

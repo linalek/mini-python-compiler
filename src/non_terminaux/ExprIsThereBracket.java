@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class ExprIsThereBracket {
     private Expr expr;
     private IsThereBracket isThereBracket;
@@ -22,5 +26,9 @@ public class ExprIsThereBracket {
     }
     public IsThereBracket getIsThereBracket(){
         return this.isThereBracket;
+    }
+
+    public static ExprIsThereBracket read(ArrayList<Token> tokens) throws SyntaxException {
+        return null;
     }
 }

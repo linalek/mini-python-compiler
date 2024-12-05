@@ -1,5 +1,9 @@
 package non_terminaux;
 
+import terminaux.Token;
+
+import java.util.ArrayList;
+
 public class SimpleStmt implements AlternativeRule{
     private Return returnItem;
     private Affectation affectation;
@@ -26,6 +30,11 @@ public class SimpleStmt implements AlternativeRule{
         if (returnItem != null){
             return returnItem;
         }
+        return null;
+    }
+
+
+    public static SimpleStmt read(ArrayList<Token> tokens) throws SyntaxException {
         return null;
     }
 }
