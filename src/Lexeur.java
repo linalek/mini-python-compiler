@@ -183,7 +183,7 @@ public class Lexeur {
             }
         }
         
-        Integer code = getOpCode(binop);
+        int code = getOpCode(binop);
         if (code != -1) {
             tokens.add(new Binop(binop, code)); 
         } else {
