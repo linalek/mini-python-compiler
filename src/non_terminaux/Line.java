@@ -20,6 +20,28 @@ public class Line  {
     }
 
     public static Line read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Line line = new Line();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on lit un simple_stmt
+        if (!tokens.isEmpty()) {
+            try {
+                line.setSimpleStmt(SimpleStmt.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'un simple_stmt dans une line impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une line impossible : simple_stmt nécessaire");
+        }
+        //on vérifie le NEWLINE
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'une line impossible : NEWLINE après simple_stmt nécessaire");
+        }
+        return line;
     }
 }

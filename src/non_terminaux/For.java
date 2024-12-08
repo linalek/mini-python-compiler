@@ -38,6 +38,62 @@ public class For {
     }
 
     public static For read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        For myfor = new For();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+        //on vérifie le token for
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 26) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal For impossible : token for nécessaire");
+        }
+        //on vérifie s'il y a un ident
+        if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
+            myfor.setIdent((Ident) tokens.getFirst());
+            tokens.removeFirst();
+        } else {
+            //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un non terminal For impossible : ident nécessaire");
+        }
+        //on vérifie le in
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 27) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal For impossible : in nécessaire");
+        }
+        //on lit une expr
+        if (!tokens.isEmpty()) {
+            try {
+                myfor.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans un non terminal For impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un non terminal For impossible : expr nécessaire");
+        }
+        //on vérifie le :
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal For impossible : : nécessaire");
+        }
+        //on lit un suite
+        if (!tokens.isEmpty()) {
+            try {
+                myfor.setSuite(Suite.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une suite dans un non terminal For impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un non terminal For impossible : suite nécessaire");
+        }
+        return myfor;
     }
 }

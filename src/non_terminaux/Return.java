@@ -20,6 +20,28 @@ public class Return {
     }
 
     public static Return read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Return myreturn = new Return();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+        //on vérifie le token return
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 28) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal return impossible : token return nécessaire");
+        }
+        //on lit une Expr
+        if (!tokens.isEmpty()) {
+            try {
+                myreturn.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une Expr dans un non terminal return impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un non terminal return impossible : Expr nécessaire");
+        }
+
+        return myreturn;
     }
 }

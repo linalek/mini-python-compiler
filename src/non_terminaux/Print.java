@@ -19,6 +19,42 @@ public class Print {
     }
 
     public static Print read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Print print = new Print();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le token print
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 35) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal Print impossible : token print nécessaire");
+        }
+        //on vérifie le token (
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal Print impossible : ( nécessaire");
+        }
+        //on lit une Expr
+        if (!tokens.isEmpty()) {
+            try {
+                print.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une Expr dans un non terminal Print impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un non terminal Print impossible : Expr nécessaire");
+        }
+        //on vérifie le token )
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
+                    tokens.removeFirst();
+                } else {
+                    tokens = copyTokens; //on revient à comme avant
+                    throw new SyntaxException("Lecture d'un non terminal Print impossible : ) nécessaire");
+                }
+        return print;
     }
 }
