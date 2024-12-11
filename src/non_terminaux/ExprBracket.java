@@ -32,7 +32,34 @@ public class ExprBracket {
     }
 
     public static ExprBracket read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        ExprBracket exprBracket = new ExprBracket();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le token [
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 46) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un exprBracket impossible : [ nécessaire");
+        }
+        //on lit un expr
+        while (!tokens.isEmpty()) {
+            try {
+                not.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire");
+        }
+        //on lit un exprBis
+        not.setExprBis(ExprBis.read(tokens));
+        //exprBis peut etre le mot vide
+
+        return not;
+    }
     }
 }
 

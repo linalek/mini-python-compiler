@@ -78,16 +78,8 @@ public class If {
             throw new SyntaxException("Lecture d'un non terminal If impossible : suite nécessaire");
         }
         //on lit un isThereElse
-        if (!tokens.isEmpty()) {
-            try {
-                myif.setIsThereElse(IsThereElse.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un isThereElse dans un non terminal If impossible :" + e.getMessage());
-            }
-        } else {
-            myif.setIsThereElse(new IsThereElse()); // car IsThereElse peut etre le mot vide
-        }
+        myif.setIsThereElse(IsThereElse.read(tokens));
+        // car IsThereElse peut etre le mot vide
         return myif;
     }
 }
