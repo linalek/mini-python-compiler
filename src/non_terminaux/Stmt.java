@@ -41,7 +41,22 @@ public class Stmt implements AlternativeRule {
     }
 
     public static Stmt read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Stmt stmt = new Stmt();
+        try {
+            stmt.setLine(Line.read(tokens));
+        } catch (SyntaxException s1) {
+            try {
+                stmt.setIf(If.read(tokens));
+            } catch (SyntaxException s2){
+                try {
+                    stmt.setFor(For.read(tokens));
+                }
+                catch (SyntaxException s3) {
+                    throw new SyntaxException("Lecture de Stmt impossible");
+                }
+            }
+        }
+        return stmt;
     }
 
 
