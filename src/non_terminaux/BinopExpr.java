@@ -39,6 +39,43 @@ public class BinopExpr {
     }
 
     public static BinopExpr read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        BinopExpr binopExpr = new BinopExpr();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+         //on lit un binop
+         if (!tokens.isEmpty()) {
+            binopExpr.setBinop((Binop)tokens.removeFirst());
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une binOpExpr impossible : binOp nécessaire");
+        }
+
+        // on lit un expr
+        if (!tokens.isEmpty()) {
+            try {
+                binopExpr.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans une binOpExpr impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une binOpExpr impossible : expr nécessaire après un binOp");
+        }
+
+        //on lit un exprBis
+        if (!tokens.isEmpty()) {
+            try {
+                binopExpr.setExprBis(ExprBis.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une exprBis dans une binOpExpr impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une binOpExpr impossible : exprBis nécessaire après expr");
+        }
+
+        return binopExpr;
     }
 }
