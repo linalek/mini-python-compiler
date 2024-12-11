@@ -32,7 +32,37 @@ public class ExprParanthesis {
     }
 
     public static ExprParanthesis read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        ExprParanthesis exprParanthesis = new ExprParanthesis();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le token (
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un exprBracket impossible : ( nécessaire");
+        }
+        //on lit une liste d'expr
+        while (!tokens.isEmpty()) {
+            try {
+                exprParanthesis.addExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                break;
+            }
+        }
+        //on vérifie le token )
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un exprBracket impossible : ) nécessaire");
+        }
+        //on lit un exprBis
+        exprParanthesis.setExprBis(ExprBis.read(tokens));
+        //exprBis peut etre le mot vide
+
+        return exprParanthesis;
+        }
     }
 }
 

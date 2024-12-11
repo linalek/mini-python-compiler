@@ -42,24 +42,27 @@ public class ExprBracket {
             tokens = copyTokens; //on revient à comme avant
             throw new SyntaxException("Lecture d'un exprBracket impossible : [ nécessaire");
         }
-        //on lit un expr
+        //on lit une liste d'expr
         while (!tokens.isEmpty()) {
             try {
-                not.setExpr(Expr.read(tokens));
+                exprBracket.addExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+                break;
             }
+        }
+        //on vérifie le token ]
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
+            tokens.removeFirst();
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire");
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un exprBracket impossible : ] nécessaire");
         }
         //on lit un exprBis
-        not.setExprBis(ExprBis.read(tokens));
+        exprBracket.setExprBis(ExprBis.read(tokens));
         //exprBis peut etre le mot vide
 
-        return not;
+        return exprBracket;
     }
-    }
+
 }
 
