@@ -42,19 +42,9 @@ public class IdentWhat {
             throw new SyntaxException("Lecture d'un identWhat impossible : ident nécessaire");
         }
         //on lit un whatIdentIsIt
-        if (!tokens.isEmpty()) {
-            try {
-                identWhat.setWhatIdentIsIt(WhatIdentIsIt.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un whatIdentIsIt dans un identWhat impossible :" + e.getMessage());
-            }
-        } else { //WhatIdentIsIt peut être un exprBis qui lui même peut être le mot vide
-            ExprBis exprBis = new ExprBis();
-            WhatIdentIsIt whatIdentIsIt = new WhatIdentIsIt();
-            whatIdentIsIt.setExprBis(exprBis);
-            identWhat.setWhatIdentIsIt(whatIdentIsIt);
-        }
+        identWhat.setWhatIdentIsIt(WhatIdentIsIt.read(tokens));
+        //WhatIdentIsIt peut être un exprBis qui lui même peut être le mot vide
+
         return identWhat;
     }
 }

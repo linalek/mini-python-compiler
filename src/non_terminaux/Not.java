@@ -29,6 +29,32 @@ public class Not {
     }
 
     public static Not read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Not not = new Not();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le token not
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 36) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal not impossible : token not nécessaire");
+        }
+        //on lit un expr
+        if (!tokens.isEmpty()) {
+            try {
+                not.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire");
+        }
+        //on lit un exprBis
+        not.setExprBis(ExprBis.read(tokens));
+        //exprBis peut etre le mot vide
+
+        return not;
     }
 }

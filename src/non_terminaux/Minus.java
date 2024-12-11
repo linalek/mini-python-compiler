@@ -51,16 +51,9 @@ public class Minus {
             throw new SyntaxException("Lecture d'un minus impossible : expr nécessaire");
         }
         //on lit un exprBis
-        if (!tokens.isEmpty()) {
-            try {
-                minus.setExprBis(ExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une exprBis dans un minus impossible :" + e.getMessage());
-            }
-        } else {
-            minus.setExprBis(new ExprBis()); //exprBis peut etre le mot vide
-        }
+        minus.setExprBis(ExprBis.read(tokens));
+        //exprBis peut etre le mot vide
+
         return minus;
     }
 }

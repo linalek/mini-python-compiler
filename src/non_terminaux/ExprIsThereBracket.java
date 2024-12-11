@@ -45,16 +45,9 @@ public class ExprIsThereBracket {
             throw new SyntaxException("Lecture d'un exprIsThereBracket impossible : Expr nécessaire");
         }
         //on lit un isThereBracket
-        if (!tokens.isEmpty()) {
-            try {
-                exprIsThereBracket.setIsThereBracket(IsThereBracket.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un isThereBracket dans un exprIsThereBracket impossible :" + e.getMessage());
-            }
-        } else {
-            exprIsThereBracket.setIsThereBracket(new IsThereBracket()); // car exprIsThereBracket peut etre le mot vide
-        }
+        exprIsThereBracket.setIsThereBracket(IsThereBracket.read(tokens));
+        // car exprIsThereBracket peut etre le mot vide
+
         return exprIsThereBracket;
     }
 }
