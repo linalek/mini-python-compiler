@@ -40,12 +40,12 @@ public class If extends NonTerminal{
         If myif = new If();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
         //on vérifie le token if
-                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 23) {
-                    tokens.removeFirst();
-                } else {
-                    tokens = copyTokens; //on revient à comme avant
-                    throw new SyntaxException("Lecture d'un non terminal If impossible : token if nécessaire");
-                }
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 23) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un non terminal If impossible : token if nécessaire");
+        }
         //on lit un expr
         if (!tokens.isEmpty()) {
             try {

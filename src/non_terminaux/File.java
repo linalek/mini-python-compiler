@@ -53,16 +53,18 @@ public class File extends NonTerminal{
             }
         }
 
+        String s = "";
         //on lit des stmt si il y a
         while(!tokens.isEmpty()){
             try {
                 file.addStmt(Stmt.read(tokens));
             } catch (SyntaxException e) {
+                s=e.getMessage();
                 break;
             }
         } if (file.stmts.isEmpty()) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN");
+            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN : " + s);
         } // on doit au moins avoir 1 stmt
 
         //on vérifie le EOF
@@ -78,15 +80,13 @@ public class File extends NonTerminal{
         res.append("\t".repeat(indentation));
         res.append("File\n");
         for (Def def : defs) {
-            res.append("\n");
             res.append(def.toString(indentation+1));
-        }
-        res.append("\n");
-        for (Stmt stmt : stmts) {
             res.append("\n");
-            res.append(stmt.toString(indentation+1));
         }
-        res.append("\n");
+        for (Stmt stmt : stmts) {
+            res.append(stmt.toString(indentation+1));
+            res.append("\n");
+        }
         return  res.toString();
     }
 }

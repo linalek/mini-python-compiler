@@ -48,7 +48,7 @@ public class Line extends NonTerminal {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("line");
+        res.append("line\n");
         res.append(this.simpleStmt.toString(indentation+1));
         res.append("\n");
         return  res.toString();
