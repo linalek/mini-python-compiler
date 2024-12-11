@@ -35,6 +35,58 @@ public class IsThereBracket implements CanBeEmpty{
     }
 
     public static IsThereBracket read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        IsThereBracket isThereBracket = new IsThereBracket();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le [ en testant si on a le mot vide ou non
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 46) {
+            tokens.removeFirst();
+        } else {
+            return new IsThereBracket(); //on est au mot vide
+        }
+
+        //on lit un expr
+        if (!tokens.isEmpty()) {
+            try {
+                isThereBracket.setExpr1(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un [");
+        }
+
+        //on vérifie le ]
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : ] nécessaire");
+        }
+
+        //on vérifie le =
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : = nécessaire");
+        }
+
+        //on lit un expr
+        if (!tokens.isEmpty()) {
+            try {
+                isThereBracket.setExpr2(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un =");
+        }
+
+        return isThereBracket;
     }
 }

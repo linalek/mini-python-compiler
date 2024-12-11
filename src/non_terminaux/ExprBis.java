@@ -38,6 +38,16 @@ public class ExprBis implements CanBeEmpty, AlternativeRule{
     }
 
     public static ExprBis read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        ExprBis exprBis = new ExprBis();
+        try {
+            exprBis.setSimpleExprBracket(SimpleExprBracket.read(tokens));
+        } catch (SyntaxException s1) {
+            try {
+                exprBis.setBinopExpr(BinopExpr.read(tokens));
+            } catch (SyntaxException s2){
+                return new ExprBis();
+            }
+        }
+        return exprBis;
     }
 }

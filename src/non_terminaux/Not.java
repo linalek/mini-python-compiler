@@ -52,8 +52,12 @@ public class Not {
             throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire");
         }
         //on lit un exprBis
-        not.setExprBis(ExprBis.read(tokens));
-        //exprBis peut etre le mot vide
+        try{
+            not.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une exprBis dans un non terminal not impossible :" + e.getMessage());
+        }
 
         return not;
     }

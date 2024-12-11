@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import terminaux.Ident;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -29,6 +30,47 @@ public class SimpleExprBracket {
     }
 
     public static SimpleExprBracket read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        SimpleExprBracket simpleExprBracket = new SimpleExprBracket();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le [
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 46) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : [ nécessaire");
+        }
+
+        //on lit un expr
+        if (!tokens.isEmpty()) {
+            try {
+                simpleExprBracket.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans un simpleExprBracket impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : expr nécessaire après un [");
+        }
+
+        //on vérifie le ]
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ] nécessaire");
+        }
+
+        //on lit un exprBis
+       try {
+            simpleExprBracket.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une exprBis dans un simpleExprBracket impossible :" + e.getMessage());
+        }
+
+
+        return simpleExprBracket;
     }
 }

@@ -42,6 +42,98 @@ public class Def {
     }
 
     public static Def read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Def def = new Def();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le def
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 29) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un def impossible : def nécessaire");
+        }
+
+        //on vérifie s'il y a un ident
+        if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
+            def.setIdent((Ident) tokens.getFirst());
+            tokens.removeFirst();
+        } else {
+            //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un def impossible : ident nécessaire");
+        }
+
+        //on vérifie le (
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un def impossible : ( nécessaire");
+        }
+        //on teste s'il y a une )
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
+            tokens.removeFirst();
+        }
+        else {
+            //on vérifie le premier Ident
+            if (tokens.getFirst() instanceof Ident){
+                def.setIdent((Ident) tokens.getFirst());
+                tokens.removeFirst();
+            }
+            else{
+                tokens = copyTokens;
+                throw new SyntaxException("Erreur dans les paramètres du def");
+            }
+            //implémentation de l'étoile dans la règle pour les paramètres
+            while (!tokens.isEmpty()) {
+                //on vérifie la ,
+                if (tokens.getFirst().getCode() == 48 && !def.params.isEmpty()) {
+                    tokens.removeFirst();
+                }
+                else{
+                    break;
+                }
+                //on vérifie s'il y a un ident
+                if (tokens.getFirst() instanceof Ident) {
+                    def.setIdent((Ident) tokens.getFirst());
+                    tokens.removeFirst();
+                }
+                else {
+                    tokens = copyTokens; //on revient à comme avant
+                    throw new SyntaxException("Lecture d'un def impossible : erreur dans les paramètres");
+                }
+            }
+            //on vérifie la )
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
+                tokens.removeFirst();
+            }else {
+                tokens = copyTokens; //on revient à comme avant
+                throw new SyntaxException("Lecture d'un def impossible : ) nécessaire");
+            }
+        }
+
+        //on vérifie le :
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un def impossible : : nécessaire");
+        }
+
+        //on vérifie s'il y a une suite
+        if (!tokens.isEmpty()) {
+            try {
+                def.setSuite(Suite.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une suite dans un def impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un def impossible : suite nécessaire après un :");
+        }
+
+        return def;
     }
+
 }

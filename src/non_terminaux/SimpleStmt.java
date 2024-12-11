@@ -52,25 +52,26 @@ public class SimpleStmt implements AlternativeRule{
 
     public static SimpleStmt read(ArrayList<Token> tokens) throws SyntaxException {
         SimpleStmt simpleStmt = new SimpleStmt();
-        try {
-            //on lit affectation s'il y a un = en 2ᵉ position (LL2 ici)
-            if (!tokens.isEmpty() && tokens.get(1).getCode()==50) {
-                simpleStmt.setAffectation(Affectation.read(tokens));
-            } else { //sinon, on essaye ExprIsThereBracket
-                simpleStmt.setExprIsThereBracket(ExprIsThereBracket.read(tokens));
+        try { //on essaye return
+            simpleStmt.setReturnItem(Return.read(tokens));
+        } catch (SyntaxException s1){
+            try { //on essaye print
+                simpleStmt.setPrint(Print.read(tokens));
             }
-        } catch (SyntaxException s){
-            try { //on essaye return
-                simpleStmt.setReturnItem(Return.read(tokens));
-            } catch (SyntaxException s1){
-                try { //on essaye print
-                    simpleStmt.setPrint(Print.read(tokens));
-                }
-                catch (SyntaxException s2){
+            catch (SyntaxException s2){
+                try {
+                    //on lit affectation s'il y a un = en 2ᵉ position (LL2 ici)
+                    if (!tokens.isEmpty() && tokens.get(1).getCode()==50) {
+                        simpleStmt.setAffectation(Affectation.read(tokens));
+                    } else { //sinon, on essaye ExprIsThereBracket
+                        simpleStmt.setExprIsThereBracket(ExprIsThereBracket.read(tokens));
+                    }
+                } catch (SyntaxException s){
                     throw new SyntaxException("Lecture de simple stmt impossible");
                 }
             }
         }
+
         return simpleStmt;
     }
 }
