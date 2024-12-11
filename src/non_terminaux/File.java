@@ -36,6 +36,42 @@ public class File  {
     }
 
     public static File read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        File file = new File();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        //on vérifie le NEWLINE si il y en a un ou non
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
+            tokens.removeFirst();
+        }
+
+        //on lit les def si il y en a
+        while(!tokens.isEmpty()){
+            try {
+                file.addDef(Def.read(tokens));
+            } catch (SyntaxException e) {
+                break;
+            }
+        }
+
+        //on lit des stmt si il y a
+        while(!tokens.isEmpty()){
+            try {
+                file.addStmt(Stmt.read(tokens));
+            } catch (SyntaxException e) {
+                break;
+            }
+        } if (file.stmts.isEmpty()) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN");
+        } // on doit au moins avoir 1 stmt
+
+        //on vérifie le EOF
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 37) {
+            tokens.removeFirst();
+        }
+
+        return file;
+
+
     }
 }
