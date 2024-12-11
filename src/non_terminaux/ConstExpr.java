@@ -45,8 +45,14 @@ public class ConstExpr {
             throw new SyntaxException("Lecture d'une line impossible : simple_stmt nécessaire");
         }
         //on lit un exprBis
-        constExpr.setExprBis(ExprBis.read(tokens));
-        //exprBis peut etre le mot vide
+        try{
+            constExpr.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une exprBis dans un constExpr impossible :" + e.getMessage());
+        }
+
+
 
         return constExpr;
     }

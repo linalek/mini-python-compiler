@@ -63,17 +63,13 @@ public class SimpleExprBracket {
         }
 
         //on lit un exprBis
-        if (!tokens.isEmpty()) {
-            try {
-                simpleExprBracket.setExprBis(ExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une exprBis dans un simpleExprBracket impossible :" + e.getMessage());
-            }
-        } else {
+       try {
+            simpleExprBracket.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : exprBis nécessaire après un ]");
+            throw new SyntaxException("Lecture d'une exprBis dans un simpleExprBracket impossible :" + e.getMessage());
         }
+
 
         return simpleExprBracket;
     }

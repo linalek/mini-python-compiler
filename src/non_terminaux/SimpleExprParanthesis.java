@@ -63,16 +63,11 @@ public class SimpleExprParanthesis {
         }
 
         //on lit un exprBis
-        if (!tokens.isEmpty()) {
-            try {
-                simpleExprParanthesis.setExprBis(ExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une simpleExprParanthesis impossible :" + e.getMessage());
-            }
-        } else {
+        try {
+            simpleExprParanthesis.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une simpleExprParanthesis impossible : exprBis nécessaire");
+            throw new SyntaxException("Lecture d'une expr dans une simpleExprParanthesis impossible :" + e.getMessage());
         }
 
         return simpleExprParanthesis;

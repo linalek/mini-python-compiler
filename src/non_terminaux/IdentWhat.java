@@ -42,8 +42,12 @@ public class IdentWhat {
             throw new SyntaxException("Lecture d'un identWhat impossible : ident nécessaire");
         }
         //on lit un whatIdentIsIt
-        identWhat.setWhatIdentIsIt(WhatIdentIsIt.read(tokens));
-        //WhatIdentIsIt peut être un exprBis qui lui même peut être le mot vide
+        try{
+            identWhat.setWhatIdentIsIt(WhatIdentIsIt.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un whatIdentIsIt impossible :" + e.getMessage());
+        }
 
         return identWhat;
     }

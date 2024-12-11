@@ -45,8 +45,12 @@ public class ExprIsThereBracket {
             throw new SyntaxException("Lecture d'un exprIsThereBracket impossible : Expr nécessaire");
         }
         //on lit un isThereBracket
-        exprIsThereBracket.setIsThereBracket(IsThereBracket.read(tokens));
-        // car exprIsThereBracket peut etre le mot vide
+        try {
+            exprIsThereBracket.setIsThereBracket(IsThereBracket.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un isThereBracket dans un exprIsThereBracket impossible :" + e.getMessage());
+        }
 
         return exprIsThereBracket;
     }
