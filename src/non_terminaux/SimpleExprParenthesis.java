@@ -2,14 +2,13 @@ package non_terminaux;
 
 import terminaux.Token;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
-public class SimpleExprParanthesis {
+public class SimpleExprParenthesis {
     private Expr expr;
     private ExprBis exprBis;
 
-    public SimpleExprParanthesis() {
+    public SimpleExprParenthesis() {
         this.expr = null;
         this.exprBis = null;
     }
@@ -29,8 +28,8 @@ public class SimpleExprParanthesis {
         return this.exprBis;
     }
 
-    public static SimpleExprParanthesis read(ArrayList<Token> tokens) throws SyntaxException {
-        SimpleExprParanthesis simpleExprParanthesis = new SimpleExprParanthesis();
+    public static SimpleExprParenthesis read(ArrayList<Token> tokens) throws SyntaxException {
+        SimpleExprParenthesis simpleExprParenthesis = new SimpleExprParenthesis();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
         // on vérifie s'il y a (
@@ -38,20 +37,20 @@ public class SimpleExprParanthesis {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une simpleExprParanthesis impossible : ( nécessaire");
+            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ( nécessaire");
         }
 
          //on lit un expr
          if (!tokens.isEmpty()) {
             try {
-                simpleExprParanthesis.setExpr(Expr.read(tokens));
+                simpleExprParenthesis.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une simpleExprParanthesis impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une simpleExprParanthesis impossible : expr nécessaire après un =");
+            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : expr nécessaire après un =");
         }
 
         // on vérifie s'il y a )
@@ -59,17 +58,17 @@ public class SimpleExprParanthesis {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une simpleExprParanthesis impossible : ) nécessaire");
+            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ) nécessaire");
         }
 
         //on lit un exprBis
         try {
-            simpleExprParanthesis.setExprBis(ExprBis.read(tokens));
+            simpleExprParenthesis.setExprBis(ExprBis.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une expr dans une simpleExprParanthesis impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage());
         }
 
-        return simpleExprParanthesis;
+        return simpleExprParenthesis;
     }
 }

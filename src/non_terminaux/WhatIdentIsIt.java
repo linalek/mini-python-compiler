@@ -6,27 +6,27 @@ import java.util.ArrayList;
 
 public class WhatIdentIsIt implements AlternativeRule{
     private ExprBis exprBis;
-    private ExprParanthesis exprParanthesis;
+    private ExprParenthesis exprParenthesis;
 
     public WhatIdentIsIt() {
         this.exprBis = null;
-        this.exprParanthesis = null;
+        this.exprParenthesis = null;
     }
 
     public void setExprBis(ExprBis exprBis) {
         this.exprBis = exprBis;
     }
 
-    public void setExprParanthesis(ExprParanthesis exprParanthesis) {
-        this.exprParanthesis = exprParanthesis;
+    public void setExprParenthesis(ExprParenthesis exprParenthesis) {
+        this.exprParenthesis = exprParenthesis;
     }
 
     public Object findNotNull() {
         if (exprBis != null) {
             return exprBis;
         }
-        if (exprParanthesis != null) {
-            return exprParanthesis;
+        if (exprParenthesis != null) {
+            return exprParenthesis;
         }
         return null;
     }
@@ -34,7 +34,7 @@ public class WhatIdentIsIt implements AlternativeRule{
     public static WhatIdentIsIt read(ArrayList<Token> tokens) throws SyntaxException {
         WhatIdentIsIt whatIdentIsIt = new WhatIdentIsIt();
         try {
-            whatIdentIsIt.setExprParanthesis(ExprParanthesis.read(tokens));
+            whatIdentIsIt.setExprParenthesis(ExprParenthesis.read(tokens));
         } catch (SyntaxException s1) {
             try {
                 whatIdentIsIt.setExprBis(ExprBis.read(tokens));

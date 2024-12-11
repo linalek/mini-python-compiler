@@ -1,15 +1,14 @@
 package non_terminaux;
 
-import terminaux.Ident;
 import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ExprParanthesis {
+public class ExprParenthesis {
     private ArrayList<Expr> expr;
     private ExprBis exprBis;
 
-    public ExprParanthesis() {
+    public ExprParenthesis() {
         this.expr = new ArrayList<>();
         this.exprBis = null;
     }
@@ -32,8 +31,8 @@ public class ExprParanthesis {
         return exprBis;
     }
 
-    public static ExprParanthesis read(ArrayList<Token> tokens) throws SyntaxException {
-        ExprParanthesis exprParanthesis = new ExprParanthesis();
+    public static ExprParenthesis read(ArrayList<Token> tokens) throws SyntaxException {
+        ExprParenthesis exprParenthesis = new ExprParenthesis();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
         //on vérifie le token (
@@ -52,7 +51,7 @@ public class ExprParanthesis {
             //on vérifie le premier Ident
             if (!tokens.isEmpty()) {
                 try {
-                    exprParanthesis.addExpr(Expr.read(tokens));
+                    exprParenthesis.addExpr(Expr.read(tokens));
                 } catch (SyntaxException e) {
                     tokens = copyTokens;
                     throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
@@ -64,7 +63,7 @@ public class ExprParanthesis {
             //implémentation de l'étoile dans la règle pour les paramètres
             while (!tokens.isEmpty()) {
                 //on vérifie la ,
-                if (tokens.getFirst().getCode() == 48 && !exprParanthesis.expr.isEmpty()) {
+                if (tokens.getFirst().getCode() == 48 && !exprParenthesis.expr.isEmpty()) {
                     tokens.removeFirst();
                 } else {
                     break;
@@ -72,14 +71,14 @@ public class ExprParanthesis {
                 //on vérifie s'il y a un expr
                 if (!tokens.isEmpty()) {
                     try {
-                        exprParanthesis.addExpr(Expr.read(tokens));
+                        exprParenthesis.addExpr(Expr.read(tokens));
                     } catch (SyntaxException e) {
                         tokens = copyTokens;
                         throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
                     }
                 } else {
                     tokens = copyTokens; //on revient à comme avant
-                    throw new SyntaxException("Lecture d'un ExprParanthesis impossible : erreur dans les expr entre paranthèses");
+                    throw new SyntaxException("Lecture d'un ExprParenthesis impossible : erreur dans les expr entre paranthèses");
                 }
             }
         }
@@ -88,18 +87,18 @@ public class ExprParanthesis {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un exprParanthesis impossible : ) nécessaire");
+            throw new SyntaxException("Lecture d'un exprParenthesis impossible : ) nécessaire");
         }
         //on lit un exprBis
         try{
-            exprParanthesis.setExprBis(ExprBis.read(tokens));
+            exprParenthesis.setExprBis(ExprBis.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un exprParanthesis impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une exprBis dans un exprParenthesis impossible :" + e.getMessage());
         }
         //exprBis peut etre le mot vide
 
-        return exprParanthesis;
+        return exprParenthesis;
     }
 }
 

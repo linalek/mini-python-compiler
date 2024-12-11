@@ -10,7 +10,7 @@ public class Expr implements AlternativeRule {
     private Minus minus;
     private Not not;
     private ExprBracket exprBracket;
-    private SimpleExprParanthesis simpleExprParanthesis;
+    private SimpleExprParenthesis simpleExprParenthesis;
 
     public Expr() {
         this.constExpr = null;
@@ -18,7 +18,7 @@ public class Expr implements AlternativeRule {
         this.minus = null;
         this.not = null;
         this.exprBracket = null;
-        this.simpleExprParanthesis = null;
+        this.simpleExprParenthesis = null;
     }
 
     public void setConstExpr(ConstExpr constExpr) {
@@ -41,8 +41,8 @@ public class Expr implements AlternativeRule {
         this.exprBracket = exprBracket;
     }
 
-    public void setSimpleExprParanthesis(SimpleExprParanthesis simpleExprParanthesis) {
-        this.simpleExprParanthesis = simpleExprParanthesis;
+    public void setSimpleExprParenthesis(SimpleExprParenthesis simpleExprParenthesis) {
+        this.simpleExprParenthesis = simpleExprParenthesis;
     }
 
     @Override
@@ -62,8 +62,8 @@ public class Expr implements AlternativeRule {
         if (exprBracket != null) {
             return exprBracket;
         }
-        if (simpleExprParanthesis != null) {
-            return simpleExprParanthesis;
+        if (simpleExprParenthesis != null) {
+            return simpleExprParenthesis;
         }
         return null;
     }
@@ -82,7 +82,7 @@ public class Expr implements AlternativeRule {
                     expr.setExprBracket(ExprBracket.read(tokens));
                 } catch (SyntaxException e2) {
                     try {
-                        expr.setSimpleExprParanthesis(SimpleExprParanthesis.read(tokens));
+                        expr.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
                     } catch (SyntaxException e3) {
                         throw new SyntaxException("Lecture d'une expr impossible");
                     }
