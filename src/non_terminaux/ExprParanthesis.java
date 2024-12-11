@@ -91,7 +91,12 @@ public class ExprParanthesis {
             throw new SyntaxException("Lecture d'un exprParanthesis impossible : ) nécessaire");
         }
         //on lit un exprBis
-        exprParanthesis.setExprBis(ExprBis.read(tokens));
+        try{
+            exprParanthesis.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une exprBis dans un exprParanthesis impossible :" + e.getMessage());
+        }
         //exprBis peut etre le mot vide
 
         return exprParanthesis;

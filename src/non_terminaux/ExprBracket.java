@@ -90,7 +90,12 @@ public class ExprBracket {
             throw new SyntaxException("Lecture d'un exprBracket impossible : ] nécessaire");
         }
         //on lit un exprBis
-        exprBracket.setExprBis(ExprBis.read(tokens));
+        try{
+            exprBracket.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une exprBis dans un exprBracket impossible :" + e.getMessage());
+        }
         //exprBis peut etre le mot vide
 
         return exprBracket;
