@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -29,6 +30,8 @@ public class Minus extends NonTerminal{
     }
 
     public static Minus read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         Minus minus = new Minus();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
         //on vérifie le -
@@ -66,9 +69,7 @@ public class Minus extends NonTerminal{
         res.append("\t".repeat(indentation));
         res.append("-\n");
         res.append(expr.toString(indentation+1));
-        res.append("\n");
         res.append(exprBis.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

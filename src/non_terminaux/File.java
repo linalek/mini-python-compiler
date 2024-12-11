@@ -2,7 +2,7 @@ package non_terminaux;
 
 import java.util.ArrayList;
 
-import terminaux.Keyword;
+import compiler.SyntaxException;
 import terminaux.Token;
 
 public class File extends NonTerminal{
@@ -36,6 +36,8 @@ public class File extends NonTerminal{
     }
 
     public static File read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         File file = new File();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 

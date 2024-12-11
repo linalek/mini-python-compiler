@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -32,6 +33,8 @@ public class ExprParenthesis extends NonTerminal{
     }
 
     public static ExprParenthesis read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         ExprParenthesis exprParenthesis = new ExprParenthesis();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -108,10 +111,8 @@ public class ExprParenthesis extends NonTerminal{
         res.append("parenthesis\n");
         for (Expr oneExpr : expr) {
             res.append(oneExpr.toString(indentation + 2));
-            res.append("\n");
         }
         res.append(exprBis.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

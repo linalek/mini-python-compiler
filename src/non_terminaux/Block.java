@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -23,6 +24,8 @@ public class Block extends NonTerminal{
     }
 
     public static Block read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         Block block = new Block();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -67,6 +70,10 @@ public class Block extends NonTerminal{
 
     @Override
     public String toString(int indent) {
-        return "a faire";
+        StringBuilder res = new StringBuilder();
+        for (Stmt stmt : stmts) {
+            res.append(stmt.toString(indent));
+        }
+        return  res.toString();
     }
 }

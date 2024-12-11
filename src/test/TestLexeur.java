@@ -1,5 +1,9 @@
+package test;
+
 import java.util.ArrayList;
 
+import compiler.Lexeur;
+import compiler.LexicalException;
 import terminaux.Token;
 
 import java.nio.file.Files;

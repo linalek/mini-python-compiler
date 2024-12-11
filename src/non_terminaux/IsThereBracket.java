@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -35,6 +36,8 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
     }
 
     public static IsThereBracket read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         IsThereBracket isThereBracket = new IsThereBracket();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -97,9 +100,7 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
             res.append("=\n");
             res.append("[]\n");
             res.append(expr1.toString(indentation+2));
-            res.append("\n");
             res.append(expr2.toString(indentation+1));
-            res.append("\n");
             return res.toString();
         }
         else {

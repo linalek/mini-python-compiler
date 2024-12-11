@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -32,7 +33,9 @@ public class Suite extends NonTerminal implements AlternativeRule {
         return null;
     }
 
-    public static Suite read(ArrayList<Token> tokens) throws SyntaxException{
+    public static Suite read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         Suite suite = new Suite();
         try {
             suite.setLine(Line.read(tokens));
@@ -49,9 +52,8 @@ public class Suite extends NonTerminal implements AlternativeRule {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("suite");
+        res.append("suite\n");
         res.append(this.findNotNull().toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

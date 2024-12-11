@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -42,6 +43,8 @@ public class Def extends NonTerminal{
     }
 
     public static Def read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         Def def = new Def();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -77,7 +80,7 @@ public class Def extends NonTerminal{
         else {
             //on vérifie le premier Ident
             if (tokens.getFirst() instanceof Ident){
-                def.setIdent((Ident) tokens.getFirst());
+                def.addParam((Ident) tokens.getFirst());
                 tokens.removeFirst();
             }
             else{
@@ -87,6 +90,7 @@ public class Def extends NonTerminal{
             //implémentation de l'étoile dans la règle pour les paramètres
             while (!tokens.isEmpty()) {
                 //on vérifie la ,
+                System.out.println(def.params.size());
                 if (tokens.getFirst().getCode() == 48 && !def.params.isEmpty()) {
                     tokens.removeFirst();
                 }
@@ -95,7 +99,7 @@ public class Def extends NonTerminal{
                 }
                 //on vérifie s'il y a un ident
                 if (tokens.getFirst() instanceof Ident) {
-                    def.setIdent((Ident) tokens.getFirst());
+                    def.addParam((Ident) tokens.getFirst());
                     tokens.removeFirst();
                 }
                 else {
@@ -140,11 +144,10 @@ public class Def extends NonTerminal{
         res.append("\t".repeat(indentation));
         res.append("function\n");
         res.append(ident.toString(indentation+1));
-        res.append("\n");
-        res.append("params\n");
+        res.append("\t".repeat(indentation+1));
+        res.append("fparams\n");
         for (Ident param : params) {
             res.append(param.toString(indentation+2));
-            res.append("\n");
         }
         res.append(suite.toString(indentation+1));
         return  res.toString();

@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Binop;
 import terminaux.Token;
 
@@ -39,6 +40,8 @@ public class BinopExpr extends NonTerminal{
     }
 
     public static BinopExpr read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         BinopExpr binopExpr = new BinopExpr();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -80,6 +83,11 @@ public class BinopExpr extends NonTerminal{
     }
 
     public String toString(int indentation) {
-        return "a faire";
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append(this.binop.getValue() + "\n");
+        res.append(expr.toString(indentation+1));
+        res.append(exprBis.toString(indentation+1));
+        return res.toString();
     }
 }

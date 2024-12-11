@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -38,6 +39,8 @@ public class ExprBis extends NonTerminal implements CanBeEmpty, AlternativeRule{
     }
 
     public static ExprBis read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         ExprBis exprBis = new ExprBis();
         try {
             exprBis.setSimpleExprBracket(SimpleExprBracket.read(tokens));

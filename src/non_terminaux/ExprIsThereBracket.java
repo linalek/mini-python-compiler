@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -29,6 +30,8 @@ public class ExprIsThereBracket extends NonTerminal {
     }
 
     public static ExprIsThereBracket read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         ExprIsThereBracket exprIsThereBracket = new ExprIsThereBracket();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -59,9 +62,7 @@ public class ExprIsThereBracket extends NonTerminal {
         res.append("\t".repeat(indentation));
         res.append("exprIsThereBracket");
         res.append(this.expr.toString(indentation+1));
-        res.append("\n");
         res.append(this.isThereBracket.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

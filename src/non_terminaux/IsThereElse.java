@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -25,12 +26,15 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
     }
 
     public static IsThereElse read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         IsThereElse isThereElse = new IsThereElse();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens);
 
-        //on teste si on est vide ou si y'a pas de lese -> on renvoie un vide
+        //on teste si on est vide ou si y'a pas de else -> on renvoie un vide
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 25){
             tokens.removeFirst();
+            System.out.println("else");
         } else {
             return new IsThereElse();
         }
@@ -59,7 +63,6 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
         res.append("\t".repeat(indentation));
         res.append("else\n");
         res.append(suite.toString(indentation+1));
-        res.append("\n");
         }
         return  res.toString();
 

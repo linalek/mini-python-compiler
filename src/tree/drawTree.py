@@ -61,8 +61,8 @@ if __name__ == "__main__":
         if tree:
             graph = Digraph(format='png')
             tree.display(graph)
-            graph.render('src/arbre')
-            print("Arbre sauvegardé sous : 'arbre.png'.")
+            graph.render('src/tree/tree')
+            print("Arbre sauvegardé sous : 'tree.png'.")
         else:
             print("L'arbre ne peut pas être construit.")
 

@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -29,6 +30,8 @@ public class IdentWhat extends NonTerminal{
     }
 
     public static IdentWhat read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         IdentWhat identWhat = new IdentWhat();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -54,11 +57,9 @@ public class IdentWhat extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("identWhat");
+        res.append("identWhat\n");
         res.append(this.ident.toString(indentation+1));
-        res.append("\n");
         res.append(this.whatIdentIsIt.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Integ;
 import terminaux.Keyword;
 import terminaux.Str;
@@ -62,6 +63,8 @@ public class Const extends NonTerminal implements AlternativeRule {
     }
 
     public static Const read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+        System.out.println(tokens.getFirst().getValue());
         Const constResult = new Const();
         if (!tokens.isEmpty()){
             if (tokens.getFirst() instanceof Integ){
@@ -75,6 +78,9 @@ public class Const extends NonTerminal implements AlternativeRule {
             } else if (tokens.getFirst().getCode()==34){
                 constResult.setKeywordNone((Keyword) tokens.removeFirst());
             }
+            else {
+                throw new SyntaxException("Impossible de lire une constante");
+            }
         } else {
             throw new SyntaxException("Impossible de lire une constante");
         }
@@ -83,8 +89,7 @@ public class Const extends NonTerminal implements AlternativeRule {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("Const");
-        res.append("\n");
+        res.append("Const\n");
         res.append(this.findNotNull().toString(indentation+1));
         return  res.toString();
     }

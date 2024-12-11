@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import terminaux.Keyword;
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -20,6 +20,8 @@ public class Line extends NonTerminal {
     }
 
     public static Line read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         Line line = new Line();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 

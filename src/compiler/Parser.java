@@ -1,4 +1,5 @@
-import non_terminaux.SyntaxException;
+package compiler;
+
 import terminaux.Token;
 import non_terminaux.File;
 import java.util.ArrayList;

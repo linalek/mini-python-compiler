@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -19,6 +20,8 @@ public class Print extends NonTerminal {
     }
 
     public static Print read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         Print print = new Print();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -63,7 +66,6 @@ public class Print extends NonTerminal {
         res.append("\t".repeat(indentation));
         res.append("print\n");
         res.append(expr.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

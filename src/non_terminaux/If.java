@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -37,6 +38,8 @@ public class If extends NonTerminal{
     }
 
     public static If read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         If myif = new If();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
         //on vérifie le token if
@@ -50,6 +53,7 @@ public class If extends NonTerminal{
         if (!tokens.isEmpty()) {
             try {
                 myif.setExpr(Expr.read(tokens));
+                System.out.println("expr ok\n");
             } catch (SyntaxException e) {
                 tokens = copyTokens;
                 throw new SyntaxException("Lecture d'un expr dans un non terminal If impossible :" + e.getMessage());
@@ -94,11 +98,8 @@ public class If extends NonTerminal{
         res.append("\t".repeat(indentation));
         res.append("if\n");
         res.append(expr.toString(indentation+1));
-        res.append("\n");
         res.append(suite.toString(indentation+1));
-        res.append("\n");
         res.append(isThereElse.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

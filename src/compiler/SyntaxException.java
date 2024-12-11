@@ -1,4 +1,4 @@
-package non_terminaux;
+package compiler;
 
 public class SyntaxException extends Exception {
     public SyntaxException(String message) {

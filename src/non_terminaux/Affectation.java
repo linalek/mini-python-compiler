@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -31,6 +32,7 @@ public class Affectation extends NonTerminal{
     }
 
     public static Affectation read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
         Affectation affectation = new Affectation();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 

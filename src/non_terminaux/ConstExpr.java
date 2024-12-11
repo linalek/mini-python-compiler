@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -29,6 +30,8 @@ public class ConstExpr extends NonTerminal{
     }
 
     public static ConstExpr read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         ConstExpr constExpr = new ConstExpr();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -36,6 +39,7 @@ public class ConstExpr extends NonTerminal{
         if (!tokens.isEmpty()) {
             try {
                 constExpr.setConstConst(Const.read(tokens));
+                System.out.println("const ok \n");
             } catch (SyntaxException e) {
                 tokens = copyTokens;
                 throw new SyntaxException("Lecture d'un const dans un constExpr impossible :" + e.getMessage());
@@ -47,6 +51,7 @@ public class ConstExpr extends NonTerminal{
         //on lit un exprBis
         try{
             constExpr.setExprBis(ExprBis.read(tokens));
+            System.out.println("exprbis ok \n");
         } catch (SyntaxException e) {
             tokens = copyTokens;
             throw new SyntaxException("Lecture d'une exprBis dans un constExpr impossible :" + e.getMessage());

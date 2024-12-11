@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -51,6 +52,8 @@ public class SimpleStmt extends NonTerminal implements AlternativeRule{
 
 
     public static SimpleStmt read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
         SimpleStmt simpleStmt = new SimpleStmt();
         try { //on essaye return
             simpleStmt.setReturnItem(Return.read(tokens));

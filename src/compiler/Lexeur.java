@@ -1,3 +1,5 @@
+package compiler;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -21,9 +23,9 @@ public class Lexeur {
     private int maxLengthIdentifier = 40;
 
     public Lexeur(String text) {
-        this.text = text;
+        this.text = text + "\n ";
         position = 0;
-        length = text.length();
+        length = this.text.length();
         listofindentation = new ArrayList<>();
         listofindentation.add(0);
         listofkeywords = new ArrayList<>();
