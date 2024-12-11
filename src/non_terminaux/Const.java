@@ -62,7 +62,23 @@ public class Const implements AlternativeRule {
     }
 
     public static Const read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Const constResult = new Const();
+        if (!tokens.isEmpty()){
+            if (tokens.getFirst() instanceof Integ){
+                constResult.setInteg((Integ) tokens.removeFirst());
+            } else if (tokens.getFirst() instanceof Str){
+                constResult.setStr((Str) tokens.removeFirst());
+            } else if (tokens.getFirst().getCode()==32){
+                constResult.setKeywordTrue((Keyword) tokens.removeFirst());
+            } else if (tokens.getFirst().getCode()==33){
+                constResult.setKeywordFalse((Keyword) tokens.removeFirst());
+            } else if (tokens.getFirst().getCode()==34){
+                constResult.setKeywordNone((Keyword) tokens.removeFirst());
+            }
+        } else {
+            throw new SyntaxException("Impossible de lire une constante");
+        }
+        return constResult;
     }
 }
 

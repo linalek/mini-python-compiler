@@ -69,6 +69,27 @@ public class Expr implements AlternativeRule {
     }
 
     public static Expr read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        Expr expr = new Expr();
+        try{
+            expr.setConstExpr(ConstExpr.read(tokens));
+        } catch (SyntaxException e) {
+            expr.setIdentWhat(IdentWhat.read(tokens));
+            try {
+                expr.setMinus(Minus.read(tokens));
+            } catch (SyntaxException e1) {
+                expr.setNot(Not.read(tokens));
+                try {
+                    expr.setExprBracket(ExprBracket.read(tokens));
+                } catch (SyntaxException e2) {
+                    try {
+                        expr.setSimpleExprParanthesis(SimpleExprParanthesis.read(tokens));
+                    } catch (SyntaxException e3) {
+                        throw new SyntaxException("Lecture d'une expr impossible");
+                    }
+                }
+            }
+        }
+
+        return expr;
     }
 }
