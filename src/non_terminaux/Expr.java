@@ -93,7 +93,6 @@ public class Expr extends NonTerminal implements AlternativeRule {
         return expr;
     }
     public String toString(int indentation) {
-        Object theRealObject=findNotNull();
-        return  theRealObject.toString(indentation);
+        return  findNotNull().toString(indentation);
     }
 }

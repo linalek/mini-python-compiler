@@ -53,8 +53,7 @@ public class ExprBis extends NonTerminal implements CanBeEmpty, AlternativeRule{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         if (!isItEmpty()) {
-            Object myObject = findNotNull();
-            res.append(myObject.toString(indentation));
+            res.append(findNotNull().toString(indentation));
         }
         return  res.toString();
     }
