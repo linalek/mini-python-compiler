@@ -86,7 +86,6 @@ public class Const extends NonTerminal implements AlternativeRule {
         res.append("Const");
         res.append("\n");
         res.append(this.findNotNull().toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

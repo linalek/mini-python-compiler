@@ -5,6 +5,6 @@ public class Str extends Token{
     }
 
     public String toString(int n){
-        return "\t".repeat(n) + this.value + "\n";
+        return "\t".repeat(n) + "\"" +this.value + "\"\n";
     }
 }

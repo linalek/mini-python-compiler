@@ -46,7 +46,7 @@ public class File extends NonTerminal{
 
         //on lit les def si il y en a
         while(!tokens.isEmpty()){
-            try {
+                try {
                 file.addDef(Def.read(tokens));
             } catch (SyntaxException e) {
                 break;
@@ -81,11 +81,9 @@ public class File extends NonTerminal{
         res.append("File\n");
         for (Def def : defs) {
             res.append(def.toString(indentation+1));
-            res.append("\n");
         }
         for (Stmt stmt : stmts) {
             res.append(stmt.toString(indentation+1));
-            res.append("\n");
         }
         return  res.toString();
     }

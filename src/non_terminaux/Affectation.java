@@ -73,7 +73,6 @@ public class Affectation extends NonTerminal{
         res.append("=\n");
         res.append(ident.toString(indentation+1));
         res.append(expr.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }

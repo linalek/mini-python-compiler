@@ -50,7 +50,6 @@ public class Line extends NonTerminal {
         res.append("\t".repeat(indentation));
         res.append("line\n");
         res.append(this.simpleStmt.toString(indentation+1));
-        res.append("\n");
         return  res.toString();
     }
 }
