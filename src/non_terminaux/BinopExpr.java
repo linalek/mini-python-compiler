@@ -43,7 +43,7 @@ public class BinopExpr extends NonTerminal{
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
          //on lit un binop
-         if (!tokens.isEmpty()) {
+         if (!tokens.isEmpty() && tokens.getFirst() instanceof Binop) {
             binopExpr.setBinop((Binop)tokens.removeFirst());
         } else {
             tokens = copyTokens;
