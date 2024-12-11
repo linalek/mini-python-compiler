@@ -52,7 +52,9 @@ The **Mini Python Compiler** is a Java compiler designed to write the lexical an
 
 ### Prerequisites
 
-- **[Language/Tool Version(s)]:** Ensure you have [required language/tools] installed.
+- **[Language/Tool Version(s)]:** Ensure you have [required language/tools] installed.  
+
+```pip install graphviz```
 
 #### Example:
 
