@@ -58,6 +58,13 @@ public class Stmt implements AlternativeRule {
         }
         return stmt;
     }
-
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("stmt");
+        res.append(this.findNotNull().toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 
 }

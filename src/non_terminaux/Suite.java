@@ -49,6 +49,7 @@ public class Suite implements AlternativeRule {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
+        res.append("suite");
         res.append(this.findNotNull().toString(indentation+1));
         res.append("\n");
         return  res.toString();

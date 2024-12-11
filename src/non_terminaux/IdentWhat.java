@@ -51,4 +51,14 @@ public class IdentWhat {
 
         return identWhat;
     }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("identWhat");
+        res.append(this.ident.toString(indentation+1));
+        res.append("\n");
+        res.append(this.whatIdentIsIt.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }

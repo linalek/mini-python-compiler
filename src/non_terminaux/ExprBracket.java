@@ -100,6 +100,21 @@ public class ExprBracket {
 
         return exprBracket;
     }
-
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("ExprBracket");
+        res.append("\n");
+        res.append("\t".repeat(indentation+1));
+        res.append("ExprBracket");
+        for (Expr expression : expr) {
+            res.append("\n");
+            res.append(expression.toString(indentation+2));
+        }
+        res.append("\n");
+        res.append(this.exprBis.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }
 

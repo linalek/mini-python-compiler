@@ -48,6 +48,7 @@ public class Line  {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
+        res.append("line");
         res.append(this.simpleStmt.toString(indentation+1));
         res.append("\n");
         return  res.toString();

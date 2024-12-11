@@ -80,5 +80,14 @@ public class Const implements AlternativeRule {
         }
         return constResult;
     }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("Const");
+        res.append("\n");
+        res.append(this.findNotNull().toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }
 
