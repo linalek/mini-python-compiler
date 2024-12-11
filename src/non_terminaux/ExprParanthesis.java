@@ -62,7 +62,6 @@ public class ExprParanthesis {
         //exprBis peut etre le mot vide
 
         return exprParanthesis;
-        }
     }
 }
 
