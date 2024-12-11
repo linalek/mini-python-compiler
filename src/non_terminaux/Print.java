@@ -57,4 +57,13 @@ public class Print {
                 }
         return print;
     }
+
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("print\n");
+        res.append(expr.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }

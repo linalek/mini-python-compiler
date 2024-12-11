@@ -89,4 +89,21 @@ public class IsThereBracket implements CanBeEmpty{
 
         return isThereBracket;
     }
+
+    public String toString(int indentation) {
+        if (!isItEmpty()){
+            StringBuilder res = new StringBuilder();
+            res.append("\t".repeat(indentation));
+            res.append("=\n");
+            res.append("[]\n")
+            res.append(expr.toString(indentation+2));
+            res.append("\n");
+            res.append(expr.toString(indentation+1));
+            res.append("\n");
+            return res.toString();
+        }
+        else {
+            return "";
+        }
+    }
 }

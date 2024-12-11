@@ -88,4 +88,17 @@ public class If {
 
         return myif;
     }
+
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("if\n");
+        res.append(expr.toString(indentation+1));
+        res.append("\n");
+        res.append(suite.toString(indentation+1));
+        res.append("\n");
+        res.append(isThereElse.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }
