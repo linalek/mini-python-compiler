@@ -40,14 +40,46 @@ public class ExprBracket {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un exprBracket impossible : [ nécessaire");
+            throw new SyntaxException("Lecture d'un exprBracket impossible : ( nécessaire");
         }
         //on lit une liste d'expr
-        while (!tokens.isEmpty()) {
-            try {
-                exprBracket.addExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                break;
+        //on teste s'il y a une ]
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47){
+            tokens.removeFirst();
+        }
+        else {
+            //on vérifie le premier Expr
+            if (!tokens.isEmpty()) {
+                try {
+                    exprBracket.addExpr(Expr.read(tokens));
+                } catch (SyntaxException e) {
+                    tokens = copyTokens;
+                    throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+                }
+            } else {
+                tokens = copyTokens;
+                throw new SyntaxException("Erreur dans les crochets, il faut un expr");
+            }
+            //implémentation de l'étoile dans la règle pour les paramètres
+            while (!tokens.isEmpty()) {
+                //on vérifie la ,
+                if (tokens.getFirst().getCode() == 48 && !exprBracket.expr.isEmpty()) {
+                    tokens.removeFirst();
+                } else {
+                    break;
+                }
+                //on vérifie s'il y a un expr
+                if (!tokens.isEmpty()) {
+                    try {
+                        exprBracket.addExpr(Expr.read(tokens));
+                    } catch (SyntaxException e) {
+                        tokens = copyTokens;
+                        throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+                    }
+                } else {
+                    tokens = copyTokens; //on revient à comme avant
+                    throw new SyntaxException("Lecture d'un ExprBracket impossible : erreur dans les expr entre crochets");
+                }
             }
         }
         //on vérifie le token ]

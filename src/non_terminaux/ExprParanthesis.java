@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import terminaux.Ident;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -43,11 +44,43 @@ public class ExprParanthesis {
             throw new SyntaxException("Lecture d'un exprBracket impossible : ( nécessaire");
         }
         //on lit une liste d'expr
-        while (!tokens.isEmpty()) {
-            try {
-                exprParanthesis.addExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                break;
+        //on teste s'il y a une )
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
+            tokens.removeFirst();
+        }
+        else {
+            //on vérifie le premier Ident
+            if (!tokens.isEmpty()) {
+                try {
+                    exprParanthesis.addExpr(Expr.read(tokens));
+                } catch (SyntaxException e) {
+                    tokens = copyTokens;
+                    throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+                }
+            } else {
+                tokens = copyTokens;
+                throw new SyntaxException("Erreur dans les parathèses, il faut un expr");
+            }
+            //implémentation de l'étoile dans la règle pour les paramètres
+            while (!tokens.isEmpty()) {
+                //on vérifie la ,
+                if (tokens.getFirst().getCode() == 48 && !exprParanthesis.expr.isEmpty()) {
+                    tokens.removeFirst();
+                } else {
+                    break;
+                }
+                //on vérifie s'il y a un expr
+                if (!tokens.isEmpty()) {
+                    try {
+                        exprParanthesis.addExpr(Expr.read(tokens));
+                    } catch (SyntaxException e) {
+                        tokens = copyTokens;
+                        throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+                    }
+                } else {
+                    tokens = copyTokens; //on revient à comme avant
+                    throw new SyntaxException("Lecture d'un ExprParanthesis impossible : erreur dans les expr entre paranthèses");
+                }
             }
         }
         //on vérifie le token )
@@ -55,7 +88,7 @@ public class ExprParanthesis {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un exprBracket impossible : ) nécessaire");
+            throw new SyntaxException("Lecture d'un exprParanthesis impossible : ) nécessaire");
         }
         //on lit un exprBis
         exprParanthesis.setExprBis(ExprBis.read(tokens));
