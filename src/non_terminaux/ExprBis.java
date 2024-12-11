@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ExprBis implements CanBeEmpty, AlternativeRule{
+public class ExprBis extends NonTerminal implements CanBeEmpty, AlternativeRule{
     private SimpleExprBracket simpleExprBracket;
     private BinopExpr binopExpr;
 
@@ -22,7 +22,7 @@ public class ExprBis implements CanBeEmpty, AlternativeRule{
     }
 
     @Override
-    public Object findNotNull() {
+    public NonTerminal findNotNull() {
         if (simpleExprBracket != null){
             return simpleExprBracket;
         }

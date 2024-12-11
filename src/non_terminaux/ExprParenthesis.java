@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ExprParenthesis {
+public class ExprParenthesis extends NonTerminal{
     private ArrayList<Expr> expr;
     private ExprBis exprBis;
 

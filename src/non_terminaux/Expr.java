@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Expr implements AlternativeRule {
+public class Expr extends NonTerminal implements AlternativeRule {
     private ConstExpr constExpr;
     private IdentWhat identWhat;
     private Minus minus;
@@ -46,7 +46,7 @@ public class Expr implements AlternativeRule {
     }
 
     @Override
-    public Object findNotNull() {
+    public NonTerminal findNotNull() {
         if (constExpr != null) {
             return constExpr;
         }

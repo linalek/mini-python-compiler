@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Affectation {
+public class Affectation extends NonTerminal{
     private Ident ident;
     private Expr expr;
 

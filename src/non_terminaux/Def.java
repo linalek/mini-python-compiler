@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Def {
+public class Def extends NonTerminal{
     private Ident ident;
     private ArrayList<Ident> params;
     private Suite suite;

@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Block {
+public class Block extends NonTerminal{
     private ArrayList<Stmt> stmts;
 
     public Block() {
@@ -63,5 +63,10 @@ public class Block {
         }
 
         return block;
+    }
+
+    @Override
+    public String toString(int indent) {
+        return "a faire";
     }
 }

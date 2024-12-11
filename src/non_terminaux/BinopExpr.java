@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class BinopExpr {
+public class BinopExpr extends NonTerminal{
     private Binop binop;
     private Expr expr;
     private ExprBis exprBis;
@@ -77,5 +77,9 @@ public class BinopExpr {
         }
 
         return binopExpr;
+    }
+
+    public String toString(int indentation) {
+        return "a faire";
     }
 }

@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ConstExpr {
+public class ConstExpr extends NonTerminal{
     private Const constItem;
     private ExprBis exprBis;
 

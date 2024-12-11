@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ExprIsThereBracket {
+public class ExprIsThereBracket extends NonTerminal {
     private Expr expr;
     private IsThereBracket isThereBracket;
 

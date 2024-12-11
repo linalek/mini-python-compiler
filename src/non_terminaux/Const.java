@@ -7,7 +7,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Const implements AlternativeRule {
+public class Const extends NonTerminal implements AlternativeRule {
     private Integ integer;
     private Str string;
     private Keyword keywordTrue;
@@ -42,7 +42,7 @@ public class Const implements AlternativeRule {
         this.keywordNone = keyword;
     }
 
-    public Object findNotNull() {
+    public NonTerminal findNotNull() {
         if (integer != null) {
             return integer;
         }
