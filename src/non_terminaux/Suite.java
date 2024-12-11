@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Suite implements AlternativeRule {
+public class Suite extends NonTerminal implements AlternativeRule {
     private Line line;
     private Block block;
 
@@ -22,7 +22,7 @@ public class Suite implements AlternativeRule {
     }
 
     @Override
-    public Object findNotNull(){
+    public NonTerminal findNotNull(){
         if (this.line != null) {
             return this.line;
         }

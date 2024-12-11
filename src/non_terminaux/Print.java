@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Print {
+public class Print extends NonTerminal {
     private Expr expr;
 
     public Print(){

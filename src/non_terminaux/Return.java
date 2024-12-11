@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Return {
+public class Return extends NonTerminal{
     private Expr expr;
 
     public Return(){

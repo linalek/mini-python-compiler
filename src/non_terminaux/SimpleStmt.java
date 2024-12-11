@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class SimpleStmt implements AlternativeRule{
+public class SimpleStmt extends NonTerminal implements AlternativeRule{
     private Return returnItem;
     private Affectation affectation;
     private ExprIsThereBracket exprIsThereBracket;
@@ -33,7 +33,7 @@ public class SimpleStmt implements AlternativeRule{
         this.returnItem = returnItem;
     }
 
-    public Object findNotNull(){
+    public NonTerminal findNotNull(){
         if (affectation != null){
            return affectation;
         }

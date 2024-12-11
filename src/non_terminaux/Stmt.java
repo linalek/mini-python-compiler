@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Stmt implements AlternativeRule {
+public class Stmt extends NonTerminal implements AlternativeRule {
     private Line line;
     private If ifItem;
     private  For forItem;
@@ -27,7 +27,7 @@ public class Stmt implements AlternativeRule {
         this.forItem = forItem;
     }
 
-    public Object findNotNull(){
+    public NonTerminal findNotNull(){
         if (this.line != null){
             return this.line;
         }

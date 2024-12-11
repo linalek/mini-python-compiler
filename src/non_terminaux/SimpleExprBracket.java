@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class SimpleExprBracket {
+public class SimpleExprBracket extends NonTerminal {
     private Expr expr;
     private ExprBis exprBis;
 

@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class WhatIdentIsIt implements AlternativeRule{
+public class WhatIdentIsIt extends NonTerminal implements AlternativeRule{
     private ExprBis exprBis;
     private ExprParenthesis exprParenthesis;
 
@@ -21,7 +21,7 @@ public class WhatIdentIsIt implements AlternativeRule{
         this.exprParenthesis = exprParenthesis;
     }
 
-    public Object findNotNull() {
+    public NonTerminal findNotNull() {
         if (exprBis != null) {
             return exprBis;
         }
