@@ -10,5 +10,8 @@ public class Ident extends Token {
     public static int getNumber() {
         return number;
     }
-    
+
+    public String toString(int n){
+        return "\t".repeat(n) + this.value + "\n";
+    }
 }

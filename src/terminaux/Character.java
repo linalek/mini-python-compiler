@@ -6,4 +6,8 @@ public class Character extends Token {
         super(value, code);
     }
 
+    public String toString(int n){
+        return "\t".repeat(n) + this.value + "\n";
+    }
+
 }

@@ -42,7 +42,7 @@ public class Const extends NonTerminal implements AlternativeRule {
         this.keywordNone = keyword;
     }
 
-    public NonTerminal findNotNull() {
+    public Token findNotNull() {
         if (integer != null) {
             return integer;
         }

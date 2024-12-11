@@ -10,5 +10,8 @@ public class Integ extends Token {
     public int getNumber() {
         return number;
     }
-    
+
+    public String toString(int n){
+        return "\t".repeat(n) + this.value + "\n";
+    }
 }

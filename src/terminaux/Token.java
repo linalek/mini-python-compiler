@@ -15,4 +15,6 @@ public abstract class Token {
     public int getCode() {
         return code;
     }
+
+    public abstract String toString(int n);
 }
