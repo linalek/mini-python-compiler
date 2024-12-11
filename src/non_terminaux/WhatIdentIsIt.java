@@ -32,6 +32,16 @@ public class WhatIdentIsIt implements AlternativeRule{
     }
 
     public static WhatIdentIsIt read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        WhatIdentIsIt whatIdentIsIt = new WhatIdentIsIt();
+        try {
+            whatIdentIsIt.setExprParanthesis(ExprParanthesis.read(tokens));
+        } catch (SyntaxException s1) {
+            try {
+                whatIdentIsIt.setExprBis(ExprBis.read(tokens));
+            } catch (SyntaxException s2){
+                throw new SyntaxException("Lecture de WhatIdentIsIt impossible");
+            }
+        }
+        return whatIdentIsIt;
     }
 }
