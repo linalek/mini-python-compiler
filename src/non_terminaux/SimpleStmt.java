@@ -17,6 +17,22 @@ public class SimpleStmt implements AlternativeRule{
         print = null;
     }
 
+    public void setAffectation(Affectation affectation) {
+        this.affectation = affectation;
+    }
+
+    public void setExprIsThereBracket(ExprIsThereBracket exprIsThereBracket) {
+        this.exprIsThereBracket = exprIsThereBracket;
+    }
+
+    public void setPrint(Print print) {
+        this.print = print;
+    }
+
+    public void setReturnItem(Return returnItem) {
+        this.returnItem = returnItem;
+    }
+
     public Object findNotNull(){
         if (affectation != null){
            return affectation;
@@ -35,6 +51,26 @@ public class SimpleStmt implements AlternativeRule{
 
 
     public static SimpleStmt read(ArrayList<Token> tokens) throws SyntaxException {
-        return null;
+        SimpleStmt simpleStmt = new SimpleStmt();
+        try {
+            //on lit affectation s'il y a un = en 2ᵉ position (LL2 ici)
+            if (!tokens.isEmpty() && tokens.get(1).getCode()==50) {
+                simpleStmt.setAffectation(Affectation.read(tokens));
+            } else { //sinon, on essaye ExprIsThereBracket
+                simpleStmt.setExprIsThereBracket(ExprIsThereBracket.read(tokens));
+            }
+        } catch (SyntaxException s){
+            try { //on essaye return
+                simpleStmt.setReturnItem(Return.read(tokens));
+            } catch (SyntaxException s1){
+                try { //on essaye print
+                    simpleStmt.setPrint(Print.read(tokens));
+                }
+                catch (SyntaxException s2){
+                    throw new SyntaxException("Lecture de simple stmt impossible");
+                }
+            }
+        }
+        return simpleStmt;
     }
 }
