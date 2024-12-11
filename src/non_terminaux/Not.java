@@ -61,4 +61,14 @@ public class Not {
 
         return not;
     }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("not\n");
+        res.append(expr.toString(indentation+1));
+        res.append("\n");
+        res.append(exprBis.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }

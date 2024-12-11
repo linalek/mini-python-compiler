@@ -71,7 +71,22 @@ public class File  {
         }
 
         return file;
+    }
 
-
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("File\n");
+        for (Def def : defs) {
+            res.append("\n");
+            res.append(def.toString(indentation+1));
+        }
+        res.append("\n");
+        for (Stmt stmt : stmts) {
+            res.append("\n");
+            res.append(stmt.toString(indentation+1));
+        }
+        res.append("\n");
+        return  res.toString();
     }
 }

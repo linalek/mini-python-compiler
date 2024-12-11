@@ -54,4 +54,13 @@ public class ExprIsThereBracket {
 
         return exprIsThereBracket;
     }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append(this.expr.toString(indentation+1));
+        res.append("\n");
+        res.append(this.isThereBracket.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }

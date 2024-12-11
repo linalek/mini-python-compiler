@@ -74,4 +74,12 @@ public class SimpleStmt implements AlternativeRule{
 
         return simpleStmt;
     }
+
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append(this.findNotNull().toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }

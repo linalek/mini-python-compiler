@@ -44,4 +44,12 @@ public class Return {
 
         return myreturn;
     }
+
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append(this.expr.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }
