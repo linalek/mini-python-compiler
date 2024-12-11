@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Not {
+public class Not extends NonTerminal{
     private Expr expr;
     private ExprBis exprBis;
 

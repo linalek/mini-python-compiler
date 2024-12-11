@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class IsThereElse implements CanBeEmpty{
+public class IsThereElse extends NonTerminal implements CanBeEmpty{
     private Suite suite;
 
     public IsThereElse(){

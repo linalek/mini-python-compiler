@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class If {
+public class If extends NonTerminal{
     private Expr expr;
     private Suite suite;
     private IsThereElse isThereElse;

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import terminaux.Keyword;
 import terminaux.Token;
 
-public class File  {
+public class File extends NonTerminal{
     private ArrayList<Def> defs;
     private ArrayList<Stmt> stmts;
 

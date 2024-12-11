@@ -4,7 +4,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class IsThereBracket implements CanBeEmpty{
+public class IsThereBracket extends NonTerminal implements CanBeEmpty{
 
     private Expr expr1;
     private Expr expr2;
@@ -96,9 +96,9 @@ public class IsThereBracket implements CanBeEmpty{
             res.append("\t".repeat(indentation));
             res.append("=\n");
             res.append("[]\n");
-            res.append(expr.toString(indentation+2));
+            res.append(expr1.toString(indentation+2));
             res.append("\n");
-            res.append(expr.toString(indentation+1));
+            res.append(expr2.toString(indentation+1));
             res.append("\n");
             return res.toString();
         }

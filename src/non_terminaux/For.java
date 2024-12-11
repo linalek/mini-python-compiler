@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class For {
+public class For extends NonTerminal{
     private Ident ident;
     private Expr expr;
     private Suite suite;

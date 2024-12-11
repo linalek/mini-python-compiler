@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class IdentWhat {
+public class IdentWhat extends NonTerminal{
     private Ident ident;
     private WhatIdentIsIt whatIdentIsIt;
 

@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Line  {
+public class Line extends NonTerminal {
     private SimpleStmt simpleStmt;
 
     public Line(){
