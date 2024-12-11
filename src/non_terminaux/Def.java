@@ -135,5 +135,18 @@ public class Def {
 
         return def;
     }
-
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("function\n");
+        res.append(ident.toString(indentation+1));
+        res.append("\n");
+        res.append("params\n");
+        for (Ident param : params) {
+            res.append(param.toString(indentation+2));
+            res.append("\n");
+        }
+        res.append(suite.toString(indentation+1));
+        return  res.toString();
+    }
 }

@@ -100,5 +100,19 @@ public class ExprParenthesis {
 
         return exprParenthesis;
     }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("exprParenthesis\n");
+        res.append("\t".repeat(indentation+1));
+        res.append("parenthesis\n");
+        for (Expr oneExpr : expr) {
+            res.append(oneExpr.toString(indentation + 2));
+            res.append("\n");
+        }
+        res.append(exprBis.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }
 

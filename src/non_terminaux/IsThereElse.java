@@ -52,4 +52,16 @@ public class IsThereElse implements CanBeEmpty{
         }
         return isThereElse;
     }
+    public String toString(int indentation) {
+
+        StringBuilder res = new StringBuilder();
+        if (!isItEmpty()){
+        res.append("\t".repeat(indentation));
+        res.append("else\n");
+        res.append(suite.toString(indentation+1));
+        res.append("\n");
+        }
+        return  res.toString();
+
+    }
 }

@@ -50,4 +50,12 @@ public class ExprBis implements CanBeEmpty, AlternativeRule{
         }
         return exprBis;
     }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        if (!isItEmpty()) {
+            Object myObject = findNotNull();
+            res.append(myObject.toString(indentation));
+        }
+        return  res.toString();
+    }
 }

@@ -92,4 +92,8 @@ public class Expr implements AlternativeRule {
 
         return expr;
     }
+    public String toString(int indentation) {
+        Object theRealObject=findNotNull();
+        return  theRealObject.toString(indentation);
+    }
 }

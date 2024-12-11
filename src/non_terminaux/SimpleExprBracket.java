@@ -73,4 +73,14 @@ public class SimpleExprBracket {
 
         return simpleExprBracket;
     }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("simpleExprBracket\n");
+        res.append(expr.toString(indentation+1));
+        res.append("\n");
+        res.append(exprBis.toString(indentation+1));
+        res.append("\n");
+        return  res.toString();
+    }
 }
