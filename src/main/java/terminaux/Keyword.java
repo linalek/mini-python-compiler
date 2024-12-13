@@ -1,8 +1,8 @@
 package terminaux;
 public class Keyword extends Token {
     
-    public Keyword(String value, int code) {
-        super(value, code);
+    public Keyword(String value, int code, int line) {
+        super(value, code, line);
     }
 
     public String toString(int n){

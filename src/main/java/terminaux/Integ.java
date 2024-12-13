@@ -2,8 +2,8 @@ package terminaux;
 public class Integ extends Token {
     private int number;
     
-    public Integ(String value, int code, int number) {
-        super(value, code);
+    public Integ(String value, int code, int number, int line) {
+        super(value, code, line);
         this.number = number;
     }
 

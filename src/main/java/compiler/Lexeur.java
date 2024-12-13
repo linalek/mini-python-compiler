@@ -15,6 +15,7 @@ public class Lexeur {
     private String text;
     private int length;
     private int position; //indice du caractère en cours de lecture
+    private int line; //indice de la ligne en cours de lecture
     private ArrayList<Integer> listofindentation; // liste des longeurs d'indentations
     public ArrayList<Token> tokens; //ce qui nous interresse à la fin
     private String[] symbols_binop;
@@ -25,6 +26,7 @@ public class Lexeur {
     public Lexeur(String text) {
         this.text = text + "\n ";
         position = 0;
+        line = 1;
         length = this.text.length();
         listofindentation = new ArrayList<>();
         listofindentation.add(0);
@@ -38,6 +40,7 @@ public class Lexeur {
     public void analyze() throws LexicalException {
         while (this.position < this.length) {
             if (getChar() == '\n') {
+                line++;
                 readNewLine();
             } 
             else if (getChar() == ' ') {
@@ -106,7 +109,7 @@ public class Lexeur {
 
 
     private void readNewLine() { // gère l'indentation et ajoute les tokens NEWLINE BEGIN et END
-        this.tokens.add(new Keyword("NEWLINE", 20)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
+        this.tokens.add(new Keyword("NEWLINE", 20, line)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
         this.position++;    
         int i = 0;
         while (this.position < this.length && getChar() == ' ') {
@@ -115,11 +118,11 @@ public class Lexeur {
         }
         if (i > this.listofindentation.getLast()) { // si l'indentation est plus grande que la précédente on ajoute un BEGIN
             this.listofindentation.add(i);
-            this.tokens.add(new Keyword("BEGIN", 21));
+            this.tokens.add(new Keyword("BEGIN", 21, line));
         } else if (i < this.listofindentation.getLast()) { // si l'indentation est plus petite que la précédente on ajoute un END
             while (i < this.listofindentation.getLast()) {
                 this.listofindentation.removeLast();
-                this.tokens.add(new Keyword("END", 22));
+                this.tokens.add(new Keyword("END", 22, line));
             }
         }
 
@@ -149,7 +152,7 @@ public class Lexeur {
             throw new LexicalException("caractère après entier impossible : " + this.text.charAt(this.position-1) + getChar());
         }
 
-        this.tokens.add(new Integ(value, 42, Integer.parseInt(value)));
+        this.tokens.add(new Integ(value, 42, Integer.parseInt(value), line));
     }
 
     private void readString() throws LexicalException { // gère la lecture des strings
@@ -166,7 +169,7 @@ public class Lexeur {
         }
 
         this.position++;
-        this.tokens.add(new Str(value,43));
+        this.tokens.add(new Str(value,43, line));
     }
 
     private void readBinop() throws LexicalException {
@@ -187,10 +190,10 @@ public class Lexeur {
         
         int code = getOpCode(binop);
         if (code != -1) {
-            tokens.add(new Binop(binop, code)); 
+            tokens.add(new Binop(binop, code, line));
         } else {
             if (binop.equals("=")){
-                tokens.add(new Character("=",50));
+                tokens.add(new Character("=",50, line));
             }
             else {
                 throw new LexicalException("Opérateur non reconnu : " + binop);
@@ -214,28 +217,28 @@ public class Lexeur {
 
         
         if (code==30 || code==31) { //or ou and
-            tokens.add(new Binop(value, code));
+            tokens.add(new Binop(value, code, line));
         }
         else if (code>=20) { //si c'est un keyword
-            tokens.add(new Keyword(value, code));
+            tokens.add(new Keyword(value, code, line));
         }
         else {
-            tokens.add(new Ident(value,41));
+            tokens.add(new Ident(value,41, line));
         }
 
     }
 
     private void readSimpleCharacter(){
         char character = getChar();
-        Integer code = getCharCode(character);
-        tokens.add(new Character(String.valueOf(character), code)); 
+        int code = getCharCode(character);
+        tokens.add(new Character(String.valueOf(character), code, line));
         this.position++;
     }
 
     private void readEndOfFile(){
         for (int i = 0; i < listofindentation.size()-1;i++){ //si il reste des begin non fermé
-            tokens.add(new Keyword("END", 22));
+            tokens.add(new Keyword("END", 22, line));
         } 
-        tokens.add(new Keyword("EOF", 37));  //on finit par EOF
+        tokens.add(new Keyword("EOF", 37, line));  //on finit par EOF
     }
 }

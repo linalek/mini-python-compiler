@@ -2,8 +2,8 @@ package terminaux;
 public class Ident extends Token {
     private static int number = 0;
     
-    public Ident(String value, int code) {
-        super(value, code);
+    public Ident(String value, int code, int line) {
+        super(value, code, line);
         number++;
     }
     
