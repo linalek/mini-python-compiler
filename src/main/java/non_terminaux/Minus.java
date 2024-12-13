@@ -1,0 +1,75 @@
+package non_terminaux;
+
+import compiler.SyntaxException;
+import terminaux.Token;
+
+import java.util.ArrayList;
+
+public class Minus extends NonTerminal{
+    private Expr expr;
+    private ExprBis exprBis;
+
+    public Minus() {
+        this.expr = null;
+        this.exprBis = null;
+    }
+
+    public void setExpr(Expr expr) {
+        this.expr = expr;
+    }
+
+    public void setExprBis(ExprBis exprBis) {
+        this.exprBis = exprBis;
+    }
+
+    public Expr getExpr() {
+        return expr;
+    }
+    public ExprBis getExprBis() {
+        return exprBis;
+    }
+
+    public static Minus read(ArrayList<Token> tokens) throws SyntaxException {
+        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
+        Minus minus = new Minus();
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+        //on vérifie le -
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 2) {
+            tokens.removeFirst();
+        } else {
+            tokens = copyTokens; //on revient à comme avant
+            throw new SyntaxException("Lecture d'un minus impossible : - nécessaire");
+        }
+        //on lit un expr
+        if (!tokens.isEmpty()) {
+            try {
+                minus.setExpr(Expr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une expr dans un minus impossible :" + e.getMessage());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un minus impossible : expr nécessaire");
+        }
+        //on lit un exprBis
+        try{
+            minus.setExprBis(ExprBis.read(tokens));
+        } catch (SyntaxException e) {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'une exprBis dans un minus impossible :" + e.getMessage());
+        }
+
+
+        return minus;
+    }
+    public String toString(int indentation) {
+        StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indentation));
+        res.append("-\n");
+        res.append(expr.toString(indentation+1));
+        res.append(exprBis.toString(indentation+1));
+        return  res.toString();
+    }
+}

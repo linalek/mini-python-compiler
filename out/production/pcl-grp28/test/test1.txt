@@ -1,2 +1,0 @@
-x ="ceci est un test"
-y = None

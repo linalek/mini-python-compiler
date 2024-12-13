@@ -1,0 +1,241 @@
+package compiler;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import terminaux.Binop;
+import terminaux.Character;
+import terminaux.Ident;
+import terminaux.Integ;
+import terminaux.Keyword;
+import terminaux.Str;
+import terminaux.Token;
+
+public class Lexeur {
+    private String text;
+    private int length;
+    private int position; //indice du caractère en cours de lecture
+    private ArrayList<Integer> listofindentation; // liste des longeurs d'indentations
+    public ArrayList<Token> tokens; //ce qui nous interresse à la fin
+    private String[] symbols_binop;
+    private String[] symbols_characters;
+    private ArrayList<String> listofkeywords;
+    private int maxLengthIdentifier = 40;
+
+    public Lexeur(String text) {
+        this.text = text + "\n ";
+        position = 0;
+        length = this.text.length();
+        listofindentation = new ArrayList<>();
+        listofindentation.add(0);
+        listofkeywords = new ArrayList<>();
+        listofkeywords.addAll(Arrays.asList("NEWLINE", "BEGIN", "END", "if" , "then" , "else" , "for" , "in" , "return" , "def" , "and" , "or" , "True" , "False" , "None" , "print" , "not", "EOF"));
+        tokens = new ArrayList<Token>();
+        symbols_binop = new String[]{"+", "-", "*", "//", "%", "<=", ">=", "<", ">", "!=", "=="};
+        symbols_characters = new String[]{"(", ")", "[", "]", ",", ":"}; //le = est lu avec les binop
+    }
+
+    public void analyze() throws LexicalException {
+        while (this.position < this.length) {
+            if (getChar() == '\n') {
+                readNewLine();
+            } 
+            else if (getChar() == ' ') {
+                this.position++; // on ignore les espaces
+            }
+            else if (isLetter(getChar()) || getChar() == '_') {
+                readIdentifier();
+            } 
+            else if (isDigit(getChar())) {
+                readInteger();
+            } 
+            else if (getChar() == '#') {
+                readComment();
+            }
+            else if (getChar() == '"') {
+                readString();
+            }
+            else if (canBeBinOp(getChar())) {
+                readBinop();
+            } 
+            else if (isSimpleChar(getChar())){
+                readSimpleCharacter();
+            }
+            else{
+                throw new LexicalException("Caractère non reconnu : " + getChar());
+            }
+        }
+        readEndOfFile();
+    }
+
+    private boolean isLetter(char c) { // vérifie si le caractère est une lettre majuscule ou minuscule
+        return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+    }
+
+    private boolean isDigit(char c) { // vérifie si le caractère est un chiffre
+        return c >= '0' && c <= '9';
+    }
+
+    private boolean isSimpleChar(char c) { //vérifie si le caractère
+        String s = "()[],:";
+        return s.contains(String.valueOf(c));
+    }
+
+    public boolean canBeBinOp(char c) {//vérifie si le caractère est une opération binaire
+        String s = "+-*/%<>!=";
+        return s.contains(String.valueOf(c));
+    }
+
+    private int isThatAKeyword(String keyword){ // retourne 19 si ce n'est pas un keyword et le code du keyword si s'en est un
+        return listofkeywords.indexOf(keyword)+20; 
+    }
+
+    private int getOpCode(String operator) {
+        int index = Arrays.asList(symbols_binop).indexOf(operator);
+        return index != -1 ? index + 1 : -1;
+    }
+
+    private int getCharCode(char character) {
+        int index = Arrays.asList(symbols_characters).indexOf(String.valueOf(character));
+        return index != -1 ? index + 44 : -1;
+    }
+
+    private char getChar(){ //donne le caractère en cours de lecture
+        return this.text.charAt(this.position);
+    }
+
+
+    private void readNewLine() { // gère l'indentation et ajoute les tokens NEWLINE BEGIN et END
+        this.tokens.add(new Keyword("NEWLINE", 20)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
+        this.position++;    
+        int i = 0;
+        while (this.position < this.length && getChar() == ' ') {
+            i++;
+            this.position++;
+        }
+        if (i > this.listofindentation.getLast()) { // si l'indentation est plus grande que la précédente on ajoute un BEGIN
+            this.listofindentation.add(i);
+            this.tokens.add(new Keyword("BEGIN", 21));
+        } else if (i < this.listofindentation.getLast()) { // si l'indentation est plus petite que la précédente on ajoute un END
+            while (i < this.listofindentation.getLast()) {
+                this.listofindentation.removeLast();
+                this.tokens.add(new Keyword("END", 22));
+            }
+        }
+
+    }
+
+    private void readComment(){  //gère la lecture des commentaires
+        this.position++;
+        while (this.position < this.length && getChar() != '\n') {
+            this.position++;
+        }
+    }
+
+    private void readInteger() throws LexicalException { // gère la lecture des entiers
+        String value = String.valueOf(getChar());
+        this.position ++;
+
+        if (Integer.parseInt(value) != 0){
+            while (isDigit(getChar())){
+                value += getChar();
+                this.position++;
+            }
+        }
+
+        //ne peuvent suivre un entier que les caractères : "+-*/%<>!= \n([]),:"
+        String nextPossible = "+-*/%<>!= \n([]),:";
+        if (!(nextPossible.contains(String.valueOf(getChar())))){
+            throw new LexicalException("caractère après entier impossible : " + this.text.charAt(this.position-1) + getChar());
+        }
+
+        this.tokens.add(new Integ(value, 42, Integer.parseInt(value)));
+    }
+
+    private void readString() throws LexicalException { // gère la lecture des strings
+        String value = "";
+        this.position ++;
+
+        while (this.position < this.length && getChar() != '"'){
+                value += getChar();
+                this.position++;
+        }
+
+        if (this.position >= this.length) {
+            throw new LexicalException("Chaîne de caractères non terminée");
+        }
+
+        this.position++;
+        this.tokens.add(new Str(value,43));
+    }
+
+    private void readBinop() throws LexicalException {
+        String binop = String.valueOf(getChar()); 
+        this.position++;
+    
+        // On regarde s'il y a un second caractère
+        if (this.position < this.length) {
+            char nextChar = getChar();
+            String possibleTwoCharOp = binop + nextChar;
+            for (String op: symbols_binop){
+                if (possibleTwoCharOp.equals(op)){
+                    binop = possibleTwoCharOp;
+                    this.position++;
+                }
+            }
+        }
+        
+        int code = getOpCode(binop);
+        if (code != -1) {
+            tokens.add(new Binop(binop, code)); 
+        } else {
+            if (binop.equals("=")){
+                tokens.add(new Character("=",50));
+            }
+            else {
+                throw new LexicalException("Opérateur non reconnu : " + binop);
+            }
+        }
+    }
+
+    private void readIdentifier() throws LexicalException {
+        int i = 0;
+        String value = "";
+        String nextPossible = "+-*/%<>!= \n([]),:";
+        while (this.position < this.length && !(nextPossible.contains(String.valueOf(getChar()))) && i<maxLengthIdentifier){
+            value += getChar();
+            this.position++;
+            i++;
+        }
+        if (i>=maxLengthIdentifier){
+            throw new LexicalException("Identificateur trop long : " + value);
+        }
+        int code=isThatAKeyword(value);
+
+        
+        if (code==30 || code==31) { //or ou and
+            tokens.add(new Binop(value, code));
+        }
+        else if (code>=20) { //si c'est un keyword
+            tokens.add(new Keyword(value, code));
+        }
+        else {
+            tokens.add(new Ident(value,41));
+        }
+
+    }
+
+    private void readSimpleCharacter(){
+        char character = getChar();
+        Integer code = getCharCode(character);
+        tokens.add(new Character(String.valueOf(character), code)); 
+        this.position++;
+    }
+
+    private void readEndOfFile(){
+        for (int i = 0; i < listofindentation.size()-1;i++){ //si il reste des begin non fermé
+            tokens.add(new Keyword("END", 22));
+        } 
+        tokens.add(new Keyword("EOF", 37));  //on finit par EOF
+    }
+}
