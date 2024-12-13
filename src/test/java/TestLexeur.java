@@ -1,8 +1,8 @@
 import java.util.ArrayList;
 
-import java.compiler.Lexeur;
-import java.compiler.LexicalException;
-import java.terminaux.Token;
+import compiler.Lexeur;
+import compiler.LexicalException;
+import terminaux.Token;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
