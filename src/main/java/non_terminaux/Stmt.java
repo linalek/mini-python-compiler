@@ -54,7 +54,7 @@ public class Stmt extends NonTerminal implements AlternativeRule {
                 try {
                     stmt.setFor(For.read(tokens));
                 } catch (SyntaxException s3) {
-                    throw new SyntaxException("Lecture de Stmt impossible");
+                    throw new SyntaxException("Lecture de Stmt impossible, à la ligne : "+ tokens.getFirst().getLine());
                 }
             }
         }

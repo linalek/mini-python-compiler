@@ -79,10 +79,10 @@ public class Const extends NonTerminal implements AlternativeRule {
                 constResult.setKeywordNone((Keyword) tokens.removeFirst());
             }
             else {
-                throw new SyntaxException("Impossible de lire une constante");
+                throw new SyntaxException("Impossible de lire une constante, à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
-            throw new SyntaxException("Impossible de lire une constante");
+            throw new SyntaxException("Impossible de lire une constante, à la ligne : "+ tokens.getFirst().getLine());
         }
         return constResult;
     }

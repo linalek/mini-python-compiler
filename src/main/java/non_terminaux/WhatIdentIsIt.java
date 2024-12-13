@@ -46,7 +46,7 @@ public class WhatIdentIsIt extends NonTerminal implements AlternativeRule, CanBe
             try {
                 whatIdentIsIt.setExprBis(ExprBis.read(tokens));
             } catch (SyntaxException s2){
-                throw new SyntaxException("Lecture de WhatIdentIsIt impossible");
+                throw new SyntaxException("Lecture de WhatIdentIsIt impossible, à la ligne : "+ tokens.getFirst().getLine());
             }
         }
         return whatIdentIsIt;

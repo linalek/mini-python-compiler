@@ -40,7 +40,7 @@ public class SimpleExprParenthesis extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ( nécessaire");
+            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
          //on lit un expr
@@ -49,11 +49,11 @@ public class SimpleExprParenthesis extends NonTerminal{
                 simpleExprParenthesis.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : expr nécessaire après un =");
+            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : expr nécessaire après un =, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         // on vérifie s'il y a )
@@ -61,7 +61,7 @@ public class SimpleExprParenthesis extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ) nécessaire");
+            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ) nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un exprBis
@@ -69,7 +69,7 @@ public class SimpleExprParenthesis extends NonTerminal{
             simpleExprParenthesis.setExprBis(ExprBis.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return simpleExprParenthesis;

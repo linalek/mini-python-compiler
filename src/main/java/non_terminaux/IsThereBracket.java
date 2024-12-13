@@ -54,11 +54,11 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
                 isThereBracket.setExpr1(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un [");
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un [, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le ]
@@ -66,7 +66,7 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : ] nécessaire");
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le =
@@ -74,7 +74,7 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : = nécessaire");
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : = nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un expr
@@ -83,11 +83,11 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
                 isThereBracket.setExpr2(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un =");
+            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un =, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return isThereBracket;

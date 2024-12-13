@@ -41,18 +41,18 @@ public class ExprIsThereBracket extends NonTerminal {
                 exprIsThereBracket.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un exprIsThereBracket impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans un exprIsThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un exprIsThereBracket impossible : Expr nécessaire");
+            throw new SyntaxException("Lecture d'un exprIsThereBracket impossible : Expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un isThereBracket
         try {
             exprIsThereBracket.setIsThereBracket(IsThereBracket.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un isThereBracket dans un exprIsThereBracket impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'un isThereBracket dans un exprIsThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return exprIsThereBracket;

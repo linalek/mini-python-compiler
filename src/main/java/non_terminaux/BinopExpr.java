@@ -50,7 +50,7 @@ public class BinopExpr extends NonTerminal{
             binopExpr.setBinop((Binop)tokens.removeFirst());
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une binOpExpr impossible : binOp nécessaire");
+            throw new SyntaxException("Lecture d'une binOpExpr impossible : binOp nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         // on lit un expr
@@ -59,11 +59,11 @@ public class BinopExpr extends NonTerminal{
                 binopExpr.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une binOpExpr impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans une binOpExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une binOpExpr impossible : expr nécessaire après un binOp");
+            throw new SyntaxException("Lecture d'une binOpExpr impossible : expr nécessaire après un binOp, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un exprBis
@@ -72,11 +72,11 @@ public class BinopExpr extends NonTerminal{
                 binopExpr.setExprBis(ExprBis.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une exprBis dans une binOpExpr impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une exprBis dans une binOpExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une binOpExpr impossible : exprBis nécessaire après expr");
+            throw new SyntaxException("Lecture d'une binOpExpr impossible : exprBis nécessaire après expr, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return binopExpr;

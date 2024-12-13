@@ -66,7 +66,7 @@ public class File extends NonTerminal{
             }
         } if (file.stmts.isEmpty()) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN : " + s);
+            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN : " + s + ", à la ligne : "+ tokens.getFirst().getLine());
         } // on doit au moins avoir 1 stmt
 
         //on vérifie le EOF

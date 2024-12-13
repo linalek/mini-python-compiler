@@ -42,14 +42,14 @@ public class IdentWhat extends NonTerminal{
         } else {
             //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un identWhat impossible : ident nécessaire");
+            throw new SyntaxException("Lecture d'un identWhat impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un whatIdentIsIt
         try{
             identWhat.setWhatIdentIsIt(WhatIdentIsIt.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un whatIdentIsIt impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'un whatIdentIsIt impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return identWhat;

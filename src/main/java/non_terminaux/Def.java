@@ -53,7 +53,7 @@ public class Def extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un def impossible : def nécessaire");
+            throw new SyntaxException("Lecture d'un def impossible : def nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie s'il y a un ident
@@ -63,7 +63,7 @@ public class Def extends NonTerminal{
         } else {
             //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un def impossible : ident nécessaire");
+            throw new SyntaxException("Lecture d'un def impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le (
@@ -71,7 +71,7 @@ public class Def extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un def impossible : ( nécessaire");
+            throw new SyntaxException("Lecture d'un def impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on teste s'il y a une )
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
@@ -85,7 +85,7 @@ public class Def extends NonTerminal{
             }
             else{
                 tokens = copyTokens;
-                throw new SyntaxException("Erreur dans les paramètres du def");
+                throw new SyntaxException("Erreur dans les paramètres du def, , à la ligne : "+ tokens.getFirst().getLine());
             }
             //implémentation de l'étoile dans la règle pour les paramètres
             while (!tokens.isEmpty()) {
@@ -104,7 +104,7 @@ public class Def extends NonTerminal{
                 }
                 else {
                     tokens = copyTokens; //on revient à comme avant
-                    throw new SyntaxException("Lecture d'un def impossible : erreur dans les paramètres");
+                    throw new SyntaxException("Lecture d'un def impossible : erreur dans les paramètres, à la ligne : "+ tokens.getFirst().getLine());
                 }
             }
             //on vérifie la )
@@ -112,7 +112,7 @@ public class Def extends NonTerminal{
                 tokens.removeFirst();
             }else {
                 tokens = copyTokens; //on revient à comme avant
-                throw new SyntaxException("Lecture d'un def impossible : ) nécessaire");
+                throw new SyntaxException("Lecture d'un def impossible : ) nécessaire, à la ligne : "+ tokens.getFirst().getLine());
             }
         }
 
@@ -121,7 +121,7 @@ public class Def extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un def impossible : : nécessaire");
+            throw new SyntaxException("Lecture d'un def impossible : : nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie s'il y a une suite
@@ -130,11 +130,11 @@ public class Def extends NonTerminal{
                 def.setSuite(Suite.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une suite dans un def impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une suite dans un def impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un def impossible : suite nécessaire après un :");
+            throw new SyntaxException("Lecture d'un def impossible : suite nécessaire après un :, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return def;

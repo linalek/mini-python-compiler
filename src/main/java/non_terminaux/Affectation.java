@@ -43,7 +43,7 @@ public class Affectation extends NonTerminal{
         } else {
             //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une affectation impossible : ident nécessaire");
+            throw new SyntaxException("Lecture d'une affectation impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le =
@@ -51,7 +51,7 @@ public class Affectation extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une affectation impossible : = après ident nécessaire");
+            throw new SyntaxException("Lecture d'une affectation impossible : = après ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un expr
@@ -60,11 +60,11 @@ public class Affectation extends NonTerminal{
                 affectation.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une affectation impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans une affectation impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une affectation impossible : expr nécessaire après un =");
+            throw new SyntaxException("Lecture d'une affectation impossible : expr nécessaire après un =, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return affectation;

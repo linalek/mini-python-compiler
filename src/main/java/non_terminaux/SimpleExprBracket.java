@@ -41,7 +41,7 @@ public class SimpleExprBracket extends NonTerminal {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : [ nécessaire");
+            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : [ nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un expr
@@ -50,11 +50,11 @@ public class SimpleExprBracket extends NonTerminal {
                 simpleExprBracket.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un simpleExprBracket impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : expr nécessaire après un [");
+            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : expr nécessaire après un [, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le ]
@@ -62,7 +62,7 @@ public class SimpleExprBracket extends NonTerminal {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ] nécessaire");
+            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un exprBis
@@ -70,7 +70,7 @@ public class SimpleExprBracket extends NonTerminal {
             simpleExprBracket.setExprBis(ExprBis.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un simpleExprBracket impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une exprBis dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
         }
 
 

@@ -30,14 +30,14 @@ public class Print extends NonTerminal {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal Print impossible : token print nécessaire");
+            throw new SyntaxException("Lecture d'un non terminal Print impossible : token print nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on vérifie le token (
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal Print impossible : ( nécessaire");
+            throw new SyntaxException("Lecture d'un non terminal Print impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit une Expr
         if (!tokens.isEmpty()) {
@@ -45,18 +45,18 @@ public class Print extends NonTerminal {
                 print.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une Expr dans un non terminal Print impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une Expr dans un non terminal Print impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal Print impossible : Expr nécessaire");
+            throw new SyntaxException("Lecture d'un non terminal Print impossible : Expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on vérifie le token )
                 if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
                     tokens.removeFirst();
                 } else {
                     tokens = copyTokens; //on revient à comme avant
-                    throw new SyntaxException("Lecture d'un non terminal Print impossible : ) nécessaire");
+                    throw new SyntaxException("Lecture d'un non terminal Print impossible : ) nécessaire, à la ligne : "+ tokens.getFirst().getLine());
                 }
         return print;
     }

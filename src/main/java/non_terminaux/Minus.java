@@ -39,7 +39,7 @@ public class Minus extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un minus impossible : - nécessaire");
+            throw new SyntaxException("Lecture d'un minus impossible : - nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un expr
         if (!tokens.isEmpty()) {
@@ -47,18 +47,18 @@ public class Minus extends NonTerminal{
                 minus.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un minus impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un minus impossible : expr nécessaire");
+            throw new SyntaxException("Lecture d'un minus impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un exprBis
         try{
             minus.setExprBis(ExprBis.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un minus impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une exprBis dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
 

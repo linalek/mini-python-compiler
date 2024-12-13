@@ -45,14 +45,14 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
         }
         else {
             tokens = copyTokens;
-            throw new SyntaxException("deux points manquants après un else");
+            throw new SyntaxException("deux points manquants après un else, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on vérifie la suite
         try {
             isThereElse.setSuite(Suite.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une suite dans un else impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une suite dans un else impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
         return isThereElse;
     }

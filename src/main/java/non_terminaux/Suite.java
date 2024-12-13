@@ -43,7 +43,7 @@ public class Suite extends NonTerminal implements AlternativeRule {
             try {
                 suite.setBlock(Block.read(tokens));
             } catch (SyntaxException s2){
-                throw new SyntaxException("Lecture de Suite impossible");
+                throw new SyntaxException("Lecture de Suite impossible, à la ligne : "+ tokens.getFirst().getLine());
             }
         }
         return suite;

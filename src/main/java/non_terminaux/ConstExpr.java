@@ -42,11 +42,11 @@ public class ConstExpr extends NonTerminal{
                 System.out.println("const ok \n");
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un const dans un constExpr impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'un const dans un constExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une line impossible : simple_stmt nécessaire");
+            throw new SyntaxException("Lecture d'une line impossible : simple_stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un exprBis
         try{
@@ -54,7 +54,7 @@ public class ConstExpr extends NonTerminal{
             System.out.println("exprbis ok \n");
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un constExpr impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une exprBis dans un constExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
 

@@ -30,7 +30,7 @@ public class Return extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal return impossible : token return nécessaire");
+            throw new SyntaxException("Lecture d'un non terminal return impossible : token return nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit une Expr
         if (!tokens.isEmpty()) {
@@ -38,11 +38,11 @@ public class Return extends NonTerminal{
                 myreturn.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une Expr dans un non terminal return impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une Expr dans un non terminal return impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal return impossible : Expr nécessaire");
+            throw new SyntaxException("Lecture d'un non terminal return impossible : Expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return myreturn;

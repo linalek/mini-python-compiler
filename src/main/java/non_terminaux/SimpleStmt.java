@@ -70,7 +70,7 @@ public class SimpleStmt extends NonTerminal implements AlternativeRule{
                         simpleStmt.setExprIsThereBracket(ExprIsThereBracket.read(tokens));
                     }
                 } catch (SyntaxException s){
-                    throw new SyntaxException("Lecture de simple stmt impossible");
+                    throw new SyntaxException("Lecture de simple stmt impossible, à la ligne : "+ tokens.getFirst().getLine());
                 }
             }
         }

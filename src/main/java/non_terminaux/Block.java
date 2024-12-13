@@ -34,7 +34,7 @@ public class Block extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un block impossible : NEWLINE nécessaire");
+            throw new SyntaxException("Lecture d'un block impossible : NEWLINE nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le BEGIN
@@ -42,7 +42,7 @@ public class Block extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un block impossible : BEGIN après NEWLINE nécessaire");
+            throw new SyntaxException("Lecture d'un block impossible : BEGIN après NEWLINE nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit les stmt
@@ -54,7 +54,7 @@ public class Block extends NonTerminal{
             }
         } if (block.stmts.isEmpty()) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN");
+            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le END
@@ -62,7 +62,7 @@ public class Block extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un block impossible : END après stmt nécessaire");
+            throw new SyntaxException("Lecture d'un block impossible : END après stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return block;

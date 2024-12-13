@@ -92,7 +92,7 @@ public class Expr extends NonTerminal implements AlternativeRule {
                             try {
                                 expr.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
                             } catch (SyntaxException e5) {
-                                throw new SyntaxException("Lecture d'une expr impossible");
+                                throw new SyntaxException("Lecture d'une expr impossible, à la ligne : "+ tokens.getFirst().getLine());
                             }
                         }
                     }

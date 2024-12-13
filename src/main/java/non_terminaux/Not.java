@@ -40,7 +40,7 @@ public class Not extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal not impossible : token not nécessaire");
+            throw new SyntaxException("Lecture d'un non terminal not impossible : token not nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un expr
         if (!tokens.isEmpty()) {
@@ -48,18 +48,18 @@ public class Not extends NonTerminal{
                 not.setExpr(Expr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage());
+                throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire");
+            throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un exprBis
         try{
             not.setExprBis(ExprBis.read(tokens));
         } catch (SyntaxException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un non terminal not impossible :" + e.getMessage());
+            throw new SyntaxException("Lecture d'une exprBis dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return not;
