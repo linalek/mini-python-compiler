@@ -1,10 +1,8 @@
-package test;
-
 import java.util.ArrayList;
 
-import compiler.Lexeur;
-import compiler.LexicalException;
-import terminaux.Token;
+import java.compiler.Lexeur;
+import java.compiler.LexicalException;
+import java.terminaux.Token;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
