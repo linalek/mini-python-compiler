@@ -1,3 +1,10 @@
+import compiler.Lexeur;
+import compiler.LexicalException;
+import compiler.Parser;
+import compiler.SyntaxException;
+import non_terminaux.File;
+import terminaux.Token;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -6,13 +13,6 @@ import java.util.ArrayList;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-
-import compiler.Lexeur;
-import compiler.LexicalException;
-import compiler.Parser;
-import compiler.SyntaxException;
-import non_terminaux.File;
-import terminaux.Token;
 
 public class Main {
     public static void main(String[] args) throws SyntaxException, LexicalException {

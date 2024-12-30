@@ -39,33 +39,39 @@ public class Lexeur {
 
     public void analyze() throws LexicalException {
         while (this.position < this.length) {
-            if (getChar() == '\n') {
+            char currentChar = getChar();
+
+            if (currentChar == '\r') {
+                // Ignorer les retours chariot
+                this.position++;
+            }
+            else if (currentChar == '\n') {
                 line++;
                 readNewLine();
             } 
-            else if (getChar() == ' ') {
+            else if (currentChar == ' ') {
                 this.position++; // on ignore les espaces
             }
-            else if (isLetter(getChar()) || getChar() == '_') {
+            else if (isLetter(currentChar) || currentChar == '_') {
                 readIdentifier();
             } 
-            else if (isDigit(getChar())) {
+            else if (isDigit(currentChar)) {
                 readInteger();
             } 
-            else if (getChar() == '#') {
+            else if (currentChar == '#') {
                 readComment();
             }
-            else if (getChar() == '"') {
+            else if (currentChar == '"') {
                 readString();
             }
-            else if (canBeBinOp(getChar())) {
+            else if (canBeBinOp(currentChar)) {
                 readBinop();
             } 
-            else if (isSimpleChar(getChar())){
+            else if (isSimpleChar(currentChar)){
                 readSimpleCharacter();
             }
-            else{
-                throw new LexicalException("Caractère non reconnu : " + getChar());
+            else {
+                throw new LexicalException("Caractère non reconnu : " + currentChar);
             }
         }
         readEndOfFile();
