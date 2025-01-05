@@ -122,6 +122,7 @@ public class Lexeur {
             if (getChar() == '\n') {
                 this.position++;
                 i=0;
+                line++;
             }
             else {
                 i++;
@@ -252,6 +253,9 @@ public class Lexeur {
         for (int i = 0; i < listofindentation.size()-1;i++){ //si il reste des begin non fermé
             tokens.add(new Keyword("END", 22, line));
         } 
-        tokens.add(new Keyword("EOF", 37, line));  //on finit par EOF
+        if (!(tokens.getLast().getCode()==20)){
+            tokens.add(new Keyword("NEWLINE", 20, line+1));
+        }
+        tokens.add(new Keyword("EOF", 37, line+1));  //on finit par EOF
     }
 }
