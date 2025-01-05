@@ -118,10 +118,17 @@ public class Lexeur {
         this.tokens.add(new Keyword("NEWLINE", 20, line)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
         this.position++;    
         int i = 0;
-        while (this.position < this.length && getChar() == ' ') {
-            i++;
-            this.position++;
+        while (this.position < this.length && (getChar() == ' ' || getChar() == '\n')) {
+            if (getChar() == '\n') {
+                this.position++;
+                i=0;
+            }
+            else {
+                i++;
+                this.position++;
+            }
         }
+
         if (i > this.listofindentation.getLast()) { // si l'indentation est plus grande que la précédente on ajoute un BEGIN
             this.listofindentation.add(i);
             this.tokens.add(new Keyword("BEGIN", 21, line));
