@@ -6,65 +6,20 @@ import terminaux.Token;
 import java.util.ArrayList;
 
 public class Expr extends NonTerminal implements AlternativeRule {
-    private ConstExpr constExpr;
-    private IdentWhat identWhat;
-    private Minus minus;
-    private Not not;
-    private ExprBracket exprBracket;
-    private SimpleExprParenthesis simpleExprParenthesis;
+    private OrExpr orExpr;
 
     public Expr() {
-        this.constExpr = null;
-        this.identWhat = null;
-        this.minus = null;
-        this.not = null;
-        this.exprBracket = null;
-        this.simpleExprParenthesis = null;
+        this.orExpr = null;
     }
 
-    public void setConstExpr(ConstExpr constExpr) {
-        this.constExpr = constExpr;
-    }
-
-    public void setIdentWhat(IdentWhat identWhat) {
-        this.identWhat = identWhat;
-    }
-
-    public void setMinus(Minus minus) {
-        this.minus = minus;
-    }
-
-    public void setNot(Not not) {
-        this.not = not;
-    }
-
-    public void setExprBracket(ExprBracket exprBracket) {
-        this.exprBracket = exprBracket;
-    }
-
-    public void setSimpleExprParenthesis(SimpleExprParenthesis simpleExprParenthesis) {
-        this.simpleExprParenthesis = simpleExprParenthesis;
+    public void setOrExpr(OrExpr orExpr) {
+        this.orExpr = orExpr;
     }
 
     @Override
     public NonTerminal findNotNull() {
-        if (constExpr != null) {
-            return constExpr;
-        }
-        if (identWhat != null) {
-            return identWhat;
-        }
-        if (minus != null) {
-            return minus;
-        }
-        if (not != null) {
-            return not;
-        }
-        if (exprBracket != null) {
-            return exprBracket;
-        }
-        if (simpleExprParenthesis != null) {
-            return simpleExprParenthesis;
+        if (orExpr != null) {
+            return orExpr;
         }
         return null;
     }
@@ -74,34 +29,14 @@ public class Expr extends NonTerminal implements AlternativeRule {
 
         Expr expr = new Expr();
         try{
-            expr.setConstExpr(ConstExpr.read(tokens));
-            System.out.println("ConstExpr ok");
+            expr.setOrExpr(OrExpr.read(tokens));
+            System.out.println("OrExpr ok");
         } catch (SyntaxException e) {
-            try{
-                expr.setIdentWhat(IdentWhat.read(tokens));
-            } catch (SyntaxException e1) {
-                try {
-                    expr.setMinus(Minus.read(tokens));
-                } catch (SyntaxException e2) {
-                    try{
-                        expr.setNot(Not.read(tokens));
-                    } catch (SyntaxException e3){
-                        try {
-                            expr.setExprBracket(ExprBracket.read(tokens));
-                        } catch (SyntaxException e4) {
-                            try {
-                                expr.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
-                            } catch (SyntaxException e5) {
-                                throw new SyntaxException("Lecture d'une expr impossible, à la ligne : "+ tokens.getFirst().getLine());
-                            }
-                        }
-                    }
-                }
-
-            }
+            throw new SyntaxException("Lecture d'une expr impossible, à la ligne : "+ tokens.getFirst().getLine());
         }
         return expr;
     }
+
     public String toString(int indentation) {
         return  findNotNull().toString(indentation);
     }
