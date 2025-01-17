@@ -6,12 +6,12 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class MulExprBis {
+public class MulExprBis extends NonTerminal{
     private UnaryExpr unaryExpr;
     private Binop binop;
     private MulExprBis mulExprBis;
 
-    public MulExpr() {
+    public MulExprBis() {
         unaryExpr = null;
         binop = null;
         mulExprBis = null;

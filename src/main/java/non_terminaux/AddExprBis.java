@@ -6,7 +6,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class AddExprBis {
+public class AddExprBis extends NonTerminal {
     private Binop binop;
     private MulExpr mulExpr;
     private AddExprBis addExprBis;
