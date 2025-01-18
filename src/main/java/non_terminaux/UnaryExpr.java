@@ -75,4 +75,3 @@ public class UnaryExpr extends NonTerminal implements AlternativeRule{
         return  findNotNull().toString(indentation);
     }
 }
-}
