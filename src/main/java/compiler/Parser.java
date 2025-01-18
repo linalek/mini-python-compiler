@@ -6,12 +6,25 @@ import java.util.ArrayList;
 
 public class Parser {
     private ArrayList<Token> tokens;
+    private ArrayList<String> errors;
 
     public Parser(ArrayList<Token> tokens) {
         this.tokens = tokens;
     }
 
-    public File parse() throws SyntaxException {
-        return File.read(this.tokens);
+    public File parse() {
+        File file = null;
+        while (!tokens.isEmpty()) {
+            try {
+                file = File.read(this.tokens);
+                return file;
+            } catch (Exception e) {
+                errors.add(e.getMessage());
+            }
+        }
+        System.out.println(errors);
+        return file;
     }
+
+
 }

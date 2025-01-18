@@ -15,6 +15,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 public class Main {
+
     public static void main(String[] args) throws SyntaxException, LexicalException {
         //TestLexeur.testLexeurFiles();
 
@@ -22,18 +23,11 @@ public class Main {
         lexeur.analyze();
         Parser parser = new Parser(lexeur.tokens);
         //printTokens(lexeur.tokens);
-        File file = null;
+        File file = parser.parse();
+        File.printErrors();
+        printTokens(lexeur.tokens);
 
-        try{
-            file = parser.parse();
-        } catch (SyntaxException e){
-            System.out.println("!!! SyntaxException was thrown: " + e.getMessage());
-            printTokens(lexeur.tokens);
-        } catch (Exception e){
-            System.out.println("!!! Une erreur est survenue : " + e.getMessage() + "\nToken restants :");
-
-        }
-        try (FileWriter writer = new FileWriter("src/main/ressources/tree/tree.txt")) {
+        /*try (FileWriter writer = new FileWriter("src/main/ressources/tree/tree.txt")) {
             writer.write(file.toString(0));
             System.out.println("!!! Le fichier a été écrit avec succès.");
         } catch (IOException e) {
@@ -65,7 +59,7 @@ public class Main {
             System.out.println("Script terminé avec le code de sortie : " + exitCode);
         } catch (Exception e) {
             e.printStackTrace();
-        }
+        }*/
 
 
 
@@ -73,7 +67,7 @@ public class Main {
 
     public static void printTokens(ArrayList<Token> tokens){
         for (Token token : tokens){
-            System.out.println(token.getClass().getName() + " : " + token.getValue() + " (" + token.getCode() + ")");
+            System.out.println(token.getValue() + " (" + token.getCode() + "), ligne " + token.getLine());
         }
     }
 

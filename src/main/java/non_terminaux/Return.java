@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.NotThisRule;
 import compiler.SyntaxException;
 import terminaux.Token;
 
@@ -20,8 +21,10 @@ public class Return extends NonTerminal{
         return this.expr;
     }
 
-    public static Return read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Return read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
+        int line = tokens.getFirst().getLine();
 
         Return myreturn = new Return();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
@@ -29,21 +32,24 @@ public class Return extends NonTerminal{
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 28) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal return impossible : token return nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de Return");
         }
         //on lit une Expr
-        if (!tokens.isEmpty()) {
-            try {
-                myreturn.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une Expr dans un non terminal return impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+        try{
+            if (!tokens.isEmpty()) {
+                try {
+                    myreturn.setExpr(Expr.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new SyntaxException("Valeur de retour invalide", line);
+                }
+            } else {
+                throw new SyntaxException("Valeur de retour invalide", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal return impossible : Expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+        } catch (SyntaxException error){
+            addError(error);
+            cutTokensToLine(tokens, line);
         }
+
 
         return myreturn;
     }

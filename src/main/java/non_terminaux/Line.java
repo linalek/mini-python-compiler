@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.NotThisRule;
 import compiler.SyntaxException;
 import terminaux.Token;
 
@@ -19,8 +20,10 @@ public class Line extends NonTerminal {
         return simpleStmt;
     }
 
-    public static Line read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Line read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+
+        int lineNumber = tokens.getFirst().getLine();
 
         Line line = new Line();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
@@ -29,20 +32,18 @@ public class Line extends NonTerminal {
         if (!tokens.isEmpty()) {
             try {
                 line.setSimpleStmt(SimpleStmt.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un simple_stmt dans une line impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                throw new NotThisRule("Pas de Line");
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une line impossible : simple_stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de Line");
         }
         //on vérifie le NEWLINE
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une line impossible : NEWLINE après simple_stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            addError(new SyntaxException("Retour à la ligne manquant à la ligne " + lineNumber));
+            cutTokensToLine(tokens, lineNumber);
         }
         return line;
     }

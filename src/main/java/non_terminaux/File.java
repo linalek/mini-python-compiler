@@ -2,6 +2,7 @@ package non_terminaux;
 
 import java.util.ArrayList;
 
+import compiler.NotThisRule;
 import compiler.SyntaxException;
 import terminaux.Token;
 
@@ -37,7 +38,7 @@ public class File extends NonTerminal{
 
     public static File read(ArrayList<Token> tokens) throws SyntaxException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
+        initErrors();
         File file = new File();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
@@ -48,14 +49,17 @@ public class File extends NonTerminal{
 
         //on lit les def si il y en a
         while(!tokens.isEmpty()){
-                try {
-                file.addDef(Def.read(tokens));
-            } catch (SyntaxException e) {
+            try {
+                Def def = Def.read(tokens);
+                file.addDef(def);
+            } catch (NotThisRule e) {
                 break;
             }
         }
 
-        String s = "";
+
+
+        /*String s = "";
         //on lit des stmt si il y a
         while(!tokens.isEmpty()){
             try {
@@ -72,7 +76,7 @@ public class File extends NonTerminal{
         //on vérifie le EOF
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 37) {
             tokens.removeFirst();
-        }
+        }*/
 
         return file;
     }
