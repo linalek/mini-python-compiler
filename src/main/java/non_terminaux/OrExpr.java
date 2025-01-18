@@ -22,16 +22,6 @@ public class OrExpr extends NonTerminal {
         this.orExprBis = orExprBis;
     }
 
-    @Override
-    public NonTerminal findNotNull() {
-        if (andExpr != null) {
-            return andExpr;
-        }
-        if (orExprBis != null) {
-            return orExprBis;
-        }
-        return null;
-    }
 
     public static OrExpr read(ArrayList<Token> tokens) throws SyntaxException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
