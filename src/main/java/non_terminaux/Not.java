@@ -6,27 +6,19 @@ import terminaux.Token;
 import java.util.ArrayList;
 
 public class Not extends NonTerminal{
-    private Expr expr;
-    private ExprBis exprBis;
+    private UnaryExpr unaryExpr;
 
     public Not() {
-        this.expr = null;
-        this.exprBis = null;
+        this.unaryExpr = null;
     }
 
-    public void setExpr(Expr expr) {
-        this.expr = expr;
+    public void setUnaryExpr(UnaryExpr unaryExpr) {
+        this.unaryExpr = unaryExpr;
     }
 
-    public void setExprBis(ExprBis exprBis) {
-        this.exprBis = exprBis;
-    }
 
-    public Expr getExpr() {
-        return expr;
-    }
-    public ExprBis getExprBis() {
-        return exprBis;
+    public UnaryExpr getUnaryExpr() {
+        return unaryExpr;
     }
 
     public static Not read(ArrayList<Token> tokens) throws SyntaxException {
@@ -42,34 +34,25 @@ public class Not extends NonTerminal{
             tokens = copyTokens; //on revient à comme avant
             throw new SyntaxException("Lecture d'un non terminal not impossible : token not nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
-        //on lit un expr
+        //on lit un unaryExpr
         if (!tokens.isEmpty()) {
             try {
-                not.setExpr(Expr.read(tokens));
+                not.setUnaryExpr(UnaryExpr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                throw new SyntaxException("Lecture d'une unaryExpr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
             throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
-        //on lit un exprBis
-        try{
-            not.setExprBis(ExprBis.read(tokens));
-        } catch (SyntaxException e) {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
-        }
-
         return not;
     }
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
         res.append("not\n");
-        res.append(expr.toString(indentation+1));
-        res.append(exprBis.toString(indentation+1));
+        res.append(unaryExpr.toString(indentation+1));
         return  res.toString();
     }
 }

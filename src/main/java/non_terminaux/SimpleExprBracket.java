@@ -7,27 +7,18 @@ import java.util.ArrayList;
 
 public class SimpleExprBracket extends NonTerminal {
 
-    private Expr expr;
-    private ExprBis exprBis;
+    private ExprList exprList;
 
     public SimpleExprBracket() {
-        this.expr = null;
-        this.exprBis = null;
+        this.exprList = null;
     }
 
-    public void setExpr(Expr expr) {
-        this.expr = expr;
+    public void setExprList(ExprList exprList) {
+        this.exprList = exprList;
     }
 
-    public void setExprBis(ExprBis exprBis) {
-        this.exprBis = exprBis;
-    }
-
-    public Expr getExpr() {
-        return expr;
-    }
-    public ExprBis getExprBis() {
-        return exprBis;
+    public ExprList getExprList() {
+        return exprList;
     }
 
     public static SimpleExprBracket read(ArrayList<Token> tokens) throws SyntaxException {
@@ -44,17 +35,17 @@ public class SimpleExprBracket extends NonTerminal {
             throw new SyntaxException("Lecture d'un simpleExprBracket impossible : [ nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
-        //on lit un expr
+        //on lit un exprList
         if (!tokens.isEmpty()) {
             try {
-                simpleExprBracket.setExpr(Expr.read(tokens));
+                simpleExprBracket.setExprList(ExprList.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+                throw new SyntaxException("Lecture d'une exprList dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : expr nécessaire après un [, à la ligne : "+ tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : exprList nécessaire après un [, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on vérifie le ]
@@ -64,24 +55,15 @@ public class SimpleExprBracket extends NonTerminal {
             tokens = copyTokens; //on revient à comme avant
             throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
-
-        //on lit un exprBis
-       try {
-            simpleExprBracket.setExprBis(ExprBis.read(tokens));
-        } catch (SyntaxException e) {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
-        }
-
-
         return simpleExprBracket;
     }
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("simpleExprBracket\n");
-        res.append(expr.toString(indentation+1));
-        res.append(exprBis.toString(indentation+1));
+        res.append("[]\n");
+        if (!exprList.isItEmpty()) {
+            res.append(exprList.toString(indentation + 1));
+        }
         return  res.toString();
     }
 }
