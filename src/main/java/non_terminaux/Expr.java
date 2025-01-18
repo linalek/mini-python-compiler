@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class Expr extends NonTerminal implements AlternativeRule {
+public class Expr extends NonTerminal {
     private OrExpr orExpr;
 
     public Expr() {
@@ -16,28 +16,28 @@ public class Expr extends NonTerminal implements AlternativeRule {
         this.orExpr = orExpr;
     }
 
-    @Override
-    public NonTerminal findNotNull() {
-        if (orExpr != null) {
-            return orExpr;
-        }
-        return null;
-    }
-
     public static Expr read(ArrayList<Token> tokens) throws SyntaxException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Expr expr = new Expr();
-        try{
-            expr.setOrExpr(OrExpr.read(tokens));
-            System.out.println("OrExpr ok");
-        } catch (SyntaxException e) {
-            throw new SyntaxException("Lecture d'une expr impossible, à la ligne : "+ tokens.getFirst().getLine());
+        ArrayList<Token> copyTokens = new ArrayList<>(tokens);
+
+        //on lit un orExpr
+        if (!tokens.isEmpty()) {
+            try {
+                expr.setOrExpr(OrExpr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'un OrExpr dans un expr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un expr impossible : orExpr nécessaire`, à la ligne : "+ tokens.getFirst().getLine());
         }
         return expr;
     }
 
     public String toString(int indentation) {
-        return  findNotNull().toString(indentation);
+        return  orExpr.toString(indentation);
     }
 }
