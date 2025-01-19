@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class AndExprBis extends NonTerminal {
+public class AndExprBis extends NonTerminal implements CanBeEmpty {
     private NotExpr notExpr;
     private AndExprBis andExprBis;
 
@@ -14,7 +14,7 @@ public class AndExprBis extends NonTerminal {
         this.andExprBis = null;
     }
 
-    public void setNotExpr(AndExpr andExpr) {
+    public void setNotExpr(NotExpr notExpr) {
         this.notExpr = notExpr;
     }
 
@@ -25,17 +25,6 @@ public class AndExprBis extends NonTerminal {
     @Override
     public Boolean isItEmpty() {
         return notExpr == null && andExprBis == null;
-    }
-
-    @Override
-    public NonTerminal findNotNull() {
-        if (notExpr != null) {
-            return notExpr;
-        }
-        if (andExprBis != null) {
-            return andExprBis;
-        }
-        return null;
     }
 
     public static AndExprBis read(ArrayList<Token> tokens) throws SyntaxException {
@@ -58,29 +47,33 @@ public class AndExprBis extends NonTerminal {
                 andExprBis.setNotExpr(NotExpr.read(tokens));
             } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une notExpr dans un AndExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
+                throw new SyntaxException("Lecture d'un notExpr dans un andExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un AndExprBis impossible : notExpr nécessaire, à la ligne : " + tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un andExprBis impossible : notExpr nécessaire, à la ligne : " + tokens.getFirst().getLine());
         }
 
         // on lit un andExprBis
-        try{
-            andExprBis.setAndExprBis(AndExprBis.read(tokens));
-        } catch (SyntaxException e) {
+        if (!tokens.isEmpty()) {
+            try {
+                andExprBis.setAndExprBis(AndExprBis.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une andExprBis dans un andExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
+            }
+        } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une andExprBis dans un AndExprBis impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un andExprBis impossible : andExprBis nécessaire, à la ligne : " + tokens.getFirst().getLine());
         }
         return andExprBis;
     }
 
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        if (!isItEmpty()) {
-            res.append("\t".repeat(indentation));
-            res.append("and\n");
-            res.append(this.findNotNull().toString(indentation+1));
+        res.append(notExpr.toString(indentation));
+        if (!andExprBis.isItEmpty()) {
+            res.append(andExprBis.toString(indentation));
         }
         return res.toString();
     }
