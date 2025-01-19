@@ -7,12 +7,15 @@ import terminaux.Token;
 import java.util.ArrayList;
 
 public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
-    private AddExpr addExpr;
     private Binop binop;
+    private AddExpr addExpr;
+    private ComparisonExprBis comparisonExprBis;
+
 
     public ComparisonExprBis() {
         this.addExpr = null;
         this.binop = null;
+        this.comparisonExprBis = null;
     }
 
     @Override
@@ -26,6 +29,9 @@ public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
 
     public void setBinop(Binop binop) {
         this.binop = binop;
+    }
+    public void setComparisonExprBis(ComparisonExprBis comparisonExprBis) {
+        this.comparisonExprBis = comparisonExprBis;
     }
 
     public Binop getBinop() {
@@ -58,11 +64,27 @@ public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
             tokens = copyTokens;
             throw new SyntaxException("Lecture d'un comparisonExprBis impossible : addExpr nécessaire après un comparateur, à la ligne : "+ tokens.getFirst().getLine());
         }
-
+        //on lit un comparisonExprBis
+        if (!tokens.isEmpty()) {
+            try {
+                comparisonExprBis.setComparisonExprBis(ComparisonExprBis.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'un comparisonExprBis dans un comparisonExprBis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            }
+        } else {
+            tokens = copyTokens;
+            throw new SyntaxException("Lecture d'un comparisonExprBis impossible : comparisonExprBis nécessaire après un comparateur, à la ligne : "+ tokens.getFirst().getLine());
+        }
         return comparisonExprBis;
     }
 
     public String toString(int indentation) {
-        return addExpr.toString(indentation);
+        StringBuilder res = new StringBuilder();
+        res.append(addExpr.toString(indentation));
+        if (!comparisonExprBis.isItEmpty()) {
+            res.append(comparisonExprBis.toString(indentation));
+        }
+        return res.toString();
     }
 }
