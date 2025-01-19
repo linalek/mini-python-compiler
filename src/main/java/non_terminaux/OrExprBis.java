@@ -5,7 +5,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class OrExprBis extends NonTerminal {
+public class OrExprBis extends NonTerminal implements CanBeEmpty {
     private AndExpr andExpr;
     private OrExprBis orExprBis;
 
@@ -27,16 +27,6 @@ public class OrExprBis extends NonTerminal {
         return andExpr == null && orExprBis == null;
     }
 
-    @Override
-    public NonTerminal findNotNull() {
-        if (andExpr != null) {
-            return andExpr;
-        }
-        if (orExprBis != null) {
-            return orExprBis;
-        }
-        return null;
-    }
 
     public static OrExprBis read(ArrayList<Token> tokens) throws SyntaxException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
@@ -66,21 +56,26 @@ public class OrExprBis extends NonTerminal {
         }
 
         // on lit un orExprBis
-        try{
-            orExprBis.setOrExprBis(OrExprBis.read(tokens));
-        } catch (SyntaxException e) {
+        if (!tokens.isEmpty()) {
+            try {
+                orExprBis.setOrExprBis(OrExprBis.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'une orExprBis dans un OrExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
+            }
+        } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une orExprBis dans un OrExprBis impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un OrExprBis impossible : orExprBis nécessaire, à la ligne : " + tokens.getFirst().getLine());
         }
+
         return orExprBis;
     }
 
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        if (!isItEmpty()) {
-            res.append("\t".repeat(indentation));
-            res.append("or\n");
-            res.append(this.findNotNull().toString(indentation+1));
+        res.append(andExpr.toString(indentation));
+        if (!orExprBis.isItEmpty()) {
+            res.append(orExprBis.toString(indentation));
         }
         return res.toString();
     }
