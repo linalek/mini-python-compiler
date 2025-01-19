@@ -64,7 +64,7 @@ public class MulExpr extends NonTerminal {
 
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        if (mulExprBis == null) {
+        if (mulExprBis.isItEmpty()) {
             res.append(unaryExpr.toString(indentation));
         }
         else {

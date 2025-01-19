@@ -6,7 +6,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ExprListBis {
+public class ExprListBis extends NonTerminal implements CanBeEmpty {
     private Expr expr;
     private ExprListBis exprListBis;
 
@@ -30,7 +30,9 @@ public class ExprListBis {
     public ExprListBis getExprListBis() {
         return exprListBis;
     }
-    public boolean isItEmpty(){
+
+    @Override
+    public Boolean isItEmpty(){
         return exprListBis == null && expr == null;
     }
 

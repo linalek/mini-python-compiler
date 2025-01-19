@@ -5,13 +5,18 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ExprList {
+public class ExprList extends NonTerminal implements CanBeEmpty {
     private Expr expr;
     private ExprListBis exprListBis;
 
     public ExprList() {
         this.expr=null;
         this.exprListBis=null;
+    }
+
+    @Override
+    public Boolean isItEmpty(){
+        return expr==null && exprListBis==null;
     }
 
     public Expr getExpr() {
@@ -28,10 +33,6 @@ public class ExprList {
 
     public void setExprListBis(ExprListBis exprListBis) {
         this.exprListBis = exprListBis;
-    }
-
-    public boolean isItEmpty(){
-        return exprListBis == null && expr == null;
     }
 
     public static ExprList read(ArrayList<Token> tokens) throws SyntaxException {

@@ -59,7 +59,7 @@ public class ComparisonExpr extends NonTerminal {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         if(!comparisonExprBis.isItEmpty()) {
-            res.append(comparisonExprBis.getBinop().getValue());
+            res.append(comparisonExprBis.getBinop().getValue() + "\n");
             res.append(addExpr.toString(indentation + 1));
             res.append(comparisonExprBis.toString(indentation + 1));
         }

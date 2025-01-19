@@ -60,7 +60,7 @@ public class AndExpr extends NonTerminal {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         if (!andExprBis.isItEmpty()) {
-            res.append("and");
+            res.append("and\n");
         }
         res.append(notExpr.toString(indentation + 1));
         if (!andExprBis.isItEmpty()) {

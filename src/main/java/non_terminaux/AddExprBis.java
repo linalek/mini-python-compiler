@@ -6,7 +6,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class AddExprBis extends NonTerminal {
+public class AddExprBis extends NonTerminal implements CanBeEmpty {
     private Binop binop;
     private MulExpr mulExpr;
     private AddExprBis addExprBis;
@@ -38,6 +38,11 @@ public class AddExprBis extends NonTerminal {
     }
     public void setAddExprBis(AddExprBis addExprBis) {
         this.addExprBis = addExprBis;
+    }
+
+    @Override
+    public Boolean isItEmpty() {
+        return binop==null || mulExpr==null || addExprBis==null;
     }
 
     public static AddExprBis read(ArrayList<Token> tokens) throws SyntaxException {
@@ -82,7 +87,7 @@ public class AddExprBis extends NonTerminal {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append(mulExpr.toString(indentation));
-        if (addExprBis != null) {
+        if (!addExprBis.isItEmpty()) {
             res.append(addExprBis.toString(indentation));
         }
         return  res.toString();

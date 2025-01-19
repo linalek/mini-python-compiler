@@ -6,7 +6,7 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class MulExprBis extends NonTerminal{
+public class MulExprBis extends NonTerminal implements CanBeEmpty{
     private UnaryExpr unaryExpr;
     private Binop binop;
     private MulExprBis mulExprBis;
@@ -16,6 +16,11 @@ public class MulExprBis extends NonTerminal{
         binop = null;
         mulExprBis = null;
 
+    }
+
+    @Override
+    public Boolean isItEmpty() {
+        return unaryExpr == null && binop == null;
     }
 
     public UnaryExpr getUnaryExpr() {
@@ -85,7 +90,7 @@ public class MulExprBis extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append(unaryExpr.toString(indentation));
-        if (mulExprBis != null) {
+        if (!mulExprBis.isItEmpty()) {
             res.append(mulExprBis.toString(indentation));
         }
         return  res.toString();

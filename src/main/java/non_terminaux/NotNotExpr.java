@@ -47,7 +47,7 @@ public class NotNotExpr extends NonTerminal {
     }
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        res.append("not");
+        res.append("not\n");
         res.append(notExpr.toString(indentation+1));
         return res.toString();
     }
