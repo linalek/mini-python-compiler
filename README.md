@@ -1,4 +1,4 @@
-# Mini Python Compiler
+# Chouette Compiler
 
 
     How to Use the Template:

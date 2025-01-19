@@ -18,7 +18,7 @@ public class Main {
     public static void main(String[] args) throws SyntaxException, LexicalException {
         //TestLexeur.testLexeurFiles();
 
-        Lexeur lexeur = new Lexeur(readFile("src/main/ressources/miniPython/test4.txt"));
+        Lexeur lexeur = new Lexeur(readFile("src/main/ressources/miniPython/test3.txt"));
         lexeur.analyze();
         Parser parser = new Parser(lexeur.tokens);
         //printTokens(lexeur.tokens);

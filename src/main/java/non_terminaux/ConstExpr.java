@@ -64,9 +64,10 @@ public class ConstExpr extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("constExpr\n");
-        res.append(constItem.toString(indentation+1));
-        res.append(exprBis.toString(indentation+1));
+        //res.append("constExpr\n");
+        res.append("\n");
+        res.append(constItem.toString(indentation));
+        res.append(exprBis.toString(indentation));
         return  res.toString();
     }
 }

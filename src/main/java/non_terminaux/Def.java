@@ -145,7 +145,7 @@ public class Def extends NonTerminal{
         res.append("function\n");
         res.append(ident.toString(indentation+1));
         res.append("\t".repeat(indentation+1));
-        res.append("fparams\n");
+        res.append("listParams\n");
         for (Ident param : params) {
             res.append(param.toString(indentation+2));
         }

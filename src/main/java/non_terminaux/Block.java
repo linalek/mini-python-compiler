@@ -71,8 +71,10 @@ public class Block extends NonTerminal{
     @Override
     public String toString(int indent) {
         StringBuilder res = new StringBuilder();
+        res.append("\t".repeat(indent));
+        res.append("Block\n");
         for (Stmt stmt : stmts) {
-            res.append(stmt.toString(indent));
+            res.append(stmt.toString(indent+1));
         }
         return  res.toString();
     }

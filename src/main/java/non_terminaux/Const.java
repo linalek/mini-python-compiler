@@ -89,8 +89,9 @@ public class Const extends NonTerminal implements AlternativeRule {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("Const\n");
-        res.append(this.findNotNull().toString(indentation+1));
+        //res.append("Const\n");
+        res.append("\n");
+        res.append(this.findNotNull().toString(indentation));
         return  res.toString();
     }
 }
