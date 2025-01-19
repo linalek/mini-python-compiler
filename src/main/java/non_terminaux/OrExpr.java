@@ -29,33 +29,44 @@ public class OrExpr extends NonTerminal {
         OrExpr orExpr = new OrExpr();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
 
-        // on lit un AndExpr
-        try {
-            orExpr.setAndExpr(AndExpr.read(tokens));
-            System.out.println("AndExpr ok");
-        } catch (SyntaxException e) {
+        //on lit un andExpr
+        if (!tokens.isEmpty()) {
+            try {
+                orExpr.setAndExpr(AndExpr.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'un andExpr dans un orExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            }
+        } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un andExpr dans un orExpr impossible :" + e.getMessage() +
-                    ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un orExpr impossible : andExpr nécessaire`, à la ligne : "+ tokens.getFirst().getLine());
         }
 
-        // on lit un OrExprBis
-        try {
-            orExpr.setOrExprBis(OrExprBis.read(tokens));
-            System.out.println("OrExprBis ok");
-        } catch (SyntaxException e1) {
+        //on lit un orExprBis
+        if (!tokens.isEmpty()) {
+            try {
+                orExpr.setOrExprBis(OrExprBis.read(tokens));
+            } catch (SyntaxException e) {
+                tokens = copyTokens;
+                throw new SyntaxException("Lecture d'un orExprBis dans un orExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            }
+        } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un orExprBis dans un orExpr impossible :" + e1.getMessage() +
-                    ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un orExpr impossible : orExprBis nécessaire après un andExpr, à la ligne : "+ tokens.getFirst().getLine());
         }
         return orExpr;
     }
 
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        res.append("\t".repeat(indentation));
-        res.append("or_expr\n");
-        res.append(this.findNotNull().toString(indentation+1));
+
+        if (!orExprBis.isItEmpty()) {
+            res.append("or");
+        }
+        res.append(andExpr.toString(indentation + 1));
+        if (!orExprBis.isItEmpty()) {
+            res.append(orExprBis.toString(indentation + 1));
+        }
         return res.toString();
     }
 }
