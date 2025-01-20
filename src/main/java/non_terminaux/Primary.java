@@ -10,13 +10,13 @@ public class Primary extends NonTerminal implements AlternativeRule {
     private Ident ident;
     private Const myconst;
     private SimpleExprParenthesis simpleExprParenthesis;
-    private SimpleExprBracket simpleExprBracket;
+    private ExprBracket exprBracket;
 
     public Primary(){
         this.ident=null;
         this.myconst=null;
         this.simpleExprParenthesis=null;
-        this.simpleExprBracket=null;
+        this.exprBracket =null;
     }
 
     public void setIdent(Ident ident) {
@@ -27,8 +27,8 @@ public class Primary extends NonTerminal implements AlternativeRule {
         this.myconst = myconst;
     }
 
-    public void setSimpleExprBracket(SimpleExprBracket simpleExprBracket) {
-        this.simpleExprBracket = simpleExprBracket;
+    public void setSimpleExprBracket(ExprBracket exprBracket) {
+        this.exprBracket = exprBracket;
     }
 
     public void setSimpleExprParenthesis(SimpleExprParenthesis simpleExprParenthesis) {
@@ -43,8 +43,8 @@ public class Primary extends NonTerminal implements AlternativeRule {
         return ident;
     }
 
-    public SimpleExprBracket getSimpleExprBracket() {
-        return simpleExprBracket;
+    public ExprBracket getSimpleExprBracket() {
+        return exprBracket;
     }
 
     public SimpleExprParenthesis getSimpleExprParenthesis() {
@@ -55,8 +55,8 @@ public class Primary extends NonTerminal implements AlternativeRule {
         if (myconst != null) {
             return myconst;
         }
-        if (simpleExprBracket != null) {
-            return simpleExprBracket;
+        if (exprBracket != null) {
+            return exprBracket;
         }
         if (simpleExprParenthesis != null) {
             return simpleExprParenthesis;
@@ -78,7 +78,7 @@ public class Primary extends NonTerminal implements AlternativeRule {
                 primary.setConst(Const.read(tokens));
             } catch (SyntaxException e1){
                 try {
-                    primary.setSimpleExprBracket(SimpleExprBracket.read(tokens));
+                    primary.setSimpleExprBracket(ExprBracket.read(tokens));
                 } catch (SyntaxException e2) {
                     try {
                         primary.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));

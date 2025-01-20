@@ -6,16 +6,16 @@ import terminaux.Token;
 import java.util.ArrayList;
 
 public class ExprBis extends NonTerminal implements CanBeEmpty, AlternativeRule{
-    private SimpleExprBracket simpleExprBracket;
+    private ExprBracket exprBracket;
     private BinopExpr binopExpr;
 
     public ExprBis() {
-        this.simpleExprBracket = null;
+        this.exprBracket = null;
         this.binopExpr = null;
     }
 
-    public void setSimpleExprBracket(SimpleExprBracket simpleExprBracket) {
-        this.simpleExprBracket = simpleExprBracket;
+    public void setSimpleExprBracket(ExprBracket exprBracket) {
+        this.exprBracket = exprBracket;
     }
 
     public void setBinopExpr(BinopExpr binopExpr) {
@@ -24,8 +24,8 @@ public class ExprBis extends NonTerminal implements CanBeEmpty, AlternativeRule{
 
     @Override
     public NonTerminal findNotNull() {
-        if (simpleExprBracket != null){
-            return simpleExprBracket;
+        if (exprBracket != null){
+            return exprBracket;
         }
         if (binopExpr != null){
             return binopExpr;
@@ -35,7 +35,7 @@ public class ExprBis extends NonTerminal implements CanBeEmpty, AlternativeRule{
 
     @Override
     public Boolean isItEmpty() {
-        return simpleExprBracket == null && binopExpr == null;
+        return exprBracket == null && binopExpr == null;
     }
 
     public static ExprBis read(ArrayList<Token> tokens) throws SyntaxException {
@@ -43,7 +43,7 @@ public class ExprBis extends NonTerminal implements CanBeEmpty, AlternativeRule{
 
         ExprBis exprBis = new ExprBis();
         try {
-            exprBis.setSimpleExprBracket(SimpleExprBracket.read(tokens));
+            exprBis.setSimpleExprBracket(ExprBracket.read(tokens));
         } catch (SyntaxException s1) {
             try {
                 exprBis.setBinopExpr(BinopExpr.read(tokens));
