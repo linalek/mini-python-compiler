@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.NotThisRule;
 import compiler.SyntaxException;
 import terminaux.Token;
 
@@ -29,30 +30,30 @@ public class ExprIsThereBracket extends NonTerminal {
         return this.isThereBracket;
     }
 
-    public static ExprIsThereBracket read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ExprIsThereBracket read(ArrayList<Token> tokens) throws NotThisRule{
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
+        int line = tokens.getFirst().getLine();
+
         ExprIsThereBracket exprIsThereBracket = new ExprIsThereBracket();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        int sizeErrors = getErrors().size();
 
         //on lit un expr
         if (!tokens.isEmpty()) {
             try {
                 exprIsThereBracket.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un exprIsThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (Exception e) {
+                throw new NotThisRule("Pas de ExprIsThereBracket");
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un exprIsThereBracket impossible : Expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de ExprIsThereBracket");
         }
-        //on lit un isThereBracket
-        try {
+
+        //on est dans un
+        if (getErrors().size() == sizeErrors) {
+            //on lit un isThereBracket ou pas que si la lecture du expr c'est bien passé
             exprIsThereBracket.setIsThereBracket(IsThereBracket.read(tokens));
-        } catch (SyntaxException e) {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un isThereBracket dans un exprIsThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return exprIsThereBracket;

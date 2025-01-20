@@ -48,7 +48,7 @@ public class SimpleExprBracket extends NonTerminal {
         if (!tokens.isEmpty()) {
             try {
                 simpleExprBracket.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (Exception e) {
                 tokens = copyTokens;
                 throw new SyntaxException("Lecture d'une expr dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
@@ -63,6 +63,11 @@ public class SimpleExprBracket extends NonTerminal {
         } else {
             tokens = copyTokens; //on revient à comme avant
             throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+        }
+
+        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
+            tokens = copyTokens;
+            throw new SyntaxException("Pas un SimpleExprBracket");
         }
 
         //on lit un exprBis

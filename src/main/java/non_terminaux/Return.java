@@ -27,7 +27,7 @@ public class Return extends NonTerminal{
         int line = tokens.getFirst().getLine();
 
         Return myreturn = new Return();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
         //on vérifie le token return
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 28) {
             tokens.removeFirst();
@@ -39,7 +39,7 @@ public class Return extends NonTerminal{
             if (!tokens.isEmpty()) {
                 try {
                     myreturn.setExpr(Expr.read(tokens));
-                } catch (NotThisRule e) {
+                } catch (Exception e) {
                     throw new SyntaxException("Valeur de retour invalide", line);
                 }
             } else {

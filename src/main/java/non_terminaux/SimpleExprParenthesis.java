@@ -47,7 +47,7 @@ public class SimpleExprParenthesis extends NonTerminal{
          if (!tokens.isEmpty()) {
             try {
                 simpleExprParenthesis.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (Exception e) {
                 tokens = copyTokens;
                 throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }

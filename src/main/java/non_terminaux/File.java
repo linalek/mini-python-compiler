@@ -59,12 +59,12 @@ public class File extends NonTerminal{
 
 
 
-        /*String s = "";
+        String s = "";
         //on lit des stmt si il y a
         while(!tokens.isEmpty()){
             try {
                 file.addStmt(Stmt.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (NotThisRule e) {
                 s=e.getMessage();
                 break;
             }
@@ -76,7 +76,7 @@ public class File extends NonTerminal{
         //on vérifie le EOF
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 37) {
             tokens.removeFirst();
-        }*/
+        }
 
         return file;
     }

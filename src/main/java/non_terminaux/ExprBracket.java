@@ -55,7 +55,7 @@ public class ExprBracket extends NonTerminal{
             if (!tokens.isEmpty()) {
                 try {
                     exprBracket.addExpr(Expr.read(tokens));
-                } catch (SyntaxException e) {
+                } catch (Exception e) {
                     tokens = copyTokens;
                     throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
                 }
@@ -75,7 +75,7 @@ public class ExprBracket extends NonTerminal{
                 if (!tokens.isEmpty()) {
                     try {
                         exprBracket.addExpr(Expr.read(tokens));
-                    } catch (SyntaxException e) {
+                    } catch (Exception e) {
                         tokens = copyTokens;
                         throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
                     }

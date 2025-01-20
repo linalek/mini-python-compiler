@@ -64,7 +64,7 @@ public class SimpleStmt extends NonTerminal implements AlternativeRule{
             } catch (NotThisRule e2){
                 try {
                     //on lit affectation s'il y a un = en 2ᵉ position (LL2 ici)
-                    if (tokens.size()>=2 && tokens.get(1).getCode()==50) {
+                    if (tokens.size()>=2 && (tokens.get(1).getCode()==50 )){
                         simpleStmt.setAffectation(Affectation.read(tokens));
                     } else { //sinon, on essaye ExprIsThereBracket
                         simpleStmt.setExprIsThereBracket(ExprIsThereBracket.read(tokens));

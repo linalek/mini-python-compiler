@@ -22,7 +22,7 @@ public class Main {
         Lexeur lexeur = new Lexeur(readFile("src/main/ressources/miniPython/test4.txt"));
         lexeur.analyze();
         Parser parser = new Parser(lexeur.tokens);
-        //printTokens(lexeur.tokens);
+        printTokens(lexeur.tokens);
         File file = parser.parse();
         File.printErrors();
         printTokens(lexeur.tokens);

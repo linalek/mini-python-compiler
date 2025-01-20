@@ -31,40 +31,41 @@ public class Affectation extends NonTerminal{
         return this.expr;
     }
 
-    public static Affectation read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Affectation read(ArrayList<Token> tokens) {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
         Affectation affectation = new Affectation();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
-        //on vérifie s'il y a un ident
-        if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
-            affectation.setIdent((Ident) tokens.getFirst());
-            tokens.removeFirst();
-        } else {
-            //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une affectation impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
+        int line = tokens.getFirst().getLine();
 
-        //on vérifie le =
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une affectation impossible : = après ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-
-        //on lit un expr
-        if (!tokens.isEmpty()) {
-            try {
-                affectation.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une affectation impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+        try{
+            //on vérifie s'il y a un ident
+            if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
+                affectation.setIdent((Ident) tokens.getFirst());
+                tokens.removeFirst();
+            } else {
+                throw new SyntaxException("Lecture de l'affectation impossible : identificateur non reconnu", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une affectation impossible : expr nécessaire après un =, à la ligne : "+ tokens.getFirst().getLine());
+
+            //on vérifie le =
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
+                tokens.removeFirst();
+            } else {
+                throw new SyntaxException("Lecture d'une affectation impossible : = après ident nécessaire", line);
+            }
+
+            //on lit un expr
+            if (!tokens.isEmpty()) {
+                try {
+                    affectation.setExpr(Expr.read(tokens));
+                } catch (Exception e) {
+                    throw new SyntaxException("Expression incorrecte après le =", line);
+                }
+            } else {
+                throw new SyntaxException("Expression incorrecte après le =", line);
+            }
+        } catch (SyntaxException syntaxException) {
+            addError(syntaxException);
+            cutTokensToLine(tokens, line);
         }
 
         return affectation;

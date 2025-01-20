@@ -26,7 +26,8 @@ public class Line extends NonTerminal {
         int lineNumber = tokens.getFirst().getLine();
 
         Line line = new Line();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        int sizeErrors = getErrors().size();
 
         //on lit un simple_stmt
         if (!tokens.isEmpty()) {
@@ -38,12 +39,16 @@ public class Line extends NonTerminal {
         } else {
             throw new NotThisRule("Pas de Line");
         }
-        //on vérifie le NEWLINE
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
-            tokens.removeFirst();
-        } else {
-            addError(new SyntaxException("Retour à la ligne manquant à la ligne " + lineNumber));
-            cutTokensToLine(tokens, lineNumber);
+
+        printTokens(tokens);
+        if (sizeErrors == getErrors().size()) {
+            //on vérifie le NEWLINE
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
+                tokens.removeFirst();
+            } else {
+                addError(new SyntaxException("Retour à la ligne manquant", lineNumber));
+                cutTokensToLine(tokens, lineNumber);
+            }
         }
         return line;
     }

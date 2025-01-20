@@ -1,6 +1,4 @@
-def add(a, b)
-    return a + b
-
-def test(:
+for i in te :
+    L[2] =
 
 

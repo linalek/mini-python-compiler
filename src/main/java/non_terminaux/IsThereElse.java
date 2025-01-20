@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.NotThisRule;
 import compiler.SyntaxException;
 import terminaux.Token;
 
@@ -25,35 +26,40 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
         return suite;
     }
 
-    public static IsThereElse read(ArrayList<Token> tokens) throws SyntaxException {
+    public static IsThereElse read(ArrayList<Token> tokens) {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
+        int line = tokens.getFirst().getLine();
+
         IsThereElse isThereElse = new IsThereElse();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens);
 
         //on teste si on est vide ou si y'a pas de else -> on renvoie un vide
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 25){
             tokens.removeFirst();
             System.out.println("else");
         } else {
-            return new IsThereElse();
+            return isThereElse;
         }
+
+        //on continue, on sait qu'on est dans un else
 
         //on vérifie s'il y les deux points
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
             tokens.removeFirst();
         }
         else {
-            tokens = copyTokens;
-            throw new SyntaxException("deux points manquants après un else, à la ligne : "+ tokens.getFirst().getLine());
+            addError(new SyntaxException(": manquants après un else", line));
+            cutTokensToLine(tokens, line);
         }
+
         //on vérifie la suite
         try {
             isThereElse.setSuite(Suite.read(tokens));
-        } catch (SyntaxException e) {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une suite dans un else impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+        } catch (NotThisRule e) {
+            addError(new SyntaxException("Instructions vides ou incorrectes après un else", line));
+            //ici ???
         }
+
         return isThereElse;
     }
     public String toString(int indentation) {

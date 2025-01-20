@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.NotThisRule;
 import compiler.SyntaxException;
 import terminaux.Token;
 
@@ -41,20 +42,20 @@ public class Stmt extends NonTerminal implements AlternativeRule {
         return null;
     }
 
-    public static Stmt read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Stmt read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Stmt stmt = new Stmt();
-        try {
+        try { //on essaye line
             stmt.setLine(Line.read(tokens));
-        } catch (SyntaxException s1) {
-            try {
+        } catch (NotThisRule e1) {
+            try { //on essaye le if
                 stmt.setIf(If.read(tokens));
-            } catch (SyntaxException s2){
-                try {
+            } catch (NotThisRule e2){
+                try { // on essaye le for
                     stmt.setFor(For.read(tokens));
-                } catch (SyntaxException s3) {
-                    throw new SyntaxException("Lecture de Stmt impossible, à la ligne : "+ tokens.getFirst().getLine());
+                } catch (NotThisRule e3) {
+                    throw new NotThisRule("Pas de stmt");
                 }
             }
         }

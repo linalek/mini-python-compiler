@@ -46,7 +46,7 @@ public class Not extends NonTerminal{
         if (!tokens.isEmpty()) {
             try {
                 not.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (Exception e) {
                 tokens = copyTokens;
                 throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }

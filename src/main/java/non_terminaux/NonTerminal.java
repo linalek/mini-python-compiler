@@ -40,14 +40,9 @@ public abstract class NonTerminal {
     }
 
 
-    public static void cutTokensToToken(ArrayList<Token> tokens, int code) {
-        for (Token token : tokens) {
-            if (token.getCode() != code) {
-                tokens.removeFirst();
-            } else {
-                tokens.removeFirst();
-                break;
-            }
+    public static void printTokens(ArrayList<Token> tokens){
+        for (Token token : tokens){
+            System.out.println(token.getValue() + " (" + token.getCode() + "), ligne " + token.getLine());
         }
     }
 }

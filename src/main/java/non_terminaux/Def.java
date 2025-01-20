@@ -120,7 +120,7 @@ public class Def extends NonTerminal{
             }
         } catch (SyntaxException e) {
             addError(e);
-            //on saute les tokens jusqu'a la prochaine ligne
+            //on saute les tokens jusqu'à la prochaine ligne
             cutTokensToLine(tokens, line);
 
         }

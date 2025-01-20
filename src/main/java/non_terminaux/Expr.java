@@ -69,7 +69,7 @@ public class Expr extends NonTerminal implements AlternativeRule {
         return null;
     }
 
-    public static Expr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Expr read(ArrayList<Token> tokens) throws Exception {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Expr expr = new Expr();

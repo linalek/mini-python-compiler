@@ -1,5 +1,6 @@
 package non_terminaux;
 
+import compiler.NotThisRule;
 import compiler.SyntaxException;
 import terminaux.Token;
 
@@ -23,47 +24,50 @@ public class Block extends NonTerminal{
         return stmts.get(index);
     }
 
-    public static Block read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Block read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Block block = new Block();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        int line = tokens.getFirst().getLine();
 
         //on vérifie le NEWLINE
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un block impossible : NEWLINE nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de block");
         }
 
-        //on vérifie le BEGIN
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 21) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un block impossible : BEGIN après NEWLINE nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-
-        //on lit les stmt
-        while (!tokens.isEmpty()) {
-            try {
-                block.addStmt(Stmt.read(tokens));
-            } catch (SyntaxException e) {
-                break;
+        // on est sûr qu'on est dans un bloc
+        try {
+            //on vérifie le BEGIN
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 21) {
+                tokens.removeFirst();
+            } else {
+                throw new SyntaxException("Indentation manquante", line);
             }
-        } if (block.stmts.isEmpty()) {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN, à la ligne : "+ tokens.getFirst().getLine());
+
+            //on lit les stmt
+            while (!tokens.isEmpty()) {
+                try {
+                    block.addStmt(Stmt.read(tokens));
+                } catch (NotThisRule e) {
+                    break;
+                }
+            } if (block.stmts.isEmpty()) {
+                throw new SyntaxException("Block d'instruction vide", line);
+            }
+
+            //on vérifie le END
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 22) {
+                tokens.removeFirst();
+            } else {
+                throw new SyntaxException("Lecture d'un block impossible : END après stmt nécessaire", line);
+            }
+        } catch (SyntaxException e) {
+            addError(e);
         }
 
-        //on vérifie le END
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 22) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un block impossible : END après stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
 
         return block;
     }

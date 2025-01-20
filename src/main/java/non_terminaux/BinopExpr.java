@@ -57,7 +57,7 @@ public class BinopExpr extends NonTerminal{
         if (!tokens.isEmpty()) {
             try {
                 binopExpr.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (Exception e) {
                 tokens = copyTokens;
                 throw new SyntaxException("Lecture d'une expr dans une binOpExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
