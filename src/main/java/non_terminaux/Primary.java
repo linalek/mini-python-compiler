@@ -10,12 +10,16 @@ public class Primary extends NonTerminal implements AlternativeRule {
     private Ident ident;
     private Const myconst;
     private SimpleExprParenthesis simpleExprParenthesis;
+    private ExprParenthesis exprParenthesis;
+    private SimpleExprBracket simpleExprBracket;
     private ExprBracket exprBracket;
 
     public Primary(){
         this.ident=null;
         this.myconst=null;
         this.simpleExprParenthesis=null;
+        this.exprParenthesis=null;
+        this.simpleExprBracket=null;
         this.exprBracket =null;
     }
 
@@ -27,12 +31,20 @@ public class Primary extends NonTerminal implements AlternativeRule {
         this.myconst = myconst;
     }
 
-    public void setSimpleExprBracket(ExprBracket exprBracket) {
-        this.exprBracket = exprBracket;
+    public void setSimpleExprBracket(SimpleExprBracket simpleExprBracket) {
+        this.simpleExprBracket = simpleExprBracket;
     }
 
     public void setSimpleExprParenthesis(SimpleExprParenthesis simpleExprParenthesis) {
         this.simpleExprParenthesis = simpleExprParenthesis;
+    }
+
+    public void setExprBracket(ExprBracket exprBracket) {
+        this.exprBracket = exprBracket;
+    }
+
+    public void setExprParenthesis(ExprParenthesis exprParenthesis) {
+        this.exprParenthesis = exprParenthesis;
     }
 
     public Const getConst() {
@@ -52,14 +64,24 @@ public class Primary extends NonTerminal implements AlternativeRule {
     }
     @Override
     public NonTerminal findNotNull() {
-        if (myconst != null) {
-            return myconst;
+        if (ident==null) {
+            if (myconst != null) {
+                return myconst;
+            }
+            if (exprBracket != null) {
+                return exprBracket;
+            }
+            if (simpleExprParenthesis != null) {
+                return simpleExprParenthesis;
+            }
         }
-        if (exprBracket != null) {
-            return exprBracket;
-        }
-        if (simpleExprParenthesis != null) {
-            return simpleExprParenthesis;
+        else {
+            if (simpleExprBracket != null) {
+                return simpleExprBracket;
+            }
+            if (exprParenthesis != null) {
+                return exprParenthesis;
+            }
         }
         return null;
     }
@@ -70,15 +92,20 @@ public class Primary extends NonTerminal implements AlternativeRule {
 
         Primary primary = new Primary();
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 41) {
-
+            primary.setIdent((Ident) tokens.getFirst());
             tokens.removeFirst();
+            try{
+                primary.setSimpleExprBracket(SimpleExprBracket.read(tokens));
+            } catch (SyntaxException e) {
+                primary.setExprParenthesis(ExprParenthesis.read(tokens));
+            }
         }
         else {
             try{
                 primary.setConst(Const.read(tokens));
             } catch (SyntaxException e1){
                 try {
-                    primary.setSimpleExprBracket(ExprBracket.read(tokens));
+                    primary.setExprBracket(ExprBracket.read(tokens));
                 } catch (SyntaxException e2) {
                     try {
                         primary.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
@@ -92,13 +119,12 @@ public class Primary extends NonTerminal implements AlternativeRule {
     }
 
     public String toString(int indentation) {
-
-        if (this.findNotNull()==null){
-              return ident.toString(indentation);
+        StringBuilder res = new StringBuilder();
+        if (!(ident==null)) {
+            res.append(ident.toString(indentation));
         }
-        else {
-            return this.findNotNull().toString(indentation);
-        }
+        res.append(findNotNull().toString(indentation));
+        return res.toString();
     }
 }
 
