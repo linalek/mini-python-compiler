@@ -53,7 +53,7 @@ public class MulExprBis extends NonTerminal implements CanBeEmpty{
 
 
         //on vérifie le * , // ou %
-        if (!tokens.isEmpty() && (tokens.getFirst().getCode() >=3 || tokens.getFirst().getCode() <=5)) {
+        if (!tokens.isEmpty() && (tokens.getFirst().getCode() >=3 && tokens.getFirst().getCode() <=5)) {
             mulExprBis.setBinop((Binop) tokens.getFirst());
             tokens.removeFirst();
         } else {

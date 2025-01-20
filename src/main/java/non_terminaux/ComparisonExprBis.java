@@ -45,7 +45,7 @@ public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
 
         //on vérifie le comparateur
-        if (!tokens.isEmpty() && (tokens.getFirst().getCode() >=6 || tokens.getFirst().getCode() <=11)) {
+        if (!tokens.isEmpty() && (tokens.getFirst().getCode() >=6 && tokens.getFirst().getCode() <=11)) {
             comparisonExprBis.setBinop((Binop) tokens.getFirst());
             tokens.removeFirst();
         } else {
