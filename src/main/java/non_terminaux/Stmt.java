@@ -63,7 +63,8 @@ public class Stmt extends NonTerminal implements AlternativeRule {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("stmt\n");
+        res.append("\n");
+        //res.append("stmt\n");
         res.append(this.findNotNull().toString(indentation+1));
         return  res.toString();
     }

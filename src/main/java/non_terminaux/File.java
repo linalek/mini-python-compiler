@@ -81,11 +81,21 @@ public class File extends NonTerminal{
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
         res.append("File\n");
-        for (Def def : defs) {
-            res.append(def.toString(indentation+1));
+        //fait un noeud liste de fonctions si on a au moins une fonction déinie
+        if (!defs.isEmpty()) {
+            res.append("\t".repeat(indentation+1));
+            res.append("listFunctions\n");
+            for (Def def : defs) {
+                res.append(def.toString(indentation+2));
+            }
         }
-        for (Stmt stmt : stmts) {
-            res.append(stmt.toString(indentation+1));
+        //fait un noeud liste de stmts si on a au moins un stmt
+        if (!stmts.isEmpty()) {
+            res.append("\t".repeat(indentation+1));
+            res.append("listStmts\n");
+            for (Stmt stmt : stmts) {
+                res.append(stmt.toString(indentation+2));
+            }
         }
         return  res.toString();
     }

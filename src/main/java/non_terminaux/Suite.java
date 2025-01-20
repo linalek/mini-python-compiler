@@ -52,7 +52,8 @@ public class Suite extends NonTerminal implements AlternativeRule {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("suite\n");
+        res.append("\n");
+        //res.append("suite\n");
         res.append(this.findNotNull().toString(indentation+1));
         return  res.toString();
     }
