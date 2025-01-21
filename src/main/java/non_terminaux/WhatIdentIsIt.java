@@ -58,7 +58,7 @@ public class WhatIdentIsIt extends NonTerminal implements AlternativeRule, CanBe
         }
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("WhatIdentIsIt");
+        //res.append("WhatIdentIsIt");
         res.append("\n");
         res.append(this.findNotNull().toString(indentation+1));
         return  res.toString();

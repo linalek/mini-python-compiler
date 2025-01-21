@@ -106,10 +106,11 @@ public class ExprBracket extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("ExprBracket");
+        res.append("List");
         res.append("\n");
         res.append("\t".repeat(indentation+1));
-        res.append("ExprBracket\n");
+        res.append("\n");
+        //res.append("ExprBracket\n");
         for (Expr expression : expr) {
             res.append(expression.toString(indentation+2));
         }

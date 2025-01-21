@@ -142,9 +142,11 @@ public class Def extends NonTerminal{
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
         res.append("function\n");
-        res.append(ident.toString(indentation+1));
         res.append("\t".repeat(indentation+1));
-        res.append("fparams\n");
+        res.append("name\n");
+        res.append(ident.toString(indentation+2));
+        res.append("\t".repeat(indentation+1));
+        res.append("listParams\n");
         for (Ident param : params) {
             res.append(param.toString(indentation+2));
         }

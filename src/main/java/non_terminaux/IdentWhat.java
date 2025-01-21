@@ -57,7 +57,8 @@ public class IdentWhat extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("identWhat\n");
+        //res.append("identWhat\n");
+        res.append("\n");
         res.append(this.ident.toString(indentation+1));
         res.append(this.whatIdentIsIt.toString(indentation+1));
         return  res.toString();

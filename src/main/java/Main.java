@@ -1,6 +1,7 @@
 import compiler.Lexeur;
 import compiler.LexicalException;
 import compiler.Parser;
+import compiler.SyntaxException;
 import non_terminaux.File;
 import terminaux.Token;
 
@@ -14,21 +15,24 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 public class Main {
+    public static void main(String[] args) throws SyntaxException, LexicalException {
+        //TestLexeur.testLexeurFiles();
 
-    public static void main(String[] args) throws LexicalException {
-        Lexeur lexeur = new Lexeur(readFile("src/main/ressources/miniPython/test4.txt"));
-        try{
-            lexeur.analyze();
-        } catch (Exception e){
-            printTokens(lexeur.tokens);
-            e.printStackTrace();
-        }
+        Lexeur lexeur = new Lexeur(readFile("src/main/ressources/miniPython/test3.txt"));
+        lexeur.analyze();
         Parser parser = new Parser(lexeur.tokens);
-        printTokens(lexeur.tokens);
-        File file = parser.parse();
-        File.printErrors();
-        printTokens(lexeur.tokens);
+        //printTokens(lexeur.tokens);
+        File file = null;
 
+        try{
+            file = parser.parse();
+        } catch (SyntaxException e){
+            System.out.println("!!! SyntaxException was thrown: " + e.getMessage());
+            printTokens(lexeur.tokens);
+        } catch (Exception e){
+            System.out.println("!!! Une erreur est survenue : " + e.getMessage() + "\nToken restants :");
+
+        }
         try (FileWriter writer = new FileWriter("src/main/ressources/tree/tree.txt")) {
             writer.write(file.toString(0));
             System.out.println("!!! Le fichier a été écrit avec succès.");
@@ -69,7 +73,7 @@ public class Main {
 
     public static void printTokens(ArrayList<Token> tokens){
         for (Token token : tokens){
-            System.out.println(token.getValue() + " (" + token.getCode() + "), ligne " + token.getLine());
+            System.out.println(token.getClass().getName() + " : " + token.getValue() + " (" + token.getCode() + ")");
         }
     }
 
