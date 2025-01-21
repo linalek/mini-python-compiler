@@ -8,27 +8,27 @@ Below is a screenshot of our **Mini Python Compiler** interface. On the left sid
 
 ## Table of Contents
 
-1. [Introduction](#introduction)  
-2. [Team](#team)  
-3. [Features](#features)  
-4. [Installation](#installation)  
-5. [Usage](#usage)  
-6. [Examples](#examples)  
-7. [Testing](#testing)  
-8. [Acknowledgements](#acknowledgements)
+1. [Introduction](#introduction)   
+2. [Features](#features)  
+3. [Installation](#installation)  
+4. [Usage](#usage)  
+5. [Examples](#examples)  
+6. [Operation](#operation)  
+7. [Acknowledgements](#acknowledgements)  
 
 ---
 
 ## Introduction
 
 The **Mini Python Compiler** is a Java-based compiler project focusing on:
+
 - **Lexical and Syntactic Analysis**: We tokenize Mini Python code and build a parse tree.
 - **Abstract Syntax Tree (AST) Construction**: We transform the parse tree into an AST suitable for further processing.
 
-This compiler demonstrates how Mini Python fragments can be parsed and analyzed. We do not rely on extra Java dependencies—however, **Graphviz** must be installed in Python for generating the graphical representation of the AST.
+This compiler demonstrates how Mini Python fragments can be parsed and analyzed. We do not rely on extra Java dependencies.  
+However, **Graphviz** must be installed on your system for generating the graphical representation of the AST.
 
 ### Team
-
 - Lucine GIRAUD
 - Lina LEKBOURI
 - Julien MARLAND
@@ -36,8 +36,8 @@ This compiler demonstrates how Mini Python fragments can be parsed and analyzed.
 
 ### Why use our Mini Python Compiler?
 
-- **Straightforward Setup**: Runs via a simple Java `Main` class, no special Java libraries needed.
-- **Interactive UI**: A Flask server (launched from Java) serves an HTML interface to view the source and AST.
+- **Straightforward Setup**: Managed via a Makefile, no special Java libraries needed.
+- **Interactive UI**: Utilizes Java's built-in `HttpServer` to serve an HTML interface for viewing the source and AST.
 - **Graphical AST**: Automatically generated using Graphviz.
 
 ---
@@ -55,11 +55,8 @@ This compiler demonstrates how Mini Python fragments can be parsed and analyzed.
 
 ### Prerequisites
 
-1. **Java** (any reasonably recent version should work).  
-2. **Python** and **pip** (to install [Flask](https://pypi.org/project/Flask/) and [Graphviz](https://pypi.org/project/graphviz/)):
-   ```bash
-   pip install flask graphviz
-   ```
+1. **Java** (any reasonably recent version should work).
+2. **Graphviz** software installed on your system : ```pip install graphviz```
 
 ### Installing the Compiler
 
@@ -68,59 +65,62 @@ Clone the repository:
 git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/compil/pcl-grp28.git
 cd pcl-grp28
 ```
-Build or compile the Java code if needed (e.g., using javac or your preferred IDE).
-
-There is no additional make install step since this is a Java + Python (Flask) project. Just ensure the above prerequisites are met.
+Ensure that the prerequisites are met, particularly that Java and Graphviz are properly installed.  
 
 ---
 
 ## Usage
 
+### Building and Running with Makefile
+
+A `Makefile` is provided to simplify compilation, execution, and cleanup. The primary targets are `run` and `clean`.
+
+#### Available Makefile Targets
+
+- **Compile the project:** ```make compile```
+- **Execute the compiler:** ```make execute```
+- **Build and run the compiler:** ```make run```
+- **Clean the build artifacts:** ```make clean```
+
 ### Launching the Compiler & Web UI
 
-Run Main.java in your preferred Java environment:
-```
-cd src
-javac Main.java
-java Main
-```
-The program starts a Flask server locally (by default on http://localhost:8080/).  
-Open your web browser to the address above to see the interface:  
-- On the left: a sample Mini Python code snippet.
-- On the right: the automatically generated AST.  
+To compile and run the compiler along with the web interface, simply execute: ```make```
+
+This command will:
+1. Compile the Java source code.
+2. Execute the `Main` class, which starts an HTTP server locally (by default on http://localhost:8080/).
+
+Open your web browser and navigate to the address above to see the interface:
+
+- **On the left:** A sample Mini Python code snippet.
+- **On the right:** The automatically generated AST.
 
 ### Command-line / Advanced Usage
 
-Although the main usage is via the Flask interface, you can adapt the project to run lexical and syntax analysis in a purely command-line manner by modifying the Java classes and bypassing the Flask calls. Currently, the recommended (and simplest) approach is to run `Main.java` and view results in your browser.  
+Although the primary usage is via the HTML interface, you can adapt the project to run lexical and syntax analysis in a purely command-line manner by modifying the Java classes and bypassing the HTTP server calls. Currently, the recommended (and simplest) approach is to use the provided `Makefile` targets to build and run the project.
 
----
+--- 
 
 ## Examples
 
 Within the HTML interface, you’ll find various test scripts (Test 1, Test 2, etc.):
-- Test 1: Demonstrates a basic list initialization, arithmetic, and if/else.
-- Test 2: Showcases a for-loop example.
-- Test 3 and Test 4: Additional usage scenarios with errors.
-  
-You can quickly modify the code snippet on the left pane and observe the updated AST on the right.  
+
+- **Test 1:** Demonstrates a basic list initialization, arithmetic, and if/else.
+- **Test 2:** Showcases a for-loop example.
+- **Test 3 and Test 4:** Additional usage scenarios with errors.
+
+You can quickly modify the code snippet on the left pane and observe the updated AST on the right.
 
 ---
 
-## Testing
+## Operation
 
-We include a few sample test files under a tests/ or examples/ directory (depending on your repository structure).  
-
-For automated testing:  
-- Run Main.java as usual (which initializes the compilation process).
-- Use the browser-based interface or any provided scripts to pass input files into the compiler.
-- Compare the generated AST or output logs with expected results.
+In-depth details of the operation of the compiler are documented in the report located at `docs/gestion_de_projet/Rapport.pdf`, as well as the meeting reports in `CR_reunions.pdf`.
 
 ---
 
 ## Acknowledgements
 
-Graphviz for the AST visualization.
-Flask for the lightweight web server integration.
-Special thanks to our professors, peers, and any external libraries that made this project possible.
-
-
+- **Graphviz** for the AST visualization.
+- **Java's HttpServer** for the lightweight web server integration.
+- **Special thanks** to our professors, peers, and any external libraries that made this project possible.
