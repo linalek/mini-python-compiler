@@ -2,6 +2,7 @@ import java.util.ArrayList;
 
 import compiler.ErrorException;
 import compiler.Lexeur;
+import non_terminaux.NonTerminal;
 import terminaux.Token;
 
 import java.nio.file.Files;
@@ -61,12 +62,13 @@ public class TestLexeur {
             return;
         }
         Lexeur lexeur = new Lexeur(input);
-        try {
-            lexeur.analyze();
+
+        lexeur.analyze();
+        if (!lexeur.getErrors().isEmpty()) {
+            NonTerminal.printErrors(lexeur.getErrors());
+        } else {
             ArrayList<Token> tokens = lexeur.tokens;
             assertTokens(tokens, expectedValues, expectedCodes);
-        } catch (ErrorException e) {
-            System.err.println("Ligne "+ e.getLine() + ": " + e.getMessage());
         }
     }
 
