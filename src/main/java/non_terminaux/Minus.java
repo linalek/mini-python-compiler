@@ -1,75 +1,67 @@
 package non_terminaux;
 
-import compiler.ErrorException;
+import compiler.SyntaxException;
+import terminaux.Binop;
 import terminaux.Token;
 
 import java.util.ArrayList;
 
 public class Minus extends NonTerminal{
-    private Expr expr;
-    private ExprBis exprBis;
+    private Binop binop;
+    private UnaryExpr unaryExpr;
 
     public Minus() {
-        this.expr = null;
-        this.exprBis = null;
+        this.binop = null;
+        this.unaryExpr = null;
     }
 
-    public void setExpr(Expr expr) {
-        this.expr = expr;
+    public void setUnaryExpr(UnaryExpr unaryExpr) {
+        this.unaryExpr = unaryExpr;
     }
 
-    public void setExprBis(ExprBis exprBis) {
-        this.exprBis = exprBis;
+    public void setBinop(Binop binop) {
+        this.binop = binop;
     }
 
-    public Expr getExpr() {
-        return expr;
+    public UnaryExpr getUnaryExpr() {
+        return unaryExpr;
     }
-    public ExprBis getExprBis() {
-        return exprBis;
+    public Binop getBinop() {
+        return binop;
     }
 
-    public static Minus read(ArrayList<Token> tokens) throws ErrorException {
+    public static Minus read(ArrayList<Token> tokens) throws SyntaxException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Minus minus = new Minus();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
-        //on vérifie le -
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 2) {
+        //on vérifie le + ou -
+        if (!tokens.isEmpty() && (tokens.getFirst().getCode() == 1 || tokens.getFirst().getCode() == 2)) {
+            minus.setBinop((Binop) tokens.getFirst());
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new ErrorException("Lecture d'un minus impossible : - nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un minus impossible : - nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
-        //on lit un expr
+        //on lit un unaryExpr
         if (!tokens.isEmpty()) {
             try {
-                minus.setExpr(Expr.read(tokens));
-            } catch (Exception e) {
+                minus.setUnaryExpr(UnaryExpr.read(tokens));
+            } catch (SyntaxException e) {
                 tokens = copyTokens;
-                throw new ErrorException("Lecture d'une expr dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                throw new SyntaxException("Lecture d'une unaryExpr dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new ErrorException("Lecture d'un minus impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new SyntaxException("Lecture d'un minus impossible : unaryExpr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
-        //on lit un exprBis
-        try{
-            minus.setExprBis(ExprBis.read(tokens));
-        } catch (ErrorException e) {
-            tokens = copyTokens;
-            throw new ErrorException("Lecture d'une exprBis dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
-        }
-
-
         return minus;
     }
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("-\n");
-        res.append(expr.toString(indentation+1));
-        res.append(exprBis.toString(indentation+1));
+        res.append(binop.getValue());
+        res.append(unaryExpr.toString(indentation+1));
         return  res.toString();
     }
 }
