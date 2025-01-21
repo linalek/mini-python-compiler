@@ -1,0 +1,6 @@
+def fonction(a):
+    if {a} :   # Accolade non reconnue par miniPython
+        print(4a)    # 4a interdit
+    else :
+        a = a/4     # division / non reconnue
+        print("non)     # String non finie

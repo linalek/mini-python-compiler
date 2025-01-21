@@ -47,7 +47,7 @@ public class Main {
 
                 // Appel de la méthode compile
                 List<ErrorException> errors = Compiler.compile(requestBody);
-                System.out.println(errors);
+
                 // Préparation de la réponse
                 String response;
                 if (errors.isEmpty()) {

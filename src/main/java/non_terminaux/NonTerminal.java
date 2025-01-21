@@ -22,10 +22,11 @@ public abstract class NonTerminal {
         return errors;
     }
 
-    public static void printErrors(){
+    public static void printErrors(ArrayList<ErrorException> errors) {
         for (ErrorException error : errors) {
             System.out.println(error.getMessage() + ", ligne " + error.getLine());
         }
+        System.out.println("\n");
     }
 
     public static void cutTokensToLine(ArrayList<Token> tokens, int line) {

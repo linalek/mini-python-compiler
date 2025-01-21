@@ -111,7 +111,6 @@ public class Primary extends NonTerminal implements AlternativeRule {
             } catch (NotThisRule e1){
                 try {
                     primary.setExprBracket(ExprBracket.read(tokens));
-                    System.out.println("-------------------------------------------------");
                 } catch (NotThisRule e2) {
                     try {
                         primary.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));

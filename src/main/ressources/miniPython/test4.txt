@@ -8,5 +8,3 @@ def bad_indentation():
 z = 10 + * 5  # Opérateur mal placé
 
 y = (5 + 3 * 2  # Manque une parenthèse fermante
-
-

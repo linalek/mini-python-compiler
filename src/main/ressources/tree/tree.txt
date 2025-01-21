@@ -1,20 +1,104 @@
 file
+	listFunctions
+		function
+			name
+				myFunc
+			functionParams
+				a
+				b
+			block
+				
+					
+				
+					=
+						c
+						list
+							-
+								a
+							b
+							+
+								*
+									
+									1
+									
+									2
+								%
+									
+									3
+									
+									4
+							d
+				
+					if
+						or
+							>
+								indexation []
+									c
+									
+									0
+								
+								10
+							not
+								==
+									a
+									b
+						block
+							
+								
+							
+								call
+									print
+									listParams
+										
+										"Condition is True"
+						else
+							block
+								
+									
+								
+									call
+										print
+										listParams
+											
+											"Condition is False"
+				
+					for
+						x
+						call
+							range
+							listParams
+								
+								5
+						block
+							
+								
+							
+								call
+									print
+									listParams
+										x
+				
+					
+				
+					return
+						//
+							indexation []
+								c
+								
+								2
+							
+							2
 	listStmts
 		
-			for
-				i
-				call
-					range
-					listParams
-						
-						4
-						
-						5
-				block
-					
-						
-					
-						=
-							pass
+			
+		
+			call
+				print
+				listParams
+					call
+						myFunc
+						listParams
 							
-							4
+							3
+							
+							3

@@ -22,6 +22,7 @@ public class Lexeur {
     private String[] symbols_characters;
     private ArrayList<String> listofkeywords;
     private int maxLengthIdentifier = 40;
+    private ArrayList<ErrorException> errors;
 
     public Lexeur(String text) {
         this.text = text + "\n";
@@ -35,9 +36,18 @@ public class Lexeur {
         tokens = new ArrayList<Token>();
         symbols_binop = new String[]{"+", "-", "*", "//", "%", "<=", ">=", "<", ">", "!=", "=="};
         symbols_characters = new String[]{"(", ")", "[", "]", ",", ":"}; //le = est lu avec les binop
+        errors = new ArrayList<>();
     }
 
-    public void analyze() throws ErrorException {
+    public void addError(ErrorException e) {
+        errors.add(e);
+    }
+
+    public ArrayList<ErrorException> getErrors() {
+        return errors;
+    }
+
+    public void analyze() {
         while (this.position < this.length) {
             char currentChar = getChar();
 
@@ -72,7 +82,8 @@ public class Lexeur {
                 readSimpleCharacter();
             }
             else {
-                throw new ErrorException("Erreur lexicale : caractère non reconnu (" + currentChar +")", line);
+                addError(new ErrorException("Erreur lexicale, caractère non reconnu (" + currentChar +")", line));
+                this.position++;
             }
         }
         readEndOfFile();
@@ -152,7 +163,7 @@ public class Lexeur {
         this.tokens.add(new Keyword("NEWLINE", 20, line)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
     }
 
-    private void readInteger() throws ErrorException { // gère la lecture des entiers
+    private void readInteger() { // gère la lecture des entiers
         String value = String.valueOf(getChar());
         this.position ++;
 
@@ -166,13 +177,14 @@ public class Lexeur {
         //ne peuvent suivre un entier que les caractères : "+-*/%<>!= \n([]),:"
         String nextPossible = "+-*/%<>!= \n([]),:";
         if (!(nextPossible.contains(String.valueOf(getChar())))){
-            throw new ErrorException("Erreur lexicale : caractère après un entier impossible (" + this.text.charAt(this.position-1) + getChar() + ")", line);
+            addError(new ErrorException("Erreur lexicale, caractère après un entier impossible (" + this.text.charAt(this.position-1) + getChar() + ")", line));
+            this.position++;
         }
 
         this.tokens.add(new Integ(value, 42, Integer.parseInt(value), line));
     }
 
-    private void readString() throws ErrorException { // gère la lecture des strings
+    private void readString() { // gère la lecture des strings
         String value = "";
         this.position ++;
 
@@ -182,14 +194,14 @@ public class Lexeur {
         }
 
         if (this.position >= this.length) {
-            throw new ErrorException("Erreur lexicale : chaîne de caractères non terminée", line);
+            addError(new ErrorException("Erreur lexicale, chaîne de caractères non terminée", line));
         }
 
         this.position++;
         this.tokens.add(new Str(value,43, line));
     }
 
-    private void readBinop() throws ErrorException {
+    private void readBinop() {
         String binop = String.valueOf(getChar()); 
         this.position++;
     
@@ -213,22 +225,27 @@ public class Lexeur {
                 tokens.add(new Character("=",50, line));
             }
             else {
-                throw new ErrorException("Erreur lexicale : opérateur non reconnu (" + binop + ')', line);
+                addError(new ErrorException("Erreur lexicale, opérateur non reconnu (" + binop + ')', line));
+                this.position++;
             }
         }
     }
 
-    private void readIdentifier() throws ErrorException {
+    private void readIdentifier() {
         int i = 0;
         String value = "";
         String nextPossible = "+-*/%<>!= \n([]),:";
-        while (this.position < this.length && !(nextPossible.contains(String.valueOf(getChar()))) && i<maxLengthIdentifier){
+        while (this.position < this.length && !(nextPossible.contains(String.valueOf(getChar()))) && (isLetter(getChar()) || isDigit(getChar()) || getChar()=='_') && i<maxLengthIdentifier){
             value += getChar();
             this.position++;
             i++;
         }
         if (i>=maxLengthIdentifier){
-            throw new ErrorException("Erreur lexicale : identificateur trop long (" + value + ")", line);
+            while (this.position < this.length && (!(nextPossible.contains(String.valueOf(getChar()))))) {
+                this.position++;
+            }
+            addError(new ErrorException("Erreur lexicale, identificateur trop long (" + value + ")", line));
+
         }
         int code=isThatAKeyword(value);
 

@@ -192,6 +192,7 @@
             <button onclick="loadFile('miniPython/test2.txt')" class="button-test" >Test 2</button>
             <button onclick="loadFile('miniPython/test3.txt')" class="button-test" >Test 3</button>
             <button onclick="loadFile('miniPython/test4.txt')" class="button-test" >Test 4</button>
+            <button onclick="loadFile('miniPython/test5.txt')" class="button-test" >Test 5</button>
             <button onclick="clearTextarea()" class="button-clear">Effacer le code</button>
         </div>
         <div id="container" class="container">
@@ -261,7 +262,7 @@
         }
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function updateNumbers(){
         const textarea = document.getElementById('codeInput');
         const lineNumbersEle = document.getElementById('lineNumbers');
 
@@ -354,7 +355,9 @@
         textarea.addEventListener('scroll', () => {
             lineNumbersEle.scrollTop = textarea.scrollTop;
         });
-    });
+    }
+
+    document.addEventListener('DOMContentLoaded', updateNumbers);
 
     async function loadFile(filePath) {
         try {
@@ -366,6 +369,7 @@
             const textarea = document.getElementById('codeInput');
             clearTextarea();
             textarea.value += `${text}`; // Ajoute au textarea
+            updateNumbers();
         } catch (error) {
             alert(`Impossible de charger le fichier : ${error.message}`);
         }
