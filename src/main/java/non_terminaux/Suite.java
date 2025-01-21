@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -33,19 +33,20 @@ public class Suite extends NonTerminal implements AlternativeRule {
         return null;
     }
 
-    public static Suite read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Suite read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Suite suite = new Suite();
         try {
             suite.setLine(Line.read(tokens));
-        } catch (SyntaxException s1) {
+        } catch (NotThisRule error) {
             try {
                 suite.setBlock(Block.read(tokens));
-            } catch (SyntaxException s2){
-                throw new SyntaxException("Lecture de Suite impossible, à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule error2){
+                throw new NotThisRule("Pas de Suite");
             }
         }
+
         return suite;
     }
 

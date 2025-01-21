@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -69,30 +69,30 @@ public class Expr extends NonTerminal implements AlternativeRule {
         return null;
     }
 
-    public static Expr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Expr read(ArrayList<Token> tokens) throws Exception {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Expr expr = new Expr();
         try{
             expr.setConstExpr(ConstExpr.read(tokens));
             System.out.println("ConstExpr ok");
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             try{
                 expr.setIdentWhat(IdentWhat.read(tokens));
-            } catch (SyntaxException e1) {
+            } catch (ErrorException e1) {
                 try {
                     expr.setMinus(Minus.read(tokens));
-                } catch (SyntaxException e2) {
+                } catch (ErrorException e2) {
                     try{
                         expr.setNot(Not.read(tokens));
-                    } catch (SyntaxException e3){
+                    } catch (ErrorException e3){
                         try {
                             expr.setExprBracket(ExprBracket.read(tokens));
-                        } catch (SyntaxException e4) {
+                        } catch (ErrorException e4) {
                             try {
                                 expr.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
-                            } catch (SyntaxException e5) {
-                                throw new SyntaxException("Lecture d'une expr impossible, à la ligne : "+ tokens.getFirst().getLine());
+                            } catch (ErrorException e5) {
+                                throw new ErrorException("Lecture d'une expr impossible, à la ligne : "+ tokens.getFirst().getLine());
                             }
                         }
                     }

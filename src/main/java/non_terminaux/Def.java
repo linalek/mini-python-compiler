@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
+import compiler.ErrorException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -42,99 +43,97 @@ public class Def extends NonTerminal{
         return this.suite;
     }
 
-    public static Def read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Def read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Def def = new Def();
         ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
+        int line = tokens.getFirst().getLine();
+
         //on vérifie le def
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 29) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un def impossible : def nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de Def");
         }
+        //on est dans un def, on essaye de lire la déclaration
+        try{
+            //on vérifie s'il y a un ident
+            if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
+                def.setIdent((Ident) tokens.getFirst());
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException("Erreur dans le nom de la fonction", line);
+            }
 
-        //on vérifie s'il y a un ident
-        if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
-            def.setIdent((Ident) tokens.getFirst());
-            tokens.removeFirst();
-        } else {
-            //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un def impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-
-        //on vérifie le (
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un def impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on teste s'il y a une )
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
-            tokens.removeFirst();
-        }
-        else {
-            //on vérifie le premier Ident
-            if (tokens.getFirst() instanceof Ident){
-                def.addParam((Ident) tokens.getFirst());
+            //on vérifie le (
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException("Paramètre(s) manquant(s) après le nom de la fonction", line);
+            }
+            //on teste s'il y a une )
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
                 tokens.removeFirst();
             }
-            else{
-                tokens = copyTokens;
-                throw new SyntaxException("Erreur dans les paramètres du def, , à la ligne : "+ tokens.getFirst().getLine());
-            }
-            //implémentation de l'étoile dans la règle pour les paramètres
-            while (!tokens.isEmpty()) {
-                //on vérifie la ,
-                System.out.println(def.params.size());
-                if (tokens.getFirst().getCode() == 48 && !def.params.isEmpty()) {
-                    tokens.removeFirst();
-                }
-                else{
-                    break;
-                }
-                //on vérifie s'il y a un ident
-                if (tokens.getFirst() instanceof Ident) {
+            else {
+                //on vérifie le premier Ident
+                if (tokens.getFirst() instanceof Ident){
                     def.addParam((Ident) tokens.getFirst());
                     tokens.removeFirst();
                 }
-                else {
-                    tokens = copyTokens; //on revient à comme avant
-                    throw new SyntaxException("Lecture d'un def impossible : erreur dans les paramètres, à la ligne : "+ tokens.getFirst().getLine());
+                else{
+                    throw new ErrorException("Erreur dans les paramètres de la fonction", line);
+                }
+                //implémentation de l'étoile dans la règle pour les paramètres
+                while (!tokens.isEmpty()) {
+                    //on vérifie la ,
+                    if (tokens.getFirst().getCode() == 48 && !def.params.isEmpty()) {
+                        tokens.removeFirst();
+                    }
+                    else{
+                        break;
+                    }
+                    //on vérifie s'il y a un ident
+                    if (tokens.getFirst() instanceof Ident) {
+                        def.addParam((Ident) tokens.getFirst());
+                        tokens.removeFirst();
+                    }
+                    else {
+                        throw new ErrorException("Erreur dans les paramètres de la fonction", line);
+                    }
+                }
+                //on vérifie la )
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("Paranthèse fermante nécessaire après les paramètres de la fonction", line);
                 }
             }
-            //on vérifie la )
-            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
-                tokens.removeFirst();
-            }else {
-                tokens = copyTokens; //on revient à comme avant
-                throw new SyntaxException("Lecture d'un def impossible : ) nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-            }
-        }
 
-        //on vérifie le :
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un def impossible : : nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            //on vérifie le :
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException("Deux points nécessaires après la déclaration d'une fonction", line);
+            }
+        } catch (ErrorException e) {
+            addError(e);
+            //on saute les tokens jusqu'à la prochaine ligne
+            cutTokensToLine(tokens, line);
+
         }
 
         //on vérifie s'il y a une suite
         if (!tokens.isEmpty()) {
             try {
                 def.setSuite(Suite.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une suite dans un def impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                addError(new ErrorException("Définition de la fonction vide", line));
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un def impossible : suite nécessaire après un :, à la ligne : "+ tokens.getFirst().getLine());
+            addError(new ErrorException("Définition de la fonction vide", line));
         }
 
         return def;

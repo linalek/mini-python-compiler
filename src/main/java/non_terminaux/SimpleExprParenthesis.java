@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -29,7 +29,7 @@ public class SimpleExprParenthesis extends NonTerminal{
         return this.exprBis;
     }
 
-    public static SimpleExprParenthesis read(ArrayList<Token> tokens) throws SyntaxException {
+    public static SimpleExprParenthesis read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         SimpleExprParenthesis simpleExprParenthesis = new SimpleExprParenthesis();
@@ -40,20 +40,20 @@ public class SimpleExprParenthesis extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une simpleExprParenthesis impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
          //on lit un expr
          if (!tokens.isEmpty()) {
             try {
                 simpleExprParenthesis.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (Exception e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : expr nécessaire après un =, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une simpleExprParenthesis impossible : expr nécessaire après un =, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         // on vérifie s'il y a )
@@ -61,15 +61,15 @@ public class SimpleExprParenthesis extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une simpleExprParenthesis impossible : ) nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une simpleExprParenthesis impossible : ) nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un exprBis
         try {
             simpleExprParenthesis.setExprBis(ExprBis.read(tokens));
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une expr dans une simpleExprParenthesis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return simpleExprParenthesis;

@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -51,26 +51,24 @@ public class SimpleStmt extends NonTerminal implements AlternativeRule{
     }
 
 
-    public static SimpleStmt read(ArrayList<Token> tokens) throws SyntaxException {
+    public static SimpleStmt read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         SimpleStmt simpleStmt = new SimpleStmt();
         try { //on essaye return
             simpleStmt.setReturnItem(Return.read(tokens));
-        } catch (SyntaxException s1){
+        } catch (NotThisRule e1){
             try { //on essaye print
                 simpleStmt.setPrint(Print.read(tokens));
-            }
-            catch (SyntaxException s2){
+            } catch (NotThisRule e2){
                 try {
                     //on lit affectation s'il y a un = en 2ᵉ position (LL2 ici)
-                    if (tokens.size()>=2 && tokens.get(1).getCode()==50) {
+                    if (tokens.size()>=2 && (tokens.get(1).getCode()==50 )){
                         simpleStmt.setAffectation(Affectation.read(tokens));
                     } else { //sinon, on essaye ExprIsThereBracket
                         simpleStmt.setExprIsThereBracket(ExprIsThereBracket.read(tokens));
                     }
-                } catch (SyntaxException s){
-                    throw new SyntaxException("Lecture de simple stmt impossible, à la ligne : "+ tokens.getFirst().getLine());
+                } catch (NotThisRule e3){
+                    throw new NotThisRule("Pas de SimpleStmt");
                 }
             }
         }

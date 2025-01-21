@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Integ;
 import terminaux.Keyword;
 import terminaux.Str;
@@ -62,10 +62,10 @@ public class Const extends NonTerminal implements AlternativeRule {
         return null;
     }
 
-    public static Const read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Const read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
         System.out.println(tokens.getFirst().getValue());
-        Const constResult = new Const();
+          Const constResult = new Const();
         if (!tokens.isEmpty()){
             if (tokens.getFirst() instanceof Integ){
                 constResult.setInteg((Integ) tokens.removeFirst());
@@ -79,10 +79,10 @@ public class Const extends NonTerminal implements AlternativeRule {
                 constResult.setKeywordNone((Keyword) tokens.removeFirst());
             }
             else {
-                throw new SyntaxException("Impossible de lire une constante, à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Impossible de lire une constante, à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
-            throw new SyntaxException("Impossible de lire une constante, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Impossible de lire une constante, à la ligne : "+ tokens.getFirst().getLine());
         }
         return constResult;
     }

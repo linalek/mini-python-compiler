@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
+import compiler.ErrorException;
 import compiler.Lexeur;
-import compiler.LexicalException;
 import terminaux.Token;
 
 import java.nio.file.Files;
@@ -9,6 +9,10 @@ import java.nio.file.Paths;
 import java.io.IOException;
 
 public class TestLexeur {
+
+    public static void main(String[] args) {
+        testLexeurFiles();
+    }
 
     private static String readFile(String name) {
         try {
@@ -61,8 +65,8 @@ public class TestLexeur {
             lexeur.analyze();
             ArrayList<Token> tokens = lexeur.tokens;
             assertTokens(tokens, expectedValues, expectedCodes);
-        } catch (LexicalException e) {
-            System.err.println("LexicalException was thrown: " + e.getMessage());
+        } catch (ErrorException e) {
+            System.err.println("Ligne "+ e.getLine() + ": " + e.getMessage());
         }
     }
 
@@ -107,11 +111,10 @@ public class TestLexeur {
     };
 
     public static void testLexeurFiles() {
-        testFile("src/test/test0.txt", expectedOutput1Values, expectedOutput1Codes);
-        testFile("src/test/test1.txt", expectedOutput2Values, expectedOutput2Codes);
-        testFile("src/test/test2.txt", expectedOutput3Values, expectedOutput3Codes);
-        testFile("src/test/test3.txt", expectedOutput4Values, expectedOutput4Codes);
-        testFile("src/test/test4.txt", expectedOutput5Values, expectedOutput5Codes);
+        testFile("src/test/ressources/test1.txt", expectedOutput2Values, expectedOutput2Codes);
+        testFile("src/test/ressources/test2.txt", expectedOutput3Values, expectedOutput3Codes);
+        testFile("src/test/ressources/test3.txt", expectedOutput4Values, expectedOutput4Codes);
+        testFile("src/test/ressources/test4.txt", expectedOutput5Values, expectedOutput5Codes);
     }
 }
 

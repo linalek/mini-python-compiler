@@ -11,7 +11,18 @@ public class Parser {
         this.tokens = tokens;
     }
 
-    public File parse() throws SyntaxException {
-        return File.read(this.tokens);
+    public File parse() {
+        File file = null;
+        File.initErrors();
+        try {
+            file = File.read(this.tokens);
+            return file;
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        return file;
     }
+
+
 }

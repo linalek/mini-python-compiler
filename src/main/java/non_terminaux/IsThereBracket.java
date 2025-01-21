@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -35,59 +35,59 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
         return expr2;
     }
 
-    public static IsThereBracket read(ArrayList<Token> tokens) throws SyntaxException {
+    public static IsThereBracket read(ArrayList<Token> tokens) {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
+        int line = tokens.getFirst().getLine();
+
         IsThereBracket isThereBracket = new IsThereBracket();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
         //on vérifie le [ en testant si on a le mot vide ou non
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 46) {
             tokens.removeFirst();
         } else {
-            return new IsThereBracket(); //on est au mot vide
+            return isThereBracket; //on est au mot vide
         }
 
-        //on lit un expr
-        if (!tokens.isEmpty()) {
-            try {
-                isThereBracket.setExpr1(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+        //on continue, on sait que on est dans cette règle car on a lu le [
+        try {
+            //on lit un expr
+            if (!tokens.isEmpty()) {
+                try {
+                    isThereBracket.setExpr1(Expr.read(tokens));
+                } catch (Exception e) {
+                    throw new ErrorException("Expression incorrecte après le [" , line);
+                }
+            } else {
+                throw new ErrorException("Expression incorrecte après le [" , line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un [, à la ligne : "+ tokens.getFirst().getLine());
-        }
 
-        //on vérifie le ]
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-
-        //on vérifie le =
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : = nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-
-        //on lit un expr
-        if (!tokens.isEmpty()) {
-            try {
-                isThereBracket.setExpr2(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un isThereBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            //on vérifie le ]
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException("] manquant ou mal placé", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un isThereBracket impossible : expr nécessaire après un =, à la ligne : "+ tokens.getFirst().getLine());
+            //on vérifie le =
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException("Instruction incorrecte, = manquant ou mal placé", line);
+            }
+
+            //on lit un expr
+            if (!tokens.isEmpty()) {
+                try {
+                    isThereBracket.setExpr2(Expr.read(tokens));
+                } catch (Exception e) {
+                    throw new ErrorException("Expression incorrecte après le =", line);
+                }
+            } else {
+                throw new ErrorException("Expression incorrecte après le =", line);
+            }
+        } catch (ErrorException error){
+            addError(error);
+            cutTokensToLine(tokens, line);
         }
 
         return isThereBracket;
