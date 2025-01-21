@@ -35,7 +35,7 @@ public class TestLexeur {
             Token actualToken = tokens.get(i);
             String expectedValue = expectedValues[i];
             int expectedCode = expectedCodes[i];
-    
+
             System.out.println("Index " + i + ":");
             System.out.println("  Actual Token: " + actualToken.getValue() + ", Code: " + actualToken.getCode());
             System.out.println("  Expected Value: " + expectedValue + ", Expected Code: " + expectedCode);
@@ -70,51 +70,51 @@ public class TestLexeur {
         }
     }
 
-    // Valeurs attendues pour test0.txt
+    // Valeurs attendues pour test1.txt
     private static final String[] expectedOutput1Values = {
-        "test", "NEWLINE", "test", "NEWLINE", "85", "7", "*", "6", "a", "0", "1", "+", "10", "j45", "NEWLINE", "test", "yolo", "EOF"
+        "x", "=", "ceci est un test", "NEWLINE", "y", "=", "None", "NEWLINE", "EOF"
     };
     private static final int[] expectedOutput1Codes = {
-        41, 20, 41, 20, 42, 42, 3, 42, 41, 42, 42, 1, 42, 41, 20, 41, 43, 37
-    };
-
-    // Valeurs attendues pour test1.txt
-    private static final String[] expectedOutput2Values = {
-        "10", "*", "(", "5", "+", "3", ")", "NEWLINE", "x", "=", "ceci est un test", "NEWLINE", "y", "=", "None", "EOF"
-    };
-    private static final int[] expectedOutput2Codes = {
-        42, 3, 44, 42, 1, 42, 45, 20, 41, 50, 43, 20, 41, 50, 34, 37
+        41, 50, 43, 20, 41, 50, 34, 20, 37
     };
 
     // Valeurs attendues pour test2.txt
-    private static final String[] expectedOutput3Values = {
-        "if", "x", ">", "10", ":", "NEWLINE", "BEGIN", "y", "=", "x", "NEWLINE", "END", "else", ":", "NEWLINE", "BEGIN", "y", "=", "-", "x", "END", "EOF"
+    private static final String[] expectedOutput2Values = {
+            "if", "x", ">", "10", ":", "NEWLINE", "BEGIN", "y", "=", "x", "NEWLINE", "END", "else", ":", "NEWLINE",
+            "BEGIN", "for", "i", "in", "range", "(", "4", ")", ":", "NEWLINE", "BEGIN", "y", "=", "-", "x", "NEWLINE",
+            "END", "END", "NEWLINE", "EOF"
     };
-    private static final int[] expectedOutput3Codes = {
-        23, 41, 9, 42, 49, 20, 21, 41, 50, 41, 20, 22, 25, 49, 20, 21, 41, 50, 2, 41, 22, 37
+    private static final int[] expectedOutput2Codes = {
+            23, 41, 9, 42, 49, 20, 21, 41, 50, 41, 20, 22, 25, 49, 20, 21, 26, 41, 27, 41, 44, 42, 45, 49, 20, 21, 41,
+            50, 2, 41, 20, 22, 22, 20, 37
     };
 
+
     // Valeurs attendues pour test3.txt
-    private static final String[] expectedOutput4Values = {
-        "for", "i", "in", "range", "(", "5", ")", ":", "NEWLINE", "BEGIN", "print", "(", "i", ")", "END", "EOF"
+    private static final String[] expectedOutput3Values = {
+        "for", "i", "in", "range", "(", "5", ")", ":", "NEWLINE", "BEGIN", "print", "(", "i", ")", "NEWLINE", "END",
+            "NEWLINE", "EOF"
     };
-    private static final int[] expectedOutput4Codes = {
-        26, 41, 27, 41, 44, 42, 45, 49, 20, 21, 35, 44, 41, 45, 22, 37
+    private static final int[] expectedOutput3Codes = {
+        26, 41, 27, 41, 44, 42, 45, 49, 20, 21, 35, 44, 41, 45, 20, 22, 20, 37
     };
 
     // Valeurs attendues pour test4.txt
-    private static final String[] expectedOutput5Values = {
-        "def", "add", "(", "a", ",", "b", ")", ":", "NEWLINE", "BEGIN", "return", "a", "+", "b", "NEWLINE", "END", "result", "=", "add", "(", "3", ",", "4", ")", "EOF"
-    };
-    private static final int[] expectedOutput5Codes = {
-        29, 41, 44, 41, 48, 41, 45, 49, 20, 21, 28, 41, 1, 41, 20, 22, 41, 50, 41, 44, 42, 48, 42, 45, 37
+    private static final String[] expectedOutput4Values = {
+            "def", "add", "(", "a", ",", "b", ")", ":", "NEWLINE", "BEGIN", "return", "a", "+", "b", "NEWLINE", "END",
+            "result", "=", "add", "(", "3", ",", "4", ")", "NEWLINE", "EOF"
     };
 
+    private static final int[] expectedOutput4Codes = {
+            29, 41, 44, 41, 48, 41, 45, 49, 20, 21, 28, 41, 1, 41, 20, 22, 41, 50, 41, 44, 42, 48, 42 ,45, 20, 37
+    };
+
+
     public static void testLexeurFiles() {
-        testFile("src/test/ressources/test1.txt", expectedOutput2Values, expectedOutput2Codes);
-        testFile("src/test/ressources/test2.txt", expectedOutput3Values, expectedOutput3Codes);
-        testFile("src/test/ressources/test3.txt", expectedOutput4Values, expectedOutput4Codes);
-        testFile("src/test/ressources/test4.txt", expectedOutput5Values, expectedOutput5Codes);
+        testFile("src/test/ressources/test1.txt", expectedOutput1Values, expectedOutput1Codes);
+        testFile("src/test/ressources/test2.txt", expectedOutput2Values, expectedOutput2Codes);
+        testFile("src/test/ressources/test3.txt", expectedOutput3Values, expectedOutput3Codes);
+        testFile("src/test/ressources/test4.txt", expectedOutput4Values, expectedOutput4Codes);
     }
 }
 
