@@ -43,7 +43,7 @@ public class Print extends NonTerminal {
             if (!tokens.isEmpty()) {
                 try {
                     print.setExpr(Expr.read(tokens));
-                } catch (Exception e) {
+                } catch (NotThisRule e) {
                     throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print (paramètres manquants ou incorrects)", line);
                 }
             } else {

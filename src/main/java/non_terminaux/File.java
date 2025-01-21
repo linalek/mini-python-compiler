@@ -36,7 +36,7 @@ public class File extends NonTerminal{
         return stmts.get(i);
     }
 
-    public static File read(ArrayList<Token> tokens) throws ErrorException {
+    public static File read(ArrayList<Token> tokens) {
         File file = new File();
 
         //on vérifie le NEWLINE si il y en a un ou non
@@ -59,7 +59,7 @@ public class File extends NonTerminal{
             try {
                 file.addStmt(Stmt.read(tokens));
             } catch (NotThisRule e) {
-                if (tokens.size() > 1 && !tokens.isEmpty()) {
+                if (tokens.size() > 1 ) {
                     addError(new ErrorException("Instruction non reconnue", tokens.getFirst().getLine()));
                 }
                 break;

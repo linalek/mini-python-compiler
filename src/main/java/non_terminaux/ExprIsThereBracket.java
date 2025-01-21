@@ -40,7 +40,7 @@ public class ExprIsThereBracket extends NonTerminal {
         if (!tokens.isEmpty()) {
             try {
                 exprIsThereBracket.setExpr(Expr.read(tokens));
-            } catch (Exception e) {
+            } catch (NotThisRule e) {
                 throw new NotThisRule("Pas de ExprIsThereBracket");
             }
         } else {

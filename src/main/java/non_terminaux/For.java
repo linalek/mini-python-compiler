@@ -71,7 +71,7 @@ public class For extends NonTerminal{
             if (!tokens.isEmpty()) {
                 try {
                     myfor.setExpr(Expr.read(tokens));
-                } catch (Exception e) {
+                } catch (NotThisRule e) {
                     throw new ErrorException("Expression incorrecte après le in", line);
                 }
             } else {

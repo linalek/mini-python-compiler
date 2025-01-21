@@ -12,16 +12,9 @@ public class Parser {
     }
 
     public File parse() {
-        File file = null;
         File.initErrors();
-        try {
-            file = File.read(this.tokens);
-            return file;
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+        return File.read(this.tokens);
 
-        return file;
     }
 
 

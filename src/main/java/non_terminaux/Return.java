@@ -37,7 +37,7 @@ public class Return extends NonTerminal{
             if (!tokens.isEmpty()) {
                 try {
                     myreturn.setExpr(Expr.read(tokens));
-                } catch (Exception e) {
+                } catch (NotThisRule e) {
                     throw new ErrorException("Valeur de retour invalide", line);
                 }
             } else {

@@ -1,6 +1,7 @@
 package non_terminaux;
 
 import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -53,7 +54,7 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
             if (!tokens.isEmpty()) {
                 try {
                     isThereBracket.setExpr1(Expr.read(tokens));
-                } catch (Exception e) {
+                } catch (NotThisRule e) {
                     throw new ErrorException("Expression incorrecte après le [" , line);
                 }
             } else {
@@ -77,7 +78,7 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
             if (!tokens.isEmpty()) {
                 try {
                     isThereBracket.setExpr2(Expr.read(tokens));
-                } catch (Exception e) {
+                } catch (NotThisRule e) {
                     throw new ErrorException("Expression incorrecte après le =", line);
                 }
             } else {

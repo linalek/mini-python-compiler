@@ -1,6 +1,7 @@
 package non_terminaux;
 
 import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -54,7 +55,7 @@ public class Affectation extends NonTerminal{
             if (!tokens.isEmpty()) {
                 try {
                     affectation.setExpr(Expr.read(tokens));
-                } catch (Exception e) {
+                } catch (NotThisRule e) {
                     throw new ErrorException("Expression incorrecte après le =", line);
                 }
             } else {
