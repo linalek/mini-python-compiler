@@ -44,10 +44,10 @@ public class Print extends NonTerminal {
                 try {
                     print.setExpr(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print : paramètres manquants ou incorrects", line);
+                    throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print (paramètres manquants ou incorrects)", line);
                 }
             } else {
-                throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print : paramètres manquants ou incorrects", line);
+                throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print paramètres manquants ou incorrects)", line);
             }
             //on vérifie le token )
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {

@@ -67,20 +67,23 @@ public class For extends NonTerminal{
                 throw new ErrorException("Mot clé in manquant après l'itérateur", line);
             }
             //on lit une expr
+            int sizeError = getErrors().size();
             if (!tokens.isEmpty()) {
                 try {
                     myfor.setExpr(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new ErrorException("Lecture d'une expr dans un non terminal For impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                    throw new ErrorException("Expression incorrecte après le in", line);
                 }
             } else {
-                throw new ErrorException("Lecture d'un non terminal For impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Instruction for incorrecte, expression nécessaire", line);
             }
             //on vérifie le :
-            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
-                tokens.removeFirst();
-            } else {
-                throw new ErrorException("Deux points manquants ou mal placés après le for", line);
+            if (sizeError == getErrors().size()) {
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("Deux points manquants ou mal placés après le for", line);
+                }
             }
         } catch (ErrorException error){
             addError(error);

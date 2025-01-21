@@ -40,10 +40,13 @@ public class ExprParenthesis extends NonTerminal{
                 try {
                     exprParenthesis.setExprList(ExprList.read(tokens));
                 } catch (NotThisRule e) {
-                    throw new ErrorException("Erreur dans l'expression après la paranthèse", line);
+                    if (tokens.getFirst().getCode() == 45){
+                        throw new ErrorException("Paramètre manquant", line);
+                    }
+                    throw new ErrorException("Erreur dans l'expression après la parenthèse", line);
                 }
             } else {
-                throw new ErrorException("Erreur dans l'expression après la paranthèse", line);
+                throw new ErrorException("Erreur dans l'expression après la parenthèse", line);
             }
 
             // on vérifie s'il y a )
@@ -51,7 +54,7 @@ public class ExprParenthesis extends NonTerminal{
                 if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
                     tokens.removeFirst();
                 } else {
-                    throw new ErrorException("Paranthèse fermante manquante ou à la mauvaise place", line);
+                    throw new ErrorException("Parenthèse fermante manquante ou à la mauvaise place", line);
                 }
             }
 

@@ -42,14 +42,12 @@ public class Affectation extends NonTerminal{
                 affectation.setIdent((Ident) tokens.getFirst());
                 tokens.removeFirst();
             } else {
-                throw new ErrorException("Lecture de l'affectation impossible : identificateur non reconnu", line);
+                throw new ErrorException("Identificateur non reconnu avant le = ", line);
             }
 
             //on vérifie le =
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
                 tokens.removeFirst();
-            } else {
-                throw new ErrorException("Lecture d'une affectation impossible : = après ident nécessaire", line);
             }
 
             //on lit un expr

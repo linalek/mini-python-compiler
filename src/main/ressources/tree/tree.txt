@@ -1,130 +1,20 @@
 file
-	listFunctions
-		function
-			name
-				add
-			functionParams
-				a
-				b
-			block
-				
-					
-				
-					return
-						+
-							a
-							b
-		function
-			name
-				check_positive
-			functionParams
-				x
-			block
-				
-					if
-						>
-							x
-							
-							0
-						block
-							
-								
-							
-								return
-									
-									True
-						else
-							block
-								
-									
-								
-									return
-										
-										False
 	listStmts
-		
-			
-		
-			=
-				x
-				*
-					
-					10
-					//
-						
-						5
-						( )
-							+
-								
-								4
-								-
-									
-									1
-		
-			
-		
-			=
-				arr
-				list
-					
-					1
-					
-					2
-					
-					3
 		
 			for
 				i
-				list
-					
-					1
-					
-					2
-					
-					3
+				call
+					range
+					listParams
+						
+						4
+						
+						5
 				block
 					
-						if
-							==
-								x
-								
-								2
-							block
-								
-									
-								
-									call
-										print
-										listParams
-											x
-		
-			
-		
-			=
-				result
-				or
-					( )
-						and
-							>
-								x
-								
-								5
-							<
-								y
-								
-								20
-					==
-						z
 						
-						20
-		
-			
-		
-			call
-				print
-				listParams
-					+
-						*
-							a
-							b
-						c
+					
+						=
+							pass
+							
+							4

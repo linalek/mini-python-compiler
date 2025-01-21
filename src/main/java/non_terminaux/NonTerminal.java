@@ -38,7 +38,6 @@ public abstract class NonTerminal {
         }
     }
 
-
     public static void printTokens(ArrayList<Token> tokens){
         for (Token token : tokens){
             System.out.println(token.getValue() + " (" + token.getCode() + "), ligne " + token.getLine());

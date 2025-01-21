@@ -106,7 +106,7 @@ public class Def extends NonTerminal{
                 if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
                     tokens.removeFirst();
                 } else {
-                    throw new ErrorException("Paranthèse fermante nécessaire après les paramètres de la fonction", line);
+                    throw new ErrorException("Parenthèse fermante nécessaire après les paramètres de la fonction", line);
                 }
             }
 

@@ -52,20 +52,24 @@ public class If extends NonTerminal{
         //on sait qu'on est dans un if
         try{
             //on lit un expr
+            int sizeError = getErrors().size();
             if (!tokens.isEmpty()) {
                 try {
                     myif.setExpr(Expr.read(tokens));
-                } catch (Exception e) {
-                    throw new ErrorException("Lecture d'un expr dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : ", line);
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Expression incorrecte après le if", line);
                 }
             } else {
-                throw new ErrorException("Lecture d'un non terminal If impossible : expr nécessaire, à la ligne : ", line);
+                throw new ErrorException("Instruction if incorrecte, expression nécessaire", line);
             }
+
             //on vérifie le :
-            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
-                tokens.removeFirst();
-            } else {
-                throw new ErrorException("Deux points manquants ou mal placés après la condition ", line);
+            if (sizeError == getErrors().size()) {
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("Deux points manquants ou mal placés après la condition ", line);
+                }
             }
         } catch (ErrorException error){
             addError(error);

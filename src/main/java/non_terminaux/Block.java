@@ -60,7 +60,7 @@ public class Block extends NonTerminal{
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 22) {
                 tokens.removeFirst();
             } else {
-                throw new ErrorException("Lecture d'un block impossible : END après stmt nécessaire", line);
+                throw new ErrorException("Erreur dans la lecture du block", line);
             }
         } catch (ErrorException e) {
             addError(e);
