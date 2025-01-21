@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -28,44 +29,42 @@ public class OrExprBis extends NonTerminal implements CanBeEmpty {
     }
 
 
-    public static OrExprBis read(ArrayList<Token> tokens) throws SyntaxException {
+    public static OrExprBis read(ArrayList<Token> tokens) {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         OrExprBis orExprBis = new OrExprBis();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
+
+        int line = tokens.getFirst().getLine();
 
         // on vérifie le "or"
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 31) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; // on revient à comme avant
-            throw new SyntaxException("Lecture d'un orExprBis impossible : or nécessaire, à la ligne : " + tokens.getFirst().getLine());
+            return orExprBis; //c'est le mot vide
         }
 
-        // on lit un andExpr
-        if (!tokens.isEmpty()) {
-            try {
-                orExprBis.setAndExpr(AndExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une andExpr dans un OrExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
+        //on continue car on sait que l'on est dans un or
+        try{
+            // on lit un andExpr
+            int sizeErrors = getErrors().size();
+            if (!tokens.isEmpty()) {
+                try {
+                    orExprBis.setAndExpr(AndExpr.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Expression incorrecte après un or", line);
+                }
+            } else {
+                throw new ErrorException("Expression incorrecte après un or", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un OrExprBis impossible : andExpr nécessaire, à la ligne : " + tokens.getFirst().getLine());
-        }
 
-        // on lit un orExprBis
-        if (!tokens.isEmpty()) {
-            try {
+            // on lit un orExprBis que si le and n'a pas fait d'erreur
+            if (!tokens.isEmpty() && getErrors().size() == sizeErrors) {
                 orExprBis.setOrExprBis(OrExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une orExprBis dans un OrExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un OrExprBis impossible : orExprBis nécessaire, à la ligne : " + tokens.getFirst().getLine());
+
+        } catch (ErrorException e) {
+            addError(e);
+            cutTokensToLine(tokens, line);
         }
 
         return orExprBis;

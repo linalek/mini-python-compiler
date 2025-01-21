@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Binop;
 import terminaux.Token;
 
@@ -38,11 +39,12 @@ public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
         return binop;
     }
 
-    public static ComparisonExprBis read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ComparisonExprBis read(ArrayList<Token> tokens) {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         ComparisonExprBis comparisonExprBis = new ComparisonExprBis();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
+
+        int line = tokens.getFirst().getLine();
 
         //on vérifie le comparateur
         if (!tokens.isEmpty() && (tokens.getFirst().getCode() >=6 && tokens.getFirst().getCode() <=11)) {
@@ -52,30 +54,28 @@ public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
             return new ComparisonExprBis();
         }
 
-        //on lit un addExpr
-        if (!tokens.isEmpty()) {
-            try {
-                comparisonExprBis.setAddExpr(AddExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un AddExpr dans un comparisonExprBis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+        try{
+            //on lit un addExpr
+            int sizeErrors = getErrors().size();
+            if (!tokens.isEmpty()) {
+                try {
+                    comparisonExprBis.setAddExpr(AddExpr.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Expression incorrecte après le comparateur " + comparisonExprBis.getBinop().getValue(), line);
+                }
+            } else {
+                throw new ErrorException("Expression incorrecte après un " + comparisonExprBis.getBinop().getValue(), line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un comparisonExprBis impossible : addExpr nécessaire après un comparateur, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on lit un comparisonExprBis
-        if (!tokens.isEmpty()) {
-            try {
+
+            //on lit un comparisonExprBis que si le addExpr n'a pas fait d'erreur
+            if (!tokens.isEmpty() && getErrors().size() == sizeErrors) {
                 comparisonExprBis.setComparisonExprBis(ComparisonExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un comparisonExprBis dans un comparisonExprBis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un comparisonExprBis impossible : comparisonExprBis nécessaire après un comparateur, à la ligne : "+ tokens.getFirst().getLine());
+        } catch (ErrorException error){
+            addError(error);
+            cutTokensToLine(tokens,line);
         }
+
         return comparisonExprBis;
     }
 

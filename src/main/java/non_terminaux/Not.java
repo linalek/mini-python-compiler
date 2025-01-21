@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -21,31 +22,33 @@ public class Not extends NonTerminal{
         return unaryExpr;
     }
 
-    public static Not read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Not read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Not not = new Not();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
+        int line = tokens.getFirst().getLine();
 
         //on vérifie le token not
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 36) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal not impossible : token not nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de Not");
         }
+
         //on lit un unaryExpr
         if (!tokens.isEmpty()) {
             try {
                 not.setUnaryExpr(UnaryExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une unaryExpr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                addError(new ErrorException("Expression incorrecte après un not", line));
+                cutTokensToLine(tokens,line);
             }
         } else {
-            tokens = copyTokens;
-            throw new ErrorException("Lecture d'un non terminal not impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            addError(new ErrorException("Expression incorrecte après un not", line));
+            cutTokensToLine(tokens,line);
         }
+
         return not;
     }
     public String toString(int indentation) {

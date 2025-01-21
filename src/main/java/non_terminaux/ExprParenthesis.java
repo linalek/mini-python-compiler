@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -21,39 +22,44 @@ public class ExprParenthesis extends NonTerminal{
         return exprList;
     }
 
-    public static ExprParenthesis read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ExprParenthesis read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         ExprParenthesis exprParenthesis = new ExprParenthesis();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+        int line = tokens.getFirst().getLine();
 
         //on vérifie le (
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de ExprParenthesis");
         }
 
-        //on lit un exprList
-        if (!tokens.isEmpty()) {
-            try {
-                exprParenthesis.setExprList(ExprList.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une exprList dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+        try{
+            //on lit un exprList
+            int sizeError = getErrors().size();
+            if (!tokens.isEmpty()) {
+                try {
+                    exprParenthesis.setExprList(ExprList.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Erreur dans l'expression après la paranthèse", line);
+                }
+            } else {
+                throw new ErrorException("Erreur dans l'expression après la paranthèse", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : exprList nécessaire après un [, à la ligne : "+ tokens.getFirst().getLine());
-        }
 
-        //on vérifie le )
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ) nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            // on vérifie s'il y a )
+            if (sizeError == getErrors().size()) {
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("Paranthèse fermante manquante ou à la mauvaise place", line);
+                }
+            }
+
+        } catch (ErrorException e) {
+            addError(e);
+            cutTokensToLine(tokens, line);
         }
         return exprParenthesis;
     }

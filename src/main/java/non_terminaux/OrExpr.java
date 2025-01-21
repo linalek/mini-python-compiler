@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -23,37 +23,30 @@ public class OrExpr extends NonTerminal {
     }
 
 
-    public static OrExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static OrExpr read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         OrExpr orExpr = new OrExpr();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
+
+        int sizeErrors = getErrors().size();
 
         //on lit un andExpr
         if (!tokens.isEmpty()) {
             try {
                 orExpr.setAndExpr(AndExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un andExpr dans un orExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                throw new NotThisRule("Pas de OrExpr");
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un orExpr impossible : andExpr nécessaire`, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de OrExpr");
         }
 
-        //on lit un orExprBis
-        if (!tokens.isEmpty()) {
-            try {
-                orExpr.setOrExprBis(OrExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un orExprBis dans un orExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
-            }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un orExpr impossible : orExprBis nécessaire après un andExpr, à la ligne : "+ tokens.getFirst().getLine());
+
+        if (!tokens.isEmpty() && getErrors().size() == sizeErrors) {
+            //on lit un OrExprBis ou pas que si la lecture du expr c'est bien passée
+            orExpr.setOrExprBis(OrExprBis.read(tokens));
         }
+
         return orExpr;
     }
 

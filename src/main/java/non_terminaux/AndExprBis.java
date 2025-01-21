@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -27,44 +28,41 @@ public class AndExprBis extends NonTerminal implements CanBeEmpty {
         return notExpr == null && andExprBis == null;
     }
 
-    public static AndExprBis read(ArrayList<Token> tokens) throws SyntaxException {
+    public static AndExprBis read(ArrayList<Token> tokens) {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         AndExprBis andExprBis = new AndExprBis();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
+
+        int line = tokens.getFirst().getLine();
 
         // on vérifie le "and"
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 30) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; // on revient à comme avant
-            throw new SyntaxException("Lecture d'un andExprBis impossible : and nécessaire, à la ligne : " + tokens.getFirst().getLine());
+            return andExprBis;
         }
 
-        // on lit un notExpr
-        if (!tokens.isEmpty()) {
-            try {
-                andExprBis.setNotExpr(NotExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un notExpr dans un andExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
+        //on continue car on sait que l'on est dans un and
+        try{
+            // on lit un notExpr
+            int sizeErrors = getErrors().size();
+            if (!tokens.isEmpty()) {
+                try {
+                    andExprBis.setNotExpr(NotExpr.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Expression incorrecte après un and", line);
+                }
+            } else {
+                throw new ErrorException("Expression incorrecte après un and", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un andExprBis impossible : notExpr nécessaire, à la ligne : " + tokens.getFirst().getLine());
-        }
 
-        // on lit un andExprBis
-        if (!tokens.isEmpty()) {
-            try {
+            // on lit un andExprBis que si le and n'a pas fait d'erreur
+            if (!tokens.isEmpty() && getErrors().size() == sizeErrors) {
                 andExprBis.setAndExprBis(AndExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une andExprBis dans un andExprBis impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un andExprBis impossible : andExprBis nécessaire, à la ligne : " + tokens.getFirst().getLine());
+        } catch (ErrorException e) {
+            addError(e);
+            cutTokensToLine(tokens, line);
         }
         return andExprBis;
     }

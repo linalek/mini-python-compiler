@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -35,28 +35,23 @@ public class ExprList extends NonTerminal implements CanBeEmpty {
         this.exprListBis = exprListBis;
     }
 
-    public static ExprList read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ExprList read(ArrayList<Token> tokens) throws NotThisRule {
         ExprList exprList = new ExprList();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens);
+
+        int sizeErrors = getErrors().size();
 
         //on lit un Expr
-            try {
-                exprList.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                return exprList;
-            }
-        //on lit un ExprListBis
-        if (!tokens.isEmpty()) {
-            try {
-                exprList.setExprListBis(ExprListBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un exprListBis dans un ExprList impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
-            }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un ExprList impossible : exprListBis nécessaire après un expr, à la ligne : "+ tokens.getFirst().getLine());
+        try {
+            exprList.setExpr(Expr.read(tokens));
+        } catch (NotThisRule e) {
+            throw new NotThisRule("Pas de ExprList");
         }
+
+        //on lit un ExprListBis si pas d'erreur avant
+        if (!tokens.isEmpty() && sizeErrors == getErrors().size()) {
+            exprList.setExprListBis(ExprListBis.read(tokens));
+        }
+
         return exprList;
     }
     public String toString(int indentation) {

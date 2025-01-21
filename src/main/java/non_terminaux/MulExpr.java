@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -31,34 +31,27 @@ public class MulExpr extends NonTerminal {
         this.mulExprBis = mulExprBis;
     }
 
-    public static MulExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static MulExpr read(ArrayList<Token> tokens) throws NotThisRule {
         MulExpr mulExpr = new MulExpr();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens);
+
+        int sizeErrors = getErrors().size();
 
         //on lit un unaryExpr
         if (!tokens.isEmpty()) {
             try {
                 mulExpr.setUnaryExpr(UnaryExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un UnaryExpr dans un mulExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                throw new NotThisRule("Pas de MulExpr");
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un mulExpr impossible : unaryExpr nécessaire`, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de MulExpr");
         }
-        //on lit un mulExprBis
-        if (!tokens.isEmpty()) {
-            try {
-                mulExpr.setMulExprBis(MulExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un mulExprBis dans un mulExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
-            }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un mulExpr impossible : mulExprBis nécessaire après un unaryExpr, à la ligne : "+ tokens.getFirst().getLine());
+
+        //on lit un mulExprBis si pas d'erreur avant
+        if (!tokens.isEmpty() && sizeErrors==getErrors().size()) {
+            mulExpr.setMulExprBis(MulExprBis.read(tokens));
         }
+
         return mulExpr;
     }
 

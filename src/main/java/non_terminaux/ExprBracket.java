@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -21,39 +22,44 @@ public class ExprBracket extends NonTerminal {
         return exprList;
     }
 
-    public static ExprBracket read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ExprBracket read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         ExprBracket exprBracket = new ExprBracket();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+        int line = tokens.getFirst().getLine();
 
         //on vérifie le [
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 46) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : [ nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de ExprBracket");
         }
 
-        //on lit un exprList
-        if (!tokens.isEmpty()) {
-            try {
-                exprBracket.setExprList(ExprList.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une exprList dans un simpleExprBracket impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+        try{
+            //on lit un exprList
+            int sizeError = getErrors().size();
+            if (!tokens.isEmpty()) {
+                try {
+                    exprBracket.setExprList(ExprList.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Erreur dans l'expression après le crochet", line);
+                }
+            } else {
+                throw new ErrorException("Erreur dans l'expression après le crochet", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : exprList nécessaire après un [, à la ligne : "+ tokens.getFirst().getLine());
-        }
 
-        //on vérifie le ]
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un simpleExprBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            // on vérifie s'il y a ]
+            if (sizeError == getErrors().size()) {
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("Crochet fermant manquant ou à la mauvaise place", line);
+                }
+            }
+
+        } catch (ErrorException e) {
+            addError(e);
+            cutTokensToLine(tokens, line);
         }
         return exprBracket;
     }

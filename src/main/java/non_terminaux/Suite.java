@@ -38,10 +38,10 @@ public class Suite extends NonTerminal implements AlternativeRule {
 
         Suite suite = new Suite();
         try {
-            suite.setLine(Line.read(tokens));
+            suite.setBlock(Block.read(tokens));
         } catch (NotThisRule error) {
             try {
-                suite.setBlock(Block.read(tokens));
+                suite.setLine(Line.read(tokens));
             } catch (NotThisRule error2){
                 throw new NotThisRule("Pas de Suite");
             }

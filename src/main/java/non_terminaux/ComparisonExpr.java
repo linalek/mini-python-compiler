@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -22,35 +22,27 @@ public class ComparisonExpr extends NonTerminal {
         this.comparisonExprBis = comparisonExprBis;
     }
 
-    public static ComparisonExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ComparisonExpr read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         ComparisonExpr comparisonExpr = new ComparisonExpr();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
+
+        int sizeErrors = getErrors().size();
+
         // on lit un addExpr
         if (!tokens.isEmpty()) {
             try {
                 comparisonExpr.setAddExpr(AddExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un addExpr dans un comparisonExpr impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                throw new NotThisRule("Pas de ComparisonExpr");
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un comparisonExpr impossible : addExpr nécessaire, à la ligne : " + tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de ComparisonExpr");
         }
 
-        // on lit un comparisonExprBis
-        if (!tokens.isEmpty()) {
-            try {
-                comparisonExpr.setComparisonExprBis(ComparisonExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une comparisonExprBis dans un comparisonExpr impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
-            }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un comparisonExpr impossible : comparisonExprBis nécessaire, à la ligne : " + tokens.getFirst().getLine());
+        // on lit un comparisonExprBis que si la lecture du addExpr c'est bien passée
+        if (!tokens.isEmpty() && getErrors().size() == sizeErrors) {
+            comparisonExpr.setComparisonExprBis(ComparisonExprBis.read(tokens));
         }
 
         return comparisonExpr;

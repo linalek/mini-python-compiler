@@ -1,7 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
-import terminaux.Binop;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -36,9 +36,10 @@ public class ExprListBis extends NonTerminal implements CanBeEmpty {
         return exprListBis == null && expr == null;
     }
 
-    public static ExprListBis read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ExprListBis read(ArrayList<Token> tokens) {
         ExprListBis exprListBis = new ExprListBis();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens);
+
+        int line = tokens.getFirst().getLine();
 
         //on vérifie la ,
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 48) {
@@ -46,30 +47,29 @@ public class ExprListBis extends NonTerminal implements CanBeEmpty {
         } else {
             return new ExprListBis();
         }
-        //on lit un expr
-        if (!tokens.isEmpty()) {
-            try {
-                exprListBis.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un expr dans un exprListBis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+
+        try{
+            //on lit un expr
+            int sizeError = getErrors().size();
+            if (!tokens.isEmpty()) {
+                try {
+                    exprListBis.setExpr(Expr.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Expression incorrecte après la virgule" , line);
+                }
+            } else {
+                throw new ErrorException("Expression incorrecte après la virgule" , line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un exprListBis impossible : expr nécessaire après une virgule, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on lit un exprListBis
-        if (!tokens.isEmpty()) {
-            try {
+
+            //on lit un exprListBis
+            if (!tokens.isEmpty() & sizeError == getErrors().size()) {
                 exprListBis.setExprListBis(ExprListBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un exprListBis dans un exprListBis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un exprListBis impossible : exprListBis nécessaire après une expr, à la ligne : "+ tokens.getFirst().getLine());
+        } catch (ErrorException error){
+            addError(error);
+            cutTokensToLine(tokens, line);
         }
+
         return exprListBis;
     }
     public String toString(int indentation) {

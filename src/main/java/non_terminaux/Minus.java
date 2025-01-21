@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Binop;
 import terminaux.Token;
 
@@ -30,30 +31,31 @@ public class Minus extends NonTerminal{
         return binop;
     }
 
-    public static Minus read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Minus read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Minus minus = new Minus();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
-        //on vérifie le + ou -
-        if (!tokens.isEmpty() && (tokens.getFirst().getCode() == 1 || tokens.getFirst().getCode() == 2)) {
+
+        int line = tokens.getFirst().getLine();
+
+        //on vérifie le -
+        if (!tokens.isEmpty() && (tokens.getFirst().getCode() == 2)) {
             minus.setBinop((Binop) tokens.getFirst());
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un minus impossible : - nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de Minus");
         }
         //on lit un unaryExpr
         if (!tokens.isEmpty()) {
             try {
                 minus.setUnaryExpr(UnaryExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une unaryExpr dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                addError(new ErrorException("Expression incorrecte après un -", line));
+                cutTokensToLine(tokens,line);
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un minus impossible : unaryExpr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            addError(new ErrorException("Expression incorrecte après un -", line));
+            cutTokensToLine(tokens,line);
         }
         return minus;
     }

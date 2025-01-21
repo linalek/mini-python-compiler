@@ -68,7 +68,7 @@ public class If extends NonTerminal{
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
                 tokens.removeFirst();
             } else {
-                throw new ErrorException(": manquant ou mal placé après la condition ", line);
+                throw new ErrorException("Deux points manquants ou mal placés après la condition ", line);
             }
         } catch (ErrorException error){
             addError(error);

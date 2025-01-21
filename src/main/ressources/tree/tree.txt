@@ -1,36 +1,12 @@
 File
-	stmt
-		for
-			i
-			identWhat
-				range
-				WhatIdentIsIt
-					exprParenthesis
-						parenthesis
-							
-							
-							5
-			suite
-				Block
-					stmt
-						line
-							simple_stmt
-								print
-									identWhat
-										i
-	stmt
-		line
-			simple_stmt
-				=
-					L
-					List
+	listStmts
+		
+			for
+				i
+						range
+				
+					Block
 						
 							
-							
-							2
-							
-							
-							5
-							
-							
-							5
+						
+							exprIsThereBracket										test

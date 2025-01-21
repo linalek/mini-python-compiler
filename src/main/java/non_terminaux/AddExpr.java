@@ -1,7 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
-import terminaux.Ident;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -32,34 +31,27 @@ public class AddExpr extends NonTerminal {
         return addExprBis;
     }
 
-    public static AddExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static AddExpr read(ArrayList<Token> tokens) throws NotThisRule {
         AddExpr addExpr = new AddExpr();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens);
+
+        int sizeErrors = getErrors().size();
 
         //on lit un mulExpr
         if (!tokens.isEmpty()) {
             try {
                 addExpr.setMulExpr(MulExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un MulExpr dans un addExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                throw new NotThisRule("Pas de AddExpr");
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un addExpr impossible : MulExpr nécessaire`, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de AddExpr");
         }
-        //on lit un addExprBis
-        if (!tokens.isEmpty()) {
-            try {
-                addExpr.setAddExprBis(AddExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un addExprBis dans un addExpr impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
-            }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un addExpr impossible : addExprBis nécessaire après un mulExpr, à la ligne : "+ tokens.getFirst().getLine());
+
+        //on lit un addExprBis qui si mulExpr sans erreur
+        if (!tokens.isEmpty() && getErrors().size() == sizeErrors) {
+            addExpr.setAddExprBis(AddExprBis.read(tokens));
         }
+
         return addExpr;
     }
     public String toString(int indentation) {

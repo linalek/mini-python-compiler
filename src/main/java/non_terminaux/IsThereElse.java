@@ -48,7 +48,7 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
             tokens.removeFirst();
         }
         else {
-            addError(new ErrorException(": manquants après un else", line));
+            addError(new ErrorException("Deux points manquants après un else", line));
             cutTokensToLine(tokens, line);
         }
 

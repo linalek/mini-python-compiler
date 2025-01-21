@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -55,8 +55,8 @@ public class Primary extends NonTerminal implements AlternativeRule {
         return ident;
     }
 
-    public ExprBracket getSimpleExprBracket() {
-        return exprBracket;
+    public SimpleExprBracket getSimpleExprBracket() {
+        return simpleExprBracket;
     }
 
     public SimpleExprParenthesis getSimpleExprParenthesis() {
@@ -68,49 +68,55 @@ public class Primary extends NonTerminal implements AlternativeRule {
             if (myconst != null) {
                 return myconst;
             }
-            if (exprBracket != null) {
-                return exprBracket;
+            if (simpleExprBracket != null) {
+                return simpleExprBracket;
             }
             if (simpleExprParenthesis != null) {
                 return simpleExprParenthesis;
             }
         }
         else {
-            if (simpleExprBracket != null) {
-                return simpleExprBracket;
+            if (exprBracket != null) {
+                return exprBracket;
             }
             if (exprParenthesis != null) {
                 return exprParenthesis;
             }
+
         }
         return null;
     }
 
 
-    public static Primary read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Primary read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read " + new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Primary primary = new Primary();
+
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 41) {
             primary.setIdent((Ident) tokens.getFirst());
             tokens.removeFirst();
             try{
                 primary.setSimpleExprBracket(SimpleExprBracket.read(tokens));
-            } catch (SyntaxException e) {
-                primary.setExprParenthesis(ExprParenthesis.read(tokens));
+            } catch (NotThisRule e) {
+                try {
+                    primary.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
+                } catch (NotThisRule e2){
+                    return primary;
+                }
             }
         }
         else {
             try{
                 primary.setConst(Const.read(tokens));
-            } catch (SyntaxException e1){
+            } catch (NotThisRule e1){
                 try {
                     primary.setExprBracket(ExprBracket.read(tokens));
-                } catch (SyntaxException e2) {
+                } catch (NotThisRule e2) {
                     try {
-                        primary.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
-                    } catch (SyntaxException e3) {
-                        throw new SyntaxException("Lecture d'un primary impossible, à la ligne : "+ tokens.getFirst().getLine());
+                        primary.setExprParenthesis(ExprParenthesis.read(tokens));
+                    } catch (NotThisRule e3) {
+                        throw new NotThisRule("Pas de primary");
                     }
                 }
             }
@@ -123,7 +129,9 @@ public class Primary extends NonTerminal implements AlternativeRule {
         if (!(ident==null)) {
             res.append(ident.toString(indentation));
         }
-        res.append(findNotNull().toString(indentation));
+        if (findNotNull() != null) {
+            res.append(findNotNull().toString(indentation));
+        }
         return res.toString();
     }
 }

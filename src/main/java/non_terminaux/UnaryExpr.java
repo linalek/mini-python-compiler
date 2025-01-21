@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -52,20 +52,21 @@ public class UnaryExpr extends NonTerminal implements AlternativeRule{
         return null;
     }
 
-    public static UnaryExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static UnaryExpr read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read " + new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         UnaryExpr unaryExpr = new UnaryExpr();
+
         try {
             unaryExpr.setNot(Not.read(tokens));
-        } catch (SyntaxException e) {
+        } catch (NotThisRule e) {
             try {
                 unaryExpr.setMinus(Minus.read(tokens));
-            } catch (SyntaxException e1) {
+            } catch (NotThisRule e1) {
                 try {
                     unaryExpr.setPrimary(Primary.read(tokens));
-                } catch (SyntaxException e2) {
-                    throw new SyntaxException("Lecture d'une unaryExpr impossible, à la ligne : " + tokens.getFirst().getLine());
+                } catch (NotThisRule e2) {
+                    throw new NotThisRule("Pas de unaryExpr");
                 }
             }
         }

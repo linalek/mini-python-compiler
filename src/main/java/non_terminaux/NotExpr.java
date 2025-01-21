@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.beans.Expression;
@@ -34,18 +34,18 @@ public class NotExpr extends NonTerminal implements AlternativeRule {
         return null;
     }
 
-    public static NotExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static NotExpr read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         NotExpr notExpr = new NotExpr();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
+
         try {
             notExpr.setNotNotExpr(NotNotExpr.read(tokens));
-        } catch (SyntaxException e) {
+        } catch (NotThisRule e) {
             try {
                 notExpr.setComparisonExpr(ComparisonExpr.read(tokens));
-            } catch (SyntaxException e1) {
-                throw new SyntaxException("Lecture d'un notExpr impossible, à la ligne : " + tokens.getFirst().getLine());
+            } catch (NotThisRule e1) {
+                throw new NotThisRule("Pas de NotExpr");
             }
         }
         return notExpr;

@@ -49,7 +49,7 @@ public class ExprIsThereBracket extends NonTerminal {
             throw new NotThisRule("Pas de ExprIsThereBracket");
         }
 
-        //on est dans un
+        //on est dans un ExprisThereBracket
         if (getErrors().size() == sizeErrors) {
             //on lit un isThereBracket ou pas que si la lecture du expr c'est bien passé
             exprIsThereBracket.setIsThereBracket(IsThereBracket.read(tokens));

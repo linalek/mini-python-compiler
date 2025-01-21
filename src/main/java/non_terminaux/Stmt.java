@@ -54,14 +54,14 @@ public class Stmt extends NonTerminal implements AlternativeRule {
         }
 
         Stmt stmt = new Stmt();
-        try { //on essaye line
-            stmt.setLine(Line.read(tokens));
+        try { //on essaye for
+            stmt.setFor(For.read(tokens));
         } catch (NotThisRule e1) {
             try { //on essaye le if
                 stmt.setIf(If.read(tokens));
             } catch (NotThisRule e2){
-                try { // on essaye le for
-                    stmt.setFor(For.read(tokens));
+                try { // on essaye line
+                    stmt.setLine(Line.read(tokens));
                 } catch (NotThisRule e3) {
                     throw new NotThisRule("Pas de stmt");
                 }

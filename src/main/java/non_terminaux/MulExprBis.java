@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
+import compiler.NotThisRule;
 import terminaux.Binop;
 import terminaux.Token;
 
@@ -46,11 +47,10 @@ public class MulExprBis extends NonTerminal implements CanBeEmpty{
     public void setMulExprBis(MulExprBis mulExprBis) {
         this.mulExprBis = mulExprBis;
     }
-    public static MulExprBis read(ArrayList<Token> tokens) throws SyntaxException {
+    public static MulExprBis read(ArrayList<Token> tokens) {
         MulExprBis mulExprBis = new MulExprBis();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens);
 
-
+        int line = tokens.getFirst().getLine();
 
         //on vérifie le * , // ou %
         if (!tokens.isEmpty() && (tokens.getFirst().getCode() >=3 && tokens.getFirst().getCode() <=5)) {
@@ -60,31 +60,28 @@ public class MulExprBis extends NonTerminal implements CanBeEmpty{
             return new MulExprBis();
         }
 
-        //on lit un unaryExpr
-        if (!tokens.isEmpty()) {
-            try {
-                mulExprBis.setUnaryExpr(UnaryExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un unaryExpr dans un mulExprBis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
+        try{
+            //on lit un unaryExpr
+            int sizeErrors = getErrors().size();
+            if (!tokens.isEmpty()) {
+                try {
+                    mulExprBis.setUnaryExpr(UnaryExpr.read(tokens));
+                } catch (NotThisRule e) {
+                    throw new ErrorException("Expression incorrecte après l'opérateur " + mulExprBis.getBinop().getValue(), line);
+                }
+            } else {
+                throw new ErrorException("Expression incorrecte après l'opérateur " + mulExprBis.getBinop().getValue(), line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un mulExprBis impossible : unaryExpr nécessaire`, à la ligne : "+ tokens.getFirst().getLine());
+
+            //on lit un mulExprBis que s'il n'y a pas d'erreur
+            if (!tokens.isEmpty() && getErrors().size() == sizeErrors) {
+                mulExprBis.setMulExprBis(MulExprBis.read(tokens));
+            }
+        } catch (ErrorException error){
+            addError(error);
+            cutTokensToLine(tokens, line);
         }
 
-        //on lit un mulExprBis
-        if (!tokens.isEmpty()) {
-            try {
-                mulExprBis.setMulExprBis(MulExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un mulExprBis dans un mulExprBis impossible :" + e.getMessage()+", à la ligne : "+ tokens.getFirst().getLine());
-            }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un mulExprBis impossible : mulExprBis nécessaire après un mulExpr, à la ligne : "+ tokens.getFirst().getLine());
-        }
         return mulExprBis;
     }
     public String toString(int indentation) {

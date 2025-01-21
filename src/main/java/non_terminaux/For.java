@@ -82,7 +82,7 @@ public class For extends NonTerminal{
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
                 tokens.removeFirst();
             } else {
-                throw new ErrorException(": manquant ou mal placé après le for", line);
+                throw new ErrorException("Deux points manquants ou mal placés après le for", line);
             }
         } catch (ErrorException error){
             addError(error);

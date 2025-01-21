@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -23,37 +23,30 @@ public class AndExpr extends NonTerminal {
     }
 
 
-    public static AndExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static AndExpr read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         AndExpr andExpr = new AndExpr();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); // s'il faut revenir en arrière
+
+        int sizeErrors = getErrors().size();
 
         // on lit un notExpr
         if (!tokens.isEmpty()) {
             try {
                 andExpr.setNotExpr(NotExpr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un notExpr dans un andExpr impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                throw new NotThisRule("Pas de AndExpr");
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un andExpr impossible : notExpr nécessaire, à la ligne : " + tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de AndExpr");
         }
 
-        // on lit un andExprBis
-        if (!tokens.isEmpty()) {
-            try {
-                andExpr.setAndExprBis(AndExprBis.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une andExprBis dans un andExpr impossible :" + e.getMessage() + ", à la ligne : " + tokens.getFirst().getLine());
-            }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un andExpr impossible : andExprBis nécessaire, à la ligne : " + tokens.getFirst().getLine());
+        // on lit un andExprBis que si le notExpr n'a pas fait d'erreur
+        if (getErrors().size() == sizeErrors) {
+            //on lit un OrExprBis ou pas que si la lecture du expr c'est bien passé
+            andExpr.setAndExprBis(AndExprBis.read(tokens));
         }
+
         return andExpr;
     }
 
