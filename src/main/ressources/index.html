@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compilateur</title>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <style>
+        body {
+            font-family: "Lucida Console", sans-serif;
+            margin: 20px;
+            background-color: #f8fafc; /* Couleur de fond douce */
+            color: #1e293b; /* Texte sombre */
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        header img {
+            width: 100px;
+            height: 100px;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin: 0;
+        }
+
+        header h2 {
+            font-size: 20px;
+            margin: 0;
+            color: #70462c;
+        }
+
+        main {
+            display: flex;
+            gap: 20px; /* Espacement entre les colonnes */
+        }
+
+        .column {
+            flex: 1; /* Chaque colonne prend une proportion égale d'espace */
+            flex-direction: column;
+        }
+
+        h1.title {
+            font-size: 28px;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            font-family: monospace;
+        }
+
+        .error {
+            color: red;
+            font-family: "Courier New", sans-serif;
+        }
+
+        textarea {
+            font-family: monospace;
+        }
+
+        #lineNumbers {
+            font-family: monospace;
+        }
+
+        .container {
+            display: flex;
+            border: 1px solid rgb(203 213 225);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            max-height: 32rem;
+            margin-bottom: 20px;
+            background-color: white;
+
+        }
+        .container__textarea {
+            border: none;
+            outline: none;
+            padding: 0.5rem;
+            width: 100%;
+        }
+        .container__lines {
+            border-right: 1px solid rgb(203 213 225);
+            padding: 0.5rem;
+            text-align: right;
+            overflow: hidden;
+            background-color: #f1f5f9;
+
+        }
+
+        .compile-btn {
+            background-color: #9e6f53;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 10px;        }
+
+        /* Effet hover (survol) */
+        .compile-btn:hover {
+            background-color: #7c5640; /* Vert plus sombre */
+            transform: scale(1.05); /* Légère mise en relief */
+        }
+
+        /* Effet active (clic) */
+        .compile-btn:active {
+            background-color: #553b2c; /* Vert encore plus sombre */
+            transform: scale(0.98); /* Réduction légère pour effet de clic */
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2); /* Ombre légère lors du clic */
+        }
+
+        #results img {
+            max-width: 100%;
+            margin-top: 20px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+
+        #results img.zoomed {
+            transform: scale(2); /* Zoom */
+            cursor: zoom-out;
+        }
+
+        #results {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+    </style>
+</head>
+<body>
+<header>
+    <img src="logo.png" alt="Logo" id="logo">
+    <div>
+        <h1>Compilateur MiniPython</h1>
+        <h2>Analyse lexicale et syntaxique</h2>
+    </div>
+</header>
+
+<main>
+    <div class="column">
+        <h1 class="title">Code source</h1>
+        <div id="container" class="container">
+            <div id="lineNumbers" class="container__lines"></div>
+            <textarea id="codeInput" class="container__textarea"></textarea>
+        </div>
+
+        <button id="compileButton" class="compile-btn">Compiler</button>
+    </div>
+    <div class="column">
+        <h1 class="title">Résultats</h1>
+        <div id="results"></div>
+    </div>
+</main>
+
+
+
+<script>
+    // Fonction appelée lors du clic sur "Compiler"
+    document.getElementById('compileButton').addEventListener('click', async () => {
+        const code = document.getElementById('codeInput').value;
+
+        // Requête POST vers le serveur
+        const response = await fetch('/compile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: code,
+        });
+
+        // Traitement de la réponse
+        const result = await response.json();
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = ''; // Nettoyage des résultats précédents
+
+        if (result.success) {
+            // Forcer le rechargement de l'image en ajoutant un timestamp unique
+            const img = document.createElement('img');
+            const timestamp = new Date().getTime(); // Génère un identifiant unique basé sur l'heure
+            img.src = `${result.imagePath}?t=${timestamp}`;
+            img.alt = 'Arbre abstrait';
+            img.style.maxWidth = '100%';
+            resultsDiv.appendChild(img);
+        } else {
+            result.errors.forEach(error => {
+                const errorDiv = document.createElement('div');
+                errorDiv.textContent = `Ligne ${error.line} : ${error.message}`;
+                errorDiv.classList.add('error');
+                resultsDiv.appendChild(errorDiv);
+            });
+        }
+    });
+
+    // Gestion de la touche Tab dans la zone de texte
+    document.getElementById('codeInput').addEventListener('keydown', (event) => {
+        if (event.key === 'Tab') {
+            event.preventDefault(); // Empêche le changement de focus
+            const textarea = event.target;
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+
+            // Insère 3 espaces à la position du curseur
+            const value = textarea.value;
+            textarea.value = value.substring(0, start) + '   ' + value.substring(end);
+
+            // Replace le curseur après les 3 espaces
+            textarea.selectionStart = textarea.selectionEnd = start + 3;
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const textarea = document.getElementById('codeInput');
+        const lineNumbersEle = document.getElementById('lineNumbers');
+
+        const textareaStyles = window.getComputedStyle(textarea);
+        [
+            'fontFamily',
+            'fontSize',
+            'fontWeight',
+            'letterSpacing',
+            'lineHeight',
+            'padding',
+        ].forEach((property) => {
+            lineNumbersEle.style[property] = textareaStyles[property];
+        });
+
+        const parseValue = (v) => v.endsWith('px') ? parseInt(v.slice(0, -2), 10) : 0;
+
+        const font = `${textareaStyles.fontSize} ${textareaStyles.fontFamily}`;
+        const paddingLeft = parseValue(textareaStyles.paddingLeft);
+        const paddingRight = parseValue(textareaStyles.paddingRight);
+
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        context.font = font;
+
+        const calculateNumLines = (str) => {
+            const textareaWidth = textarea.getBoundingClientRect().width - paddingLeft - paddingRight;
+            const words = str.split(' ');
+            let lineCount = 0;
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                const wordWidth = context.measureText(words[i] + ' ').width;
+                const lineWidth = context.measureText(currentLine).width;
+
+                if (lineWidth + wordWidth > textareaWidth) {
+                    lineCount++;
+                    currentLine = words[i] + ' ';
+                } else {
+                    currentLine += words[i] + ' ';
+                }
+            }
+
+            if (currentLine.trim() !== '') {
+                lineCount++;
+            }
+
+            return lineCount;
+        };
+
+        const calculateLineNumbers = () => {
+            const lines = textarea.value.split('\n');
+            const numLines = lines.map((line) => calculateNumLines(line));
+
+            let lineNumbers = [];
+            let i = 1;
+            while (numLines.length > 0) {
+                const numLinesOfSentence = numLines.shift();
+                lineNumbers.push(i);
+                if (numLinesOfSentence > 1) {
+                    Array(numLinesOfSentence - 1)
+                        .fill('')
+                        .forEach((_) => lineNumbers.push(''));
+                }
+                i++;
+            }
+
+            return lineNumbers;
+        };
+
+        const displayLineNumbers = () => {
+            const lineNumbers = calculateLineNumbers();
+            lineNumbersEle.innerHTML = Array.from({
+                length: lineNumbers.length
+            }, (_, i) => `<div>${lineNumbers[i] || '&nbsp;'}</div>`).join('');
+        };
+
+        textarea.addEventListener('input', () => {
+            displayLineNumbers();
+        });
+
+        displayLineNumbers();
+
+        const ro = new ResizeObserver(() => {
+            const rect = textarea.getBoundingClientRect();
+            lineNumbersEle.style.height = `${rect.height}px`;
+            displayLineNumbers();
+        });
+        ro.observe(textarea);
+
+        textarea.addEventListener('scroll', () => {
+            lineNumbersEle.scrollTop = textarea.scrollTop;
+        });
+    });
+
+
+</script>
+</body>
+</html>
