@@ -188,19 +188,20 @@
     <div class="column">
         <h1 class="title">Code source</h1>
         <div class="button-container">
-            <button onclick="loadFile('miniPython/test1.txt')" class="button-test" >Test 1</button>
-            <button onclick="loadFile('miniPython/test2.txt')" class="button-test" >Test 2</button>
-            <button onclick="loadFile('miniPython/test3.txt')" class="button-test" >Test 3</button>
-            <button onclick="loadFile('miniPython/test4.txt')" class="button-test" >Test 4</button>
-            <button onclick="loadFile('miniPython/test5.txt')" class="button-test" >Test 5</button>
+            <button onclick="loadFile('miniPython/test1.txt')" class="button-test" >Arbre 1</button>
+            <button onclick="loadFile('miniPython/test2.txt')" class="button-test" >Arbre 2</button>
+            <button onclick="loadFile('miniPython/test3.txt')" class="button-test" >Erreurs Syntaxiques 1</button>
+            <button onclick="loadFile('miniPython/test4.txt')" class="button-test" >Erreurs Syntaxiques 2</button>
+            <button onclick="loadFile('miniPython/test5.txt')" class="button-test" >Erreurs Lexicales</button>
             <button onclick="clearTextarea()" class="button-clear">Effacer le code</button>
         </div>
         <div id="container" class="container">
             <div id="lineNumbers" class="container__lines"></div>
-            <textarea id="codeInput" class="container__textarea"></textarea>
+            <textarea spellcheck="false" id="codeInput" class="container__textarea"></textarea>
         </div>
-
-        <button id="compileButton" class="compile-btn">Compiler</button>
+        <div style="justify-content: center; display: flex">
+            <button id="compileButton" class="compile-btn">Compiler</button>
+        </div>
     </div>
     <div class="column">
         <h1 class="title">Résultats</h1>
