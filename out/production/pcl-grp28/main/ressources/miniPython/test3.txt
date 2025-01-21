@@ -1,4 +1,0 @@
-for i in range(5):
-    print(i)
-L=[2,5,5]
-L[8] = 1

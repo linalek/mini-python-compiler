@@ -1,5 +1,0 @@
-if x > 10:
-    y = x
-else:
-    for i in range(4):
-        y = -x

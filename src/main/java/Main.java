@@ -81,6 +81,6 @@ public class Main {
         // Démarrez le serveur
         server.setExecutor(null); // Utilise le thread pool par défaut
         server.start();
-        System.out.println("\n\nChouette Compilateur démarré et opérationnel sur http://localhost:8080 ! ");
+        System.out.println("\n\uD83E\uDD89 Chouette Compilateur démarré et opérationnel sur http://localhost:8080 ! \n");
     }
 }
