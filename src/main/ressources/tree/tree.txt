@@ -1,72 +1,36 @@
 File
 	listStmts
 		
-			
-		
-			=
-				x
-				or
-					and
-						>
-							
-							2
-							
-							1
-						not
-							
-							0
-					<=
-						+
-							%
-								( )
-									*
-										
-										5
-										
-										3
-								
-								4
-							
-							7
-						==
-							//
-								
-								12
-								
-								2
-							*
-								
-								6
-								
-								1
-		
-			
-		
-			call
-				test
-				listParams
+			if
+				>
+					x
 					
-					4
-					
-					2
-		
-			
-		
-			indexation []
-				rrr
+					10
 				
-				1
-		
-			
-		
-			return
-				
-				2
-		
-			
-		
-			call
-				print
-				listParams
+					block
+						
+							
+						
+							=
+								y
+								x
+				else
 					
-					4
+						block
+							
+								For
+									i
+									call
+										range
+										listParams
+											
+											4
+									
+										block
+											
+												
+											
+												=
+													y
+													-
+														x

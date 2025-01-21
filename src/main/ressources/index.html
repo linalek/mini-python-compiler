@@ -105,7 +105,7 @@
             display: inline-block;
             font-size: 16px;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 25px;
             cursor: pointer;
             transition: background-color 0.3s ease, transform 0.2s ease;
             margin-top: 10px;        }
@@ -136,11 +136,47 @@
         }
 
         #results {
+            margin-top: 60px;
             background-color: white;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
             padding: 10px;
             overflow-y: auto;
+        }
+
+        .button-test {
+            margin-right: 10px;
+            padding: 8px 12px;
+            background-color: #aa8a77;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .button-clear{
+
+            margin-right: 10px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #dab39d;
+            color: white;
+        }
+
+        .button-clear:hover{
+            background-color: #bc9884;
+        }
+
+        .button-test:hover {
+            background-color: #806454;
+        }
+
+        .button-container{
+            margin-bottom: 20px;
         }
 
     </style>
@@ -149,7 +185,7 @@
 <header>
     <img src="logo.png" alt="Logo" id="logo">
     <div>
-        <h1>Compilateur MiniPython</h1>
+        <h1>Chouette Compiler : le compilateur MiniPython le plus chouette !</h1>
         <h2>Analyse lexicale et syntaxique</h2>
     </div>
 </header>
@@ -157,6 +193,13 @@
 <main>
     <div class="column">
         <h1 class="title">Code source</h1>
+        <div class="button-container">
+            <button onclick="loadFile('miniPython/test1.txt')" class="button-test" >Test 1</button>
+            <button onclick="loadFile('miniPython/test2.txt')" class="button-test" >Test 2</button>
+            <button onclick="loadFile('miniPython/test3.txt')" class="button-test" >Test 3</button>
+            <button onclick="loadFile('miniPython/test4.txt')" class="button-test" >Test 4</button>
+            <button onclick="clearTextarea()" class="button-clear">Effacer le code</button>
+        </div>
         <div id="container" class="container">
             <div id="lineNumbers" class="container__lines"></div>
             <textarea id="codeInput" class="container__textarea"></textarea>
@@ -319,6 +362,25 @@
         });
     });
 
+    async function loadFile(filePath) {
+        try {
+            const response = await fetch(filePath);
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP : ${response.status}`);
+            }
+            const text = await response.text(); // Récupère le contenu du fichier
+            const textarea = document.getElementById('codeInput');
+            clearTextarea();
+            textarea.value += `${text}`; // Ajoute au textarea
+        } catch (error) {
+            alert(`Impossible de charger le fichier : ${error.message}`);
+        }
+    }
+
+    function clearTextarea() {
+        const textarea = document.getElementById('codeInput');
+        textarea.value = ''; // Vide le contenu
+    }
 
 </script>
 </body>

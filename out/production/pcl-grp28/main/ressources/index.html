@@ -149,7 +149,7 @@
 <header>
     <img src="logo.png" alt="Logo" id="logo">
     <div>
-        <h1>Compilateur MiniPython</h1>
+        <h1>Chouette Compiler : le compilateur MiniPython le plus chouette !</h1>
         <h2>Analyse lexicale et syntaxique</h2>
     </div>
 </header>
@@ -157,6 +157,13 @@
 <main>
     <div class="column">
         <h1 class="title">Code source</h1>
+        <div class="button-container">
+            <button onclick="loadFile('miniPython/test1.txt')">Test 1</button>
+            <button onclick="loadFile('miniPython/test2.txt')">Test 2</button>
+            <button onclick="loadFile('miniPython/test3.txt')">Test 3</button>
+            <button onclick="loadFile('miniPython/test4.txt')">Test 4</button>
+            <button onclick="clearTextarea()">Effacer le texte</button>
+        </div>
         <div id="container" class="container">
             <div id="lineNumbers" class="container__lines"></div>
             <textarea id="codeInput" class="container__textarea"></textarea>
@@ -319,6 +326,24 @@
         });
     });
 
+    async function loadFile(filePath) {
+        try {
+            const response = await fetch(filePath);
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP : ${response.status}`);
+            }
+            const text = await response.text(); // Récupère le contenu du fichier
+            const textarea = document.getElementById('codeInput');
+            textarea.value += `--- Contenu de ${filePath} ---\n${text}\n\n`; // Ajoute au textarea
+        } catch (error) {
+            alert(`Impossible de charger le fichier : ${error.message}`);
+        }
+    }
+
+    function clearTextarea() {
+        const textarea = document.getElementById('codeInput');
+        textarea.value = ''; // Vide le contenu
+    }
 
 </script>
 </body>
