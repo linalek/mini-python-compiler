@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -29,7 +29,7 @@ public class IdentWhat extends NonTerminal{
         return whatIdentIsIt;
     }
 
-    public static IdentWhat read(ArrayList<Token> tokens) throws SyntaxException {
+    public static IdentWhat read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         IdentWhat identWhat = new IdentWhat();
@@ -42,14 +42,14 @@ public class IdentWhat extends NonTerminal{
         } else {
             //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un identWhat impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'un identWhat impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un whatIdentIsIt
         try{
             identWhat.setWhatIdentIsIt(WhatIdentIsIt.read(tokens));
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un whatIdentIsIt impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'un whatIdentIsIt impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return identWhat;
@@ -57,7 +57,8 @@ public class IdentWhat extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("identWhat\n");
+        //res.append("identWhat\n");
+        res.append("\n");
         res.append(this.ident.toString(indentation+1));
         res.append(this.whatIdentIsIt.toString(indentation+1));
         return  res.toString();

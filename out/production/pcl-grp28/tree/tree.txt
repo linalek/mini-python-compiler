@@ -1,33 +1,36 @@
 File
-	function
-		add
-		fparams
-			a
-			b
-		suite
-			stmt
-				line
-					simple_stmt
-						return
-							identWhat
-								a
-								WhatIdentIsIt
-									+
-										identWhat
-											b
+	stmt
+		for
+			i
+			identWhat
+				range
+				WhatIdentIsIt
+					exprParenthesis
+						parenthesis
+							
+							
+							5
+			suite
+				Block
+					stmt
+						line
+							simple_stmt
+								print
+									identWhat
+										i
 	stmt
 		line
 			simple_stmt
 				=
-					result
-					identWhat
-						add
-						WhatIdentIsIt
-							exprParenthesis
-								parenthesis
-									constExpr
-										Const
-											3
-									constExpr
-										Const
-											4
+					L
+					List
+						
+							
+							
+							2
+							
+							
+							5
+							
+							
+							5

@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Binop;
 import terminaux.Token;
 
@@ -39,7 +39,7 @@ public class BinopExpr extends NonTerminal{
         return exprBis;
     }
 
-    public static BinopExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static BinopExpr read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         BinopExpr binopExpr = new BinopExpr();
@@ -50,33 +50,33 @@ public class BinopExpr extends NonTerminal{
             binopExpr.setBinop((Binop)tokens.removeFirst());
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une binOpExpr impossible : binOp nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une binOpExpr impossible : binOp nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         // on lit un expr
         if (!tokens.isEmpty()) {
             try {
                 binopExpr.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (Exception e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans une binOpExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Lecture d'une expr dans une binOpExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une binOpExpr impossible : expr nécessaire après un binOp, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une binOpExpr impossible : expr nécessaire après un binOp, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         //on lit un exprBis
         if (!tokens.isEmpty()) {
             try {
                 binopExpr.setExprBis(ExprBis.read(tokens));
-            } catch (SyntaxException e) {
+            } catch (ErrorException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une exprBis dans une binOpExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Lecture d'une exprBis dans une binOpExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une binOpExpr impossible : exprBis nécessaire après expr, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une binOpExpr impossible : exprBis nécessaire après expr, à la ligne : "+ tokens.getFirst().getLine());
         }
 
         return binopExpr;

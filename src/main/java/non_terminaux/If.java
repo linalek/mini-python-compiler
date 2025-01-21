@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -37,58 +38,56 @@ public class If extends NonTerminal{
         return isThereElse;
     }
 
-    public static If read(ArrayList<Token> tokens) throws SyntaxException {
+    public static If read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
+        int line = tokens.getFirst().getLine();
+
         If myif = new If();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
         //on vérifie le token if
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 23) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal If impossible : token if nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de if");
         }
-        //on lit un expr
-        if (!tokens.isEmpty()) {
-            try {
-                myif.setExpr(Expr.read(tokens));
-                System.out.println("expr ok\n");
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un expr dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+        //on sait qu'on est dans un if
+        try{
+            //on lit un expr
+            if (!tokens.isEmpty()) {
+                try {
+                    myif.setExpr(Expr.read(tokens));
+                    System.out.println("expr ok\n");
+                } catch (Exception e) {
+                    throw new ErrorException("Lecture d'un expr dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : ", line);
+                }
+            } else {
+                throw new ErrorException("Lecture d'un non terminal If impossible : expr nécessaire, à la ligne : ", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal If impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            //on vérifie le :
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException(": manquant ou mal placé après la condition ", line);
+            }
+        } catch (ErrorException error){
+            addError(error);
+            //on saute les tokens jusqu'à la prochaine ligne
+            cutTokensToLine(tokens, line);
         }
-        //on vérifie le :
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'une line impossible : NEWLINE après simple_stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on lit un suite
+
+        //on lit une suite
         if (!tokens.isEmpty()) {
             try {
                 myif.setSuite(Suite.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une suite dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                addError(new ErrorException("Instructions dans le if vides", line));
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal If impossible : suite nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on lit un isThereElse
-        try{
-            myif.setIsThereElse(IsThereElse.read(tokens));
-        } catch (SyntaxException e){
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un isThereElse dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            addError(new ErrorException("Instructions dans le if vides", line));
         }
 
+        myif.setIsThereElse(IsThereElse.read(tokens));
 
         return myif;
     }

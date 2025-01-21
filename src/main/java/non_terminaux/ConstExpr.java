@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -29,7 +29,7 @@ public class ConstExpr extends NonTerminal{
         return exprBis;
     }
 
-    public static ConstExpr read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ConstExpr read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         ConstExpr constExpr = new ConstExpr();
@@ -40,21 +40,21 @@ public class ConstExpr extends NonTerminal{
             try {
                 constExpr.setConstConst(Const.read(tokens));
                 System.out.println("const ok \n");
-            } catch (SyntaxException e) {
+            } catch (ErrorException e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'un const dans un constExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Lecture d'un const dans un constExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une line impossible : simple_stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une line impossible : simple_stmt nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un exprBis
         try{
             constExpr.setExprBis(ExprBis.read(tokens));
             System.out.println("exprbis ok \n");
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un constExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une exprBis dans un constExpr impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
 
@@ -64,9 +64,10 @@ public class ConstExpr extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("constExpr\n");
-        res.append(constItem.toString(indentation+1));
-        res.append(exprBis.toString(indentation+1));
+        //res.append("constExpr\n");
+        res.append("\n");
+        res.append(constItem.toString(indentation));
+        res.append(exprBis.toString(indentation));
         return  res.toString();
     }
 }

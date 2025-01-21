@@ -60,7 +60,7 @@ public class SimpleExprParenthesis extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("())\n");
+        res.append("()\n");
         res.append(expr.toString(indentation+1));
         return  res.toString();
     }

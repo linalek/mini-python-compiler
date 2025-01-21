@@ -2,7 +2,8 @@ package non_terminaux;
 
 import java.util.ArrayList;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
+import compiler.ErrorException;
 import terminaux.Token;
 
 public class File extends NonTerminal{
@@ -35,11 +36,9 @@ public class File extends NonTerminal{
         return stmts.get(i);
     }
 
-    public static File read(ArrayList<Token> tokens) throws SyntaxException {
+    public static File read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         File file = new File();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
 
         //on vérifie le NEWLINE si il y en a un ou non
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
@@ -48,25 +47,27 @@ public class File extends NonTerminal{
 
         //on lit les def si il y en a
         while(!tokens.isEmpty()){
-                try {
-                file.addDef(Def.read(tokens));
-            } catch (SyntaxException e) {
+            try {
+                Def def = Def.read(tokens);
+                file.addDef(def);
+            } catch (NotThisRule e) {
                 break;
             }
         }
-
-        String s = "";
+        int line =  tokens.getFirst().getLine();
         //on lit des stmt si il y a
         while(!tokens.isEmpty()){
             try {
                 file.addStmt(Stmt.read(tokens));
-            } catch (SyntaxException e) {
-                s=e.getMessage();
+            } catch (NotThisRule e) {
+                if (tokens.size() > 1) {
+                    addError(new ErrorException("Instruction non reconnue", tokens.getFirst().getLine()));
+                }
                 break;
             }
-        } if (file.stmts.isEmpty()) {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un block impossible : au moins un stmt nécessaire après un BEGIN : " + s + ", à la ligne : "+ tokens.getFirst().getLine());
+        }
+        if (file.stmts.isEmpty()) {
+            addError(new ErrorException("Au moins une instruction nécessaire dans le fichier", line));
         } // on doit au moins avoir 1 stmt
 
         //on vérifie le EOF
@@ -81,11 +82,21 @@ public class File extends NonTerminal{
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
         res.append("File\n");
-        for (Def def : defs) {
-            res.append(def.toString(indentation+1));
+        //fait un noeud liste de fonctions si on a au moins une fonction déinie
+        if (!defs.isEmpty()) {
+            res.append("\t".repeat(indentation+1));
+            res.append("listFunctions\n");
+            for (Def def : defs) {
+                res.append(def.toString(indentation+2));
+            }
         }
-        for (Stmt stmt : stmts) {
-            res.append(stmt.toString(indentation+1));
+        //fait un noeud liste de stmts si on a au moins un stmt
+        if (!stmts.isEmpty()) {
+            res.append("\t".repeat(indentation+1));
+            res.append("listStmts\n");
+            for (Stmt stmt : stmts) {
+                res.append(stmt.toString(indentation+2));
+            }
         }
         return  res.toString();
     }

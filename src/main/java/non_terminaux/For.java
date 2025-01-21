@@ -1,6 +1,7 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.NotThisRule;
+import compiler.ErrorException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -38,64 +39,66 @@ public class For extends NonTerminal{
         return this.suite;
     }
 
-    public static For read(ArrayList<Token> tokens) throws SyntaxException {
+    public static For read(ArrayList<Token> tokens) throws NotThisRule{
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
+        int line = tokens.getFirst().getLine();
+
         For myfor = new For();
-        ArrayList<Token> copyTokens = new ArrayList<>(tokens); //s'il faut revenir en arrière
+
         //on vérifie le token for
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 26) {
             tokens.removeFirst();
         } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal For impossible : token for nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new NotThisRule("Pas de For");
         }
-        //on vérifie s'il y a un ident
-        if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
-            myfor.setIdent((Ident) tokens.getFirst());
-            tokens.removeFirst();
-        } else {
-            //on revient à comme avant chaque throw car on n'a pas réussi à lire l'affectation
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal For impossible : ident nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on vérifie le in
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 27) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal For impossible : in nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on lit une expr
-        if (!tokens.isEmpty()) {
-            try {
-                myfor.setExpr(Expr.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un non terminal For impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+        //on sait qu'on est dans un for
+
+        try{
+            //on vérifie s'il y a un ident
+            if (!tokens.isEmpty() && tokens.getFirst() instanceof Ident){
+                myfor.setIdent((Ident) tokens.getFirst());
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException("Itérateur mal déclaré dans le for", line);
             }
-        } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal For impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            //on vérifie le in
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 27) {
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException("Mot clé in manquant après l'itérateur", line);
+            }
+            //on lit une expr
+            if (!tokens.isEmpty()) {
+                try {
+                    myfor.setExpr(Expr.read(tokens));
+                } catch (Exception e) {
+                    throw new ErrorException("Lecture d'une expr dans un non terminal For impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                }
+            } else {
+                throw new ErrorException("Lecture d'un non terminal For impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            }
+            //on vérifie le :
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
+                tokens.removeFirst();
+            } else {
+                throw new ErrorException(": manquant ou mal placé après le for", line);
+            }
+        } catch (ErrorException error){
+            addError(error);
+            cutTokensToLine(tokens, line);
         }
-        //on vérifie le :
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
-            tokens.removeFirst();
-        } else {
-            tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un non terminal For impossible : : nécessaire, à la ligne : "+ tokens.getFirst().getLine());
-        }
-        //on lit un suite
+
+
+        //on lit une suite
         if (!tokens.isEmpty()) {
             try {
                 myfor.setSuite(Suite.read(tokens));
-            } catch (SyntaxException e) {
-                tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une suite dans un non terminal For impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            } catch (NotThisRule e) {
+                addError(new ErrorException("Instructions dans le for vides", line));
             }
         } else {
-            tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal For impossible : suite nécessaire), à la ligne : "+ tokens.getFirst().getLine());
+            addError(new ErrorException("Instructions dans le for vides", line));
         }
         return myfor;
     }

@@ -60,10 +60,8 @@ public class SimpleExprBracket extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("[]\n");
+        res.append("List\n");
         res.append(expr.toString(indentation+1));
         return  res.toString();
     }
 }
-
-

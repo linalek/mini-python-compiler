@@ -44,7 +44,7 @@ public class Not extends NonTerminal{
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un non terminal not impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'un non terminal not impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         return not;
     }

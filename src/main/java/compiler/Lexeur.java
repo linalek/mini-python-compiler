@@ -24,7 +24,7 @@ public class Lexeur {
     private int maxLengthIdentifier = 40;
 
     public Lexeur(String text) {
-        this.text = text + "\n ";
+        this.text = text + "\n";
         position = 0;
         line = 1;
         length = this.text.length();
@@ -37,7 +37,7 @@ public class Lexeur {
         symbols_characters = new String[]{"(", ")", "[", "]", ",", ":"}; //le = est lu avec les binop
     }
 
-    public void analyze() throws LexicalException {
+    public void analyze() throws ErrorException {
         while (this.position < this.length) {
             char currentChar = getChar();
 
@@ -60,6 +60,7 @@ public class Lexeur {
             } 
             else if (currentChar == '#') {
                 readComment();
+                line++;
             }
             else if (currentChar == '"') {
                 readString();
@@ -71,7 +72,7 @@ public class Lexeur {
                 readSimpleCharacter();
             }
             else {
-                throw new LexicalException("Caractère non reconnu : " + currentChar);
+                throw new ErrorException("Erreur lexicale : caractère non reconnu (" + currentChar +")", line);
             }
         }
         readEndOfFile();
@@ -147,9 +148,10 @@ public class Lexeur {
         while (this.position < this.length && getChar() != '\n') {
             this.position++;
         }
+        this.position++;
     }
 
-    private void readInteger() throws LexicalException { // gère la lecture des entiers
+    private void readInteger() throws ErrorException { // gère la lecture des entiers
         String value = String.valueOf(getChar());
         this.position ++;
 
@@ -163,13 +165,13 @@ public class Lexeur {
         //ne peuvent suivre un entier que les caractères : "+-*/%<>!= \n([]),:"
         String nextPossible = "+-*/%<>!= \n([]),:";
         if (!(nextPossible.contains(String.valueOf(getChar())))){
-            throw new LexicalException("caractère après entier impossible : " + this.text.charAt(this.position-1) + getChar());
+            throw new ErrorException("Erreur lexicale : caractère après un entier impossible (" + this.text.charAt(this.position-1) + getChar() + ")", line);
         }
 
         this.tokens.add(new Integ(value, 42, Integer.parseInt(value), line));
     }
 
-    private void readString() throws LexicalException { // gère la lecture des strings
+    private void readString() throws ErrorException { // gère la lecture des strings
         String value = "";
         this.position ++;
 
@@ -179,14 +181,14 @@ public class Lexeur {
         }
 
         if (this.position >= this.length) {
-            throw new LexicalException("Chaîne de caractères non terminée");
+            throw new ErrorException("Erreur lexicale : chaîne de caractères non terminée", line);
         }
 
         this.position++;
         this.tokens.add(new Str(value,43, line));
     }
 
-    private void readBinop() throws LexicalException {
+    private void readBinop() throws ErrorException {
         String binop = String.valueOf(getChar()); 
         this.position++;
     
@@ -210,12 +212,12 @@ public class Lexeur {
                 tokens.add(new Character("=",50, line));
             }
             else {
-                throw new LexicalException("Opérateur non reconnu : " + binop);
+                throw new ErrorException("Erreur lexicale : opérateur non reconnu (" + binop + ')', line);
             }
         }
     }
 
-    private void readIdentifier() throws LexicalException {
+    private void readIdentifier() throws ErrorException {
         int i = 0;
         String value = "";
         String nextPossible = "+-*/%<>!= \n([]),:";
@@ -225,7 +227,7 @@ public class Lexeur {
             i++;
         }
         if (i>=maxLengthIdentifier){
-            throw new LexicalException("Identificateur trop long : " + value);
+            throw new ErrorException("Erreur lexicale : identificateur trop long (" + value + ")", line);
         }
         int code=isThatAKeyword(value);
 
