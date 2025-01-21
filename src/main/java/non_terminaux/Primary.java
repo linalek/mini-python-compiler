@@ -89,8 +89,6 @@ public class Primary extends NonTerminal implements AlternativeRule {
 
 
     public static Primary read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read " + new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         Primary primary = new Primary();
 
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 41) {

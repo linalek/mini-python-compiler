@@ -36,8 +36,6 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
     }
 
     public static IsThereBracket read(ArrayList<Token> tokens) {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         int line = tokens.getFirst().getLine();
 
         IsThereBracket isThereBracket = new IsThereBracket();

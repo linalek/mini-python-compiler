@@ -27,8 +27,6 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
     }
 
     public static IsThereElse read(ArrayList<Token> tokens) {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         int line = tokens.getFirst().getLine();
 
         IsThereElse isThereElse = new IsThereElse();
@@ -36,7 +34,6 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
         //on teste si on est vide ou si y'a pas de else -> on renvoie un vide
         if (!tokens.isEmpty() && tokens.getFirst().getCode() == 25){
             tokens.removeFirst();
-            System.out.println("else");
         } else {
             return isThereElse;
         }

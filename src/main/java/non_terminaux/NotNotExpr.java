@@ -19,8 +19,6 @@ public class NotNotExpr extends NonTerminal {
     }
 
     public static NotNotExpr read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read " + new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         NotNotExpr notNotExpr = new NotNotExpr();
 
         int line = tokens.getFirst().getLine();

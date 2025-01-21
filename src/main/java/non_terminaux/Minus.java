@@ -32,8 +32,6 @@ public class Minus extends NonTerminal{
     }
 
     public static Minus read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         Minus minus = new Minus();
 
         int line = tokens.getFirst().getLine();

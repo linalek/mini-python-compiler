@@ -21,8 +21,6 @@ public class Line extends NonTerminal {
     }
 
     public static Line read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         int lineNumber = tokens.getFirst().getLine();
 
         Line line = new Line();

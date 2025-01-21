@@ -39,8 +39,6 @@ public class If extends NonTerminal{
     }
 
     public static If read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         int line = tokens.getFirst().getLine();
 
         If myif = new If();
@@ -57,7 +55,6 @@ public class If extends NonTerminal{
             if (!tokens.isEmpty()) {
                 try {
                     myif.setExpr(Expr.read(tokens));
-                    System.out.println("expr ok\n");
                 } catch (Exception e) {
                     throw new ErrorException("Lecture d'un expr dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : ", line);
                 }

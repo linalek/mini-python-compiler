@@ -34,8 +34,6 @@ public class Suite extends NonTerminal implements AlternativeRule {
     }
 
     public static Suite read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         Suite suite = new Suite();
         try {
             suite.setBlock(Block.read(tokens));

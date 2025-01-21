@@ -18,8 +18,6 @@ public class Expr extends NonTerminal {
     }
 
     public static Expr read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read " + new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         Expr expr = new Expr();
 
         //on lit un orExpr

@@ -20,7 +20,7 @@ public class Compiler {
             errors.add(e);
             return errors;
         }
-        printTokens(lexeur.tokens);
+        // printTokens(lexeur.tokens);
         Parser parser = new Parser(lexeur.tokens);
         File file = parser.parse();
 

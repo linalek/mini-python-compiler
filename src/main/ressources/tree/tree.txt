@@ -2,7 +2,7 @@ file
 	listFunctions
 		function
 			name
-				myFunc
+				add
 			functionParams
 				a
 				b
@@ -10,48 +10,85 @@ file
 				
 					
 				
-					=
-						c
-						list
-							-
-								a
+					return
+						+
+							a
 							b
-							+
-								*
-									
-									1
-									
-									2
-								%
-									
-									3
-									
-									4
-							d
+		function
+			name
+				check_positive
+			functionParams
+				x
+			block
 				
 					if
-						or
-							>
-								indexation []
-									c
-									
-									0
-								
-								10
-							not
-								==
-									a
-									b
+						>
+							x
+							
+							0
 						block
 							
 								
 							
-								call
-									print
-									listParams
-										
-										"Condition is True"
+								return
+									
+									True
 						else
+							block
+								
+									
+								
+									return
+										
+										False
+	listStmts
+		
+			
+		
+			=
+				x
+				*
+					
+					10
+					//
+						
+						5
+						( )
+							+
+								
+								4
+								-
+									
+									1
+		
+			
+		
+			=
+				arr
+				list
+					
+					1
+					
+					2
+					
+					3
+		
+			for
+				i
+				list
+					
+					1
+					
+					2
+					
+					3
+				block
+					
+						if
+							==
+								x
+								
+								2
 							block
 								
 									
@@ -59,46 +96,35 @@ file
 									call
 										print
 										listParams
-											
-											"Condition is False"
-				
-					for
-						x
-						call
-							range
-							listParams
+											x
+		
+			
+		
+			=
+				result
+				or
+					( )
+						and
+							>
+								x
 								
 								5
-						block
-							
+							<
+								y
 								
-							
-								call
-									print
-									listParams
-										x
-				
-					
-				
-					return
-						//
-							indexation []
-								c
-								
-								2
-							
-							2
-	listStmts
+								20
+					==
+						z
+						
+						20
 		
 			
 		
 			call
 				print
 				listParams
-					call
-						myFunc
-						listParams
-							
-							3
-							
-							3
+					+
+						*
+							a
+							b
+						c

@@ -29,10 +29,8 @@ public class AndExprBis extends NonTerminal implements CanBeEmpty {
     }
 
     public static AndExprBis read(ArrayList<Token> tokens) {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         AndExprBis andExprBis = new AndExprBis();
-
+        
         int line = tokens.getFirst().getLine();
 
         // on vérifie le "and"

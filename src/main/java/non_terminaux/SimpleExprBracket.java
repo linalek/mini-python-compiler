@@ -22,8 +22,6 @@ public class SimpleExprBracket extends NonTerminal{
     }
 
     public static SimpleExprBracket read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         int line = tokens.getFirst().getLine();
 
         SimpleExprBracket simpleExprBracket = new SimpleExprBracket();

@@ -32,7 +32,6 @@ public class Affectation extends NonTerminal{
     }
 
     public static Affectation read(ArrayList<Token> tokens) {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
         Affectation affectation = new Affectation();
 
         int line = tokens.getFirst().getLine();

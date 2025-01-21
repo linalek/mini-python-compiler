@@ -64,9 +64,7 @@ public class Const extends NonTerminal implements AlternativeRule {
     }
 
     public static Const read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-        System.out.println(tokens.getFirst().getValue());
-          Const constResult = new Const();
+        Const constResult = new Const();
         if (!tokens.isEmpty()){
             if (tokens.getFirst() instanceof Integ){
                 constResult.setInteg((Integ) tokens.removeFirst());

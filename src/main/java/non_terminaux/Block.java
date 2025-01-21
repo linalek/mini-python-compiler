@@ -25,8 +25,6 @@ public class Block extends NonTerminal{
     }
 
     public static Block read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         Block block = new Block();
 
         int line = tokens.getFirst().getLine();

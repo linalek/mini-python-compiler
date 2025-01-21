@@ -22,8 +22,6 @@ public class Return extends NonTerminal{
     }
 
     public static Return read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         int line = tokens.getFirst().getLine();
 
         Return myreturn = new Return();

@@ -30,8 +30,6 @@ public class ExprIsThereBracket extends NonTerminal {
     }
 
     public static ExprIsThereBracket read(ArrayList<Token> tokens) throws NotThisRule{
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         int line = tokens.getFirst().getLine();
 
         ExprIsThereBracket exprIsThereBracket = new ExprIsThereBracket();

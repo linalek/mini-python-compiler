@@ -43,7 +43,6 @@ public class Stmt extends NonTerminal implements AlternativeRule {
     }
 
     public static Stmt read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
         while (tokens.getFirst().getCode()==20){
             tokens.removeFirst();
         }

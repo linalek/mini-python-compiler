@@ -37,7 +37,6 @@ public class File extends NonTerminal{
     }
 
     public static File read(ArrayList<Token> tokens) throws ErrorException {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
         File file = new File();
 
         //on vérifie le NEWLINE si il y en a un ou non

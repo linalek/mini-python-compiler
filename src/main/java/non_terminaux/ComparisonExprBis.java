@@ -40,8 +40,6 @@ public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
     }
 
     public static ComparisonExprBis read(ArrayList<Token> tokens) {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         ComparisonExprBis comparisonExprBis = new ComparisonExprBis();
 
         int line = tokens.getFirst().getLine();

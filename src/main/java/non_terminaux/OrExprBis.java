@@ -30,8 +30,6 @@ public class OrExprBis extends NonTerminal implements CanBeEmpty {
 
 
     public static OrExprBis read(ArrayList<Token> tokens) {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         OrExprBis orExprBis = new OrExprBis();
 
         int line = tokens.getFirst().getLine();

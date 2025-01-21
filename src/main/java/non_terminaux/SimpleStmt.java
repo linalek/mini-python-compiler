@@ -52,7 +52,6 @@ public class SimpleStmt extends NonTerminal implements AlternativeRule{
 
 
     public static SimpleStmt read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
         SimpleStmt simpleStmt = new SimpleStmt();
         try { //on essaye return
             simpleStmt.setReturnItem(Return.read(tokens));

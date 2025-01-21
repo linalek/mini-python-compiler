@@ -22,8 +22,6 @@ public class SimpleExprParenthesis extends NonTerminal{
     }
 
     public static SimpleExprParenthesis read(ArrayList<Token> tokens) throws NotThisRule {
-        System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
-
         SimpleExprParenthesis simpleExprParenthesis = new SimpleExprParenthesis();
 
         int line = tokens.getFirst().getLine();
