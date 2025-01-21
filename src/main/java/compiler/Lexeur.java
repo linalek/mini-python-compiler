@@ -149,6 +149,7 @@ public class Lexeur {
             this.position++;
         }
         this.position++;
+        this.tokens.add(new Keyword("NEWLINE", 20, line)); // si on rencontre un retour à la ligne on ajoute un token NEWLINE
     }
 
     private void readInteger() throws ErrorException { // gère la lecture des entiers

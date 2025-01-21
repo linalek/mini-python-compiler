@@ -63,6 +63,7 @@ public class Minus extends NonTerminal{
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
         res.append(binop.getValue());
+        res.append("\n");
         res.append(unaryExpr.toString(indentation+1));
         return  res.toString();
     }

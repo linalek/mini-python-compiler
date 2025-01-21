@@ -106,7 +106,7 @@ public class For extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("for\n");
+        res.append("For\n");
         res.append(ident.toString(indentation+1));
         res.append(expr.toString(indentation+1));
         res.append(suite.toString(indentation+1));

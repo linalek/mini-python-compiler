@@ -68,16 +68,16 @@ public class Primary extends NonTerminal implements AlternativeRule {
             if (myconst != null) {
                 return myconst;
             }
-            if (simpleExprBracket != null) {
-                return simpleExprBracket;
+            if (exprBracket != null) {
+                return exprBracket;
             }
             if (simpleExprParenthesis != null) {
                 return simpleExprParenthesis;
             }
         }
         else {
-            if (exprBracket != null) {
-                return exprBracket;
+            if (simpleExprBracket != null) {
+                return simpleExprBracket;
             }
             if (exprParenthesis != null) {
                 return exprParenthesis;
@@ -100,21 +100,23 @@ public class Primary extends NonTerminal implements AlternativeRule {
                 primary.setSimpleExprBracket(SimpleExprBracket.read(tokens));
             } catch (NotThisRule e) {
                 try {
-                    primary.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
+                    primary.setExprParenthesis(ExprParenthesis.read(tokens));
                 } catch (NotThisRule e2){
                     return primary;
                 }
             }
         }
         else {
+            primary.setIdent(null);
             try{
                 primary.setConst(Const.read(tokens));
             } catch (NotThisRule e1){
                 try {
                     primary.setExprBracket(ExprBracket.read(tokens));
+                    System.out.println("-------------------------------------------------");
                 } catch (NotThisRule e2) {
                     try {
-                        primary.setExprParenthesis(ExprParenthesis.read(tokens));
+                        primary.setSimpleExprParenthesis(SimpleExprParenthesis.read(tokens));
                     } catch (NotThisRule e3) {
                         throw new NotThisRule("Pas de primary");
                     }
@@ -127,9 +129,21 @@ public class Primary extends NonTerminal implements AlternativeRule {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         if (!(ident==null)) {
-            res.append(ident.toString(indentation));
+            if(findNotNull() instanceof SimpleExprBracket) {
+                res.append("\t".repeat(indentation));
+                res.append("indexation []\n");
+                res.append(ident.toString(indentation+1));
+                res.append(simpleExprBracket.toString(indentation+1));
+            } else if (findNotNull() instanceof ExprParenthesis) {
+                res.append("\t".repeat(indentation));
+                res.append("call\n");
+                res.append(ident.toString(indentation+1));
+                res.append(exprParenthesis.toString(indentation+1));
+            } else {
+                res.append(ident.toString(indentation));
+            }
         }
-        if (findNotNull() != null) {
+        else if (findNotNull() != null) {
             res.append(findNotNull().toString(indentation));
         }
         return res.toString();

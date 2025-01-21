@@ -86,9 +86,14 @@ public class MulExprBis extends NonTerminal implements CanBeEmpty{
     }
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        res.append(unaryExpr.toString(indentation));
-        if (!mulExprBis.isItEmpty()) {
-            res.append(mulExprBis.toString(indentation));
+        if (mulExprBis.isItEmpty()) {
+            res.append(unaryExpr.toString(indentation));
+        }
+        else {
+            res.append("\t".repeat(indentation));
+            res.append(mulExprBis.getBinop().getValue()+"\n");
+            res.append(unaryExpr.toString(indentation+1));
+            res.append(mulExprBis.toString(indentation+1));
         }
         return  res.toString();
     }

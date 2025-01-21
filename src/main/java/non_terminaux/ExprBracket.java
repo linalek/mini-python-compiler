@@ -66,10 +66,9 @@ public class ExprBracket extends NonTerminal {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("List\n");
-        if (!exprList.isItEmpty()) {
-            res.append(exprList.toString(indentation + 1));
-        }
+        res.append("liste\n");
+        res.append(exprList.toString(indentation + 1));
+
         return  res.toString();
     }
 }

@@ -72,9 +72,15 @@ public class OrExprBis extends NonTerminal implements CanBeEmpty {
 
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        res.append(andExpr.toString(indentation));
+        if (orExprBis.isItEmpty()) {
+            res.append(andExpr.toString(indentation));
+        }
         if (!orExprBis.isItEmpty()) {
-            res.append(orExprBis.toString(indentation));
+            res.append("\t".repeat(indentation));
+            res.append("or\n");
+            res.append(andExpr.toString(indentation+1));
+            res.append(orExprBis.toString(indentation+1));
+
         }
         return res.toString();
     }

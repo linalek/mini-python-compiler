@@ -5,18 +5,13 @@ import terminaux.Token;
 
 import java.util.ArrayList;
 
-public class ExprList extends NonTerminal implements CanBeEmpty {
+public class ExprList extends NonTerminal {
     private Expr expr;
     private ExprListBis exprListBis;
 
     public ExprList() {
         this.expr=null;
         this.exprListBis=null;
-    }
-
-    @Override
-    public Boolean isItEmpty(){
-        return expr==null && exprListBis==null;
     }
 
     public Expr getExpr() {

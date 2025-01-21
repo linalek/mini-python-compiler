@@ -66,10 +66,9 @@ public class ExprParenthesis extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("()\n");
-        if (!exprList.isItEmpty()) {
-            res.append(exprList.toString(indentation + 1));
-        }
+        res.append("listParams\n");
+        res.append(exprList.toString(indentation + 1));
+
         return  res.toString();
     }
 }

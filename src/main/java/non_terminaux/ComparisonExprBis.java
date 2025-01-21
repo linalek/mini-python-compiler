@@ -81,9 +81,14 @@ public class ComparisonExprBis extends NonTerminal implements CanBeEmpty {
 
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        res.append(addExpr.toString(indentation));
-        if (!comparisonExprBis.isItEmpty()) {
-            res.append(comparisonExprBis.toString(indentation));
+        if(!comparisonExprBis.isItEmpty()) {
+            res.append("\t".repeat(indentation));
+            res.append(comparisonExprBis.getBinop().getValue() + "\n");
+            res.append(addExpr.toString(indentation + 1));
+            res.append(comparisonExprBis.toString(indentation + 1));
+        }
+        else{
+            res.append(addExpr.toString(indentation));
         }
         return res.toString();
     }

@@ -55,7 +55,7 @@ public class Print extends NonTerminal {
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
                 tokens.removeFirst();
             } else {
-                throw new ErrorException("Parenthèse manquante à l'appel de la fonction print", line);
+                throw new ErrorException("Parenthèse fermante manquante ou à la mauvaise place (1 seul paramètre autorisé pour print)", line);
             }
         } catch (ErrorException e){
             addError(e);
@@ -68,8 +68,12 @@ public class Print extends NonTerminal {
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
+        res.append("call\n");
+        res.append("\t".repeat(indentation+1));
         res.append("print\n");
-        res.append(expr.toString(indentation+1));
+        res.append("\t".repeat(indentation+1));
+        res.append("listParams\n");
+        res.append(expr.toString(indentation+2));
         return  res.toString();
     }
 }

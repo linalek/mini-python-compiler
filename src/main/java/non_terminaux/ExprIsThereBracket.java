@@ -59,10 +59,15 @@ public class ExprIsThereBracket extends NonTerminal {
     }
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        res.append("\t".repeat(indentation));
-        res.append("exprIsThereBracket");
-        res.append(this.expr.toString(indentation+1));
-        res.append(this.isThereBracket.toString(indentation+1));
+        if (isThereBracket != null) {
+            res.append(this.expr.toString(indentation));
+        }
+        else {
+            res.append("\t".repeat(indentation));
+            res.append("exprIsThereBracket\n");
+            res.append(this.expr.toString(indentation+1));
+            res.append(this.isThereBracket.toString(indentation+1));
+        }
         return  res.toString();
     }
 }

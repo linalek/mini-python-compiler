@@ -54,11 +54,12 @@ public class OrExpr extends NonTerminal {
         StringBuilder res = new StringBuilder();
 
         if (!orExprBis.isItEmpty()) {
+            res.append("\t".repeat(indentation));
             res.append("or\n");
-        }
-        res.append(andExpr.toString(indentation + 1));
-        if (!orExprBis.isItEmpty()) {
+            res.append(andExpr.toString(indentation + 1));
             res.append(orExprBis.toString(indentation + 1));
+        } else {
+            res.append(andExpr.toString(indentation));
         }
         return res.toString();
     }
