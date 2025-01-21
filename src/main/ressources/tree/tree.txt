@@ -1,0 +1,9 @@
+File
+	stmt
+		line
+			simple_stmt
+				=
+					a
+					constExpr
+						Const
+							2

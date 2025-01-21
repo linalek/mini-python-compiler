@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -39,25 +39,25 @@ public class Print extends NonTerminal {
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Erreur de syntaxe à l'appel de la fonction print", line);
+                throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print", line);
             }
             //on lit une Expr
             if (!tokens.isEmpty()) {
                 try {
                     print.setExpr(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new SyntaxException("Erreur de syntaxe à l'appel de la fonction print", line);
+                    throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print : paramètres manquants ou incorrects", line);
                 }
             } else {
-                throw new SyntaxException("Erreur de syntaxe à l'appel de la fonction print", line);
+                throw new ErrorException("Erreur de syntaxe à l'appel de la fonction print : paramètres manquants ou incorrects", line);
             }
             //on vérifie le token )
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Parenthèse manquante à l'appel de la fonction print", line);
+                throw new ErrorException("Parenthèse manquante à l'appel de la fonction print", line);
             }
-        } catch (SyntaxException e){
+        } catch (ErrorException e){
             addError(e);
             cutTokensToLine(tokens, line);
         }

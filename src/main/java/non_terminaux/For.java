@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -60,31 +60,31 @@ public class For extends NonTerminal{
                 myfor.setIdent((Ident) tokens.getFirst());
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Itérateur mal déclaré dans le for", line);
+                throw new ErrorException("Itérateur mal déclaré dans le for", line);
             }
             //on vérifie le in
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 27) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Mot clé in manquant après l'itérateur", line);
+                throw new ErrorException("Mot clé in manquant après l'itérateur", line);
             }
             //on lit une expr
             if (!tokens.isEmpty()) {
                 try {
                     myfor.setExpr(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new SyntaxException("Lecture d'une expr dans un non terminal For impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                    throw new ErrorException("Lecture d'une expr dans un non terminal For impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
                 }
             } else {
-                throw new SyntaxException("Lecture d'un non terminal For impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Lecture d'un non terminal For impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
             }
             //on vérifie le :
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException(": manquant ou mal placé après le for", line);
+                throw new ErrorException(": manquant ou mal placé après le for", line);
             }
-        } catch (SyntaxException error){
+        } catch (ErrorException error){
             addError(error);
             cutTokensToLine(tokens, line);
         }
@@ -95,10 +95,10 @@ public class For extends NonTerminal{
             try {
                 myfor.setSuite(Suite.read(tokens));
             } catch (NotThisRule e) {
-                addError(new SyntaxException("Instructions dans le for vides", line));
+                addError(new ErrorException("Instructions dans le for vides", line));
             }
         } else {
-            addError(new SyntaxException("Instructions dans le for vides", line));
+            addError(new ErrorException("Instructions dans le for vides", line));
         }
         return myfor;
     }

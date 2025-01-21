@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -40,13 +40,16 @@ public class Line extends NonTerminal {
             throw new NotThisRule("Pas de Line");
         }
 
-        printTokens(tokens);
         if (sizeErrors == getErrors().size()) {
             //on vérifie le NEWLINE
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 20) {
                 tokens.removeFirst();
-            } else {
-                addError(new SyntaxException("Retour à la ligne manquant", lineNumber));
+            } else if (!tokens.isEmpty() && tokens.getFirst().getLine() == lineNumber) {
+                addError(new ErrorException("Instruction non reconnue", lineNumber));
+                cutTokensToLine(tokens, lineNumber);
+            }
+            else {
+                addError(new ErrorException("Retour à la ligne manquant", lineNumber));
                 cutTokensToLine(tokens, lineNumber);
             }
         }

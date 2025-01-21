@@ -1,30 +1,29 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
-import terminaux.Integ;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
 
 public abstract class NonTerminal {
-    private static ArrayList<SyntaxException> errors;
+    private static ArrayList<ErrorException> errors;
 
     public abstract String toString(int indent);
 
-    public static void initErrors(){
-        errors = new ArrayList<>();
-    }
-
-    public static void addError(SyntaxException error) {
+    public static void addError(ErrorException error) {
         errors.add(error);
     }
 
-    public static ArrayList<SyntaxException> getErrors() {
+    public static void initErrors() {
+        errors = new ArrayList<>();
+    }
+
+    public static ArrayList<ErrorException> getErrors() {
         return errors;
     }
 
     public static void printErrors(){
-        for (SyntaxException error : errors) {
+        for (ErrorException error : errors) {
             System.out.println(error.getMessage() + ", ligne " + error.getLine());
         }
     }

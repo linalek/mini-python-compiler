@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -40,12 +40,12 @@ public class Return extends NonTerminal{
                 try {
                     myreturn.setExpr(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new SyntaxException("Valeur de retour invalide", line);
+                    throw new ErrorException("Valeur de retour invalide", line);
                 }
             } else {
-                throw new SyntaxException("Valeur de retour invalide", line);
+                throw new ErrorException("Valeur de retour invalide", line);
             }
-        } catch (SyntaxException error){
+        } catch (ErrorException error){
             addError(error);
             cutTokensToLine(tokens, line);
         }

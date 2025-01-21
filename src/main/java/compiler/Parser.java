@@ -6,7 +6,6 @@ import java.util.ArrayList;
 
 public class Parser {
     private ArrayList<Token> tokens;
-    private ArrayList<String> errors;
 
     public Parser(ArrayList<Token> tokens) {
         this.tokens = tokens;
@@ -14,15 +13,16 @@ public class Parser {
 
     public File parse() {
         File file = null;
+        File.initErrors();
         while (!tokens.isEmpty()) {
             try {
                 file = File.read(this.tokens);
                 return file;
             } catch (Exception e) {
-                errors.add(e.getMessage());
+                System.out.println(e.getMessage());
+                break;
             }
         }
-        System.out.println(errors);
         return file;
     }
 

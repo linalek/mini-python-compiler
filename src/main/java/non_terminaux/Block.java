@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -44,7 +44,7 @@ public class Block extends NonTerminal{
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 21) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Indentation manquante", line);
+                throw new ErrorException("Block d'instruction vide ou indexation manquante", line);
             }
 
             //on lit les stmt
@@ -55,16 +55,16 @@ public class Block extends NonTerminal{
                     break;
                 }
             } if (block.stmts.isEmpty()) {
-                throw new SyntaxException("Block d'instruction vide", line);
+                throw new ErrorException("Block d'instruction vide", line);
             }
 
             //on vérifie le END
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 22) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Lecture d'un block impossible : END après stmt nécessaire", line);
+                throw new ErrorException("Lecture d'un block impossible : END après stmt nécessaire", line);
             }
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             addError(e);
         }
 

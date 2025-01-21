@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -43,14 +43,14 @@ public class Affectation extends NonTerminal{
                 affectation.setIdent((Ident) tokens.getFirst());
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Lecture de l'affectation impossible : identificateur non reconnu", line);
+                throw new ErrorException("Lecture de l'affectation impossible : identificateur non reconnu", line);
             }
 
             //on vérifie le =
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Lecture d'une affectation impossible : = après ident nécessaire", line);
+                throw new ErrorException("Lecture d'une affectation impossible : = après ident nécessaire", line);
             }
 
             //on lit un expr
@@ -58,13 +58,13 @@ public class Affectation extends NonTerminal{
                 try {
                     affectation.setExpr(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new SyntaxException("Expression incorrecte après le =", line);
+                    throw new ErrorException("Expression incorrecte après le =", line);
                 }
             } else {
-                throw new SyntaxException("Expression incorrecte après le =", line);
+                throw new ErrorException("Expression incorrecte après le =", line);
             }
-        } catch (SyntaxException syntaxException) {
-            addError(syntaxException);
+        } catch (ErrorException errorException) {
+            addError(errorException);
             cutTokensToLine(tokens, line);
         }
 

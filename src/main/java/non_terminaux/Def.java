@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Ident;
 import terminaux.Token;
 
@@ -64,14 +64,14 @@ public class Def extends NonTerminal{
                 def.setIdent((Ident) tokens.getFirst());
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Erreur dans le nom de la fonction", line);
+                throw new ErrorException("Erreur dans le nom de la fonction", line);
             }
 
             //on vérifie le (
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 44) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Paranthèse ouvrante nécessaire après le nom de la fonction", line);
+                throw new ErrorException("Paramètre(s) manquant(s) après le nom de la fonction", line);
             }
             //on teste s'il y a une )
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
@@ -84,7 +84,7 @@ public class Def extends NonTerminal{
                     tokens.removeFirst();
                 }
                 else{
-                    throw new SyntaxException("Erreur dans les paramètres de la fonction", line);
+                    throw new ErrorException("Erreur dans les paramètres de la fonction", line);
                 }
                 //implémentation de l'étoile dans la règle pour les paramètres
                 while (!tokens.isEmpty()) {
@@ -101,14 +101,14 @@ public class Def extends NonTerminal{
                         tokens.removeFirst();
                     }
                     else {
-                        throw new SyntaxException("Erreur dans les paramètres de la fonction", line);
+                        throw new ErrorException("Erreur dans les paramètres de la fonction", line);
                     }
                 }
                 //on vérifie la )
                 if (!tokens.isEmpty() && tokens.getFirst().getCode() == 45){
                     tokens.removeFirst();
                 } else {
-                    throw new SyntaxException("Paranthèse fermante nécessaire après les paramètres de la fonction", line);
+                    throw new ErrorException("Paranthèse fermante nécessaire après les paramètres de la fonction", line);
                 }
             }
 
@@ -116,9 +116,9 @@ public class Def extends NonTerminal{
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Deux points nécessaires après la déclaration d'une fonction", line);
+                throw new ErrorException("Deux points nécessaires après la déclaration d'une fonction", line);
             }
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             addError(e);
             //on saute les tokens jusqu'à la prochaine ligne
             cutTokensToLine(tokens, line);
@@ -130,10 +130,10 @@ public class Def extends NonTerminal{
             try {
                 def.setSuite(Suite.read(tokens));
             } catch (NotThisRule e) {
-                addError(new SyntaxException("Définition de la fonction vide", line));
+                addError(new ErrorException("Définition de la fonction vide", line));
             }
         } else {
-            addError(new SyntaxException("Définition de la fonction vide", line));
+            addError(new ErrorException("Définition de la fonction vide", line));
         }
 
         return def;

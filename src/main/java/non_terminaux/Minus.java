@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -29,7 +29,7 @@ public class Minus extends NonTerminal{
         return exprBis;
     }
 
-    public static Minus read(ArrayList<Token> tokens) throws SyntaxException {
+    public static Minus read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         Minus minus = new Minus();
@@ -39,7 +39,7 @@ public class Minus extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un minus impossible : - nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'un minus impossible : - nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un expr
         if (!tokens.isEmpty()) {
@@ -47,18 +47,18 @@ public class Minus extends NonTerminal{
                 minus.setExpr(Expr.read(tokens));
             } catch (Exception e) {
                 tokens = copyTokens;
-                throw new SyntaxException("Lecture d'une expr dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Lecture d'une expr dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
             }
         } else {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'un minus impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'un minus impossible : expr nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un exprBis
         try{
             minus.setExprBis(ExprBis.read(tokens));
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une exprBis dans un minus impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
 
 

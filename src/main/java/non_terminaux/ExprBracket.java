@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -32,7 +32,7 @@ public class ExprBracket extends NonTerminal{
         return exprBis;
     }
 
-    public static ExprBracket read(ArrayList<Token> tokens) throws SyntaxException {
+    public static ExprBracket read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         ExprBracket exprBracket = new ExprBracket();
@@ -43,7 +43,7 @@ public class ExprBracket extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un exprBracket impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'un exprBracket impossible : ( nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit une liste d'expr
         //on teste s'il y a une ]
@@ -57,11 +57,11 @@ public class ExprBracket extends NonTerminal{
                     exprBracket.addExpr(Expr.read(tokens));
                 } catch (Exception e) {
                     tokens = copyTokens;
-                    throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                    throw new ErrorException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
                 }
             } else {
                 tokens = copyTokens;
-                throw new SyntaxException("Erreur dans les crochets, il faut un expr, à la ligne : "+ tokens.getFirst().getLine());
+                throw new ErrorException("Erreur dans les crochets, il faut un expr, à la ligne : "+ tokens.getFirst().getLine());
             }
             //implémentation de l'étoile dans la règle pour les paramètres
             while (!tokens.isEmpty()) {
@@ -77,11 +77,11 @@ public class ExprBracket extends NonTerminal{
                         exprBracket.addExpr(Expr.read(tokens));
                     } catch (Exception e) {
                         tokens = copyTokens;
-                        throw new SyntaxException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+                        throw new ErrorException("Lecture d'une expr dans un non terminal not impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
                     }
                 } else {
                     tokens = copyTokens; //on revient à comme avant
-                    throw new SyntaxException("Lecture d'un ExprBracket impossible : erreur dans les expr entre crochets, à la ligne : "+ tokens.getFirst().getLine());
+                    throw new ErrorException("Lecture d'un ExprBracket impossible : erreur dans les expr entre crochets, à la ligne : "+ tokens.getFirst().getLine());
                 }
             }
         }
@@ -90,14 +90,14 @@ public class ExprBracket extends NonTerminal{
             tokens.removeFirst();
         } else {
             tokens = copyTokens; //on revient à comme avant
-            throw new SyntaxException("Lecture d'un exprBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'un exprBracket impossible : ] nécessaire, à la ligne : "+ tokens.getFirst().getLine());
         }
         //on lit un exprBis
         try{
             exprBracket.setExprBis(ExprBis.read(tokens));
-        } catch (SyntaxException e) {
+        } catch (ErrorException e) {
             tokens = copyTokens;
-            throw new SyntaxException("Lecture d'une exprBis dans un exprBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
+            throw new ErrorException("Lecture d'une exprBis dans un exprBracket impossible :" + e.getMessage() + ", à la ligne : "+ tokens.getFirst().getLine());
         }
         //exprBis peut etre le mot vide
 

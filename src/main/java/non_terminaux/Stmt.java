@@ -1,7 +1,7 @@
 package non_terminaux;
 
+import compiler.ErrorException;
 import compiler.NotThisRule;
-import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -44,6 +44,14 @@ public class Stmt extends NonTerminal implements AlternativeRule {
 
     public static Stmt read(ArrayList<Token> tokens) throws NotThisRule {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
+        while (tokens.getFirst().getCode()==20){
+            tokens.removeFirst();
+        }
+
+        if (tokens.getFirst().getCode() == 29){
+            addError(new ErrorException("Les déclarations de fonctions doivent se faire en debut de fichier", tokens.getFirst().getLine()));
+            cutTokensToLine(tokens, tokens.getFirst().getLine());
+        }
 
         Stmt stmt = new Stmt();
         try { //on essaye line

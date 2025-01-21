@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -36,17 +36,17 @@ public class WhatIdentIsIt extends NonTerminal implements AlternativeRule, CanBe
         return (exprBis == null || exprBis.isItEmpty()) && exprParenthesis == null;
     }
 
-    public static WhatIdentIsIt read(ArrayList<Token> tokens) throws SyntaxException {
+    public static WhatIdentIsIt read(ArrayList<Token> tokens) throws ErrorException {
         System.out.println("read "+ new Throwable().getStackTrace()[0].getClassName().split("\\.")[1]);
 
         WhatIdentIsIt whatIdentIsIt = new WhatIdentIsIt();
         try {
             whatIdentIsIt.setExprParenthesis(ExprParenthesis.read(tokens));
-        } catch (SyntaxException s1) {
+        } catch (ErrorException s1) {
             try {
                 whatIdentIsIt.setExprBis(ExprBis.read(tokens));
-            } catch (SyntaxException s2){
-                throw new SyntaxException("Lecture de WhatIdentIsIt impossible, à la ligne : "+ tokens.getFirst().getLine());
+            } catch (ErrorException s2){
+                throw new ErrorException("Lecture de WhatIdentIsIt impossible, à la ligne : "+ tokens.getFirst().getLine());
             }
         }
         return whatIdentIsIt;

@@ -1,7 +1,6 @@
 import compiler.Lexeur;
 import compiler.LexicalException;
 import compiler.Parser;
-import compiler.SyntaxException;
 import non_terminaux.File;
 import terminaux.Token;
 
@@ -16,18 +15,21 @@ import java.io.InputStreamReader;
 
 public class Main {
 
-    public static void main(String[] args) throws SyntaxException, LexicalException {
-        //TestLexeur.testLexeurFiles();
-
+    public static void main(String[] args) throws LexicalException {
         Lexeur lexeur = new Lexeur(readFile("src/main/ressources/miniPython/test4.txt"));
-        lexeur.analyze();
+        try{
+            lexeur.analyze();
+        } catch (Exception e){
+            printTokens(lexeur.tokens);
+            e.printStackTrace();
+        }
         Parser parser = new Parser(lexeur.tokens);
         printTokens(lexeur.tokens);
         File file = parser.parse();
         File.printErrors();
         printTokens(lexeur.tokens);
 
-        /*try (FileWriter writer = new FileWriter("src/main/ressources/tree/tree.txt")) {
+        try (FileWriter writer = new FileWriter("src/main/ressources/tree/tree.txt")) {
             writer.write(file.toString(0));
             System.out.println("!!! Le fichier a été écrit avec succès.");
         } catch (IOException e) {
@@ -59,7 +61,7 @@ public class Main {
             System.out.println("Script terminé avec le code de sortie : " + exitCode);
         } catch (Exception e) {
             e.printStackTrace();
-        }*/
+        }
 
 
 

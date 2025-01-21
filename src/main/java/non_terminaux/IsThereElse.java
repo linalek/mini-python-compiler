@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -48,7 +48,7 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
             tokens.removeFirst();
         }
         else {
-            addError(new SyntaxException(": manquants après un else", line));
+            addError(new ErrorException(": manquants après un else", line));
             cutTokensToLine(tokens, line);
         }
 
@@ -56,7 +56,7 @@ public class IsThereElse extends NonTerminal implements CanBeEmpty{
         try {
             isThereElse.setSuite(Suite.read(tokens));
         } catch (NotThisRule e) {
-            addError(new SyntaxException("Instructions vides ou incorrectes après un else", line));
+            addError(new ErrorException("Instructions vides ou incorrectes après un else", line));
             //ici ???
         }
 

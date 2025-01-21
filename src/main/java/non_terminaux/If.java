@@ -1,7 +1,7 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -59,18 +59,18 @@ public class If extends NonTerminal{
                     myif.setExpr(Expr.read(tokens));
                     System.out.println("expr ok\n");
                 } catch (Exception e) {
-                    throw new SyntaxException("Lecture d'un expr dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : ", line);
+                    throw new ErrorException("Lecture d'un expr dans un non terminal If impossible :" + e.getMessage() + ", à la ligne : ", line);
                 }
             } else {
-                throw new SyntaxException("Lecture d'un non terminal If impossible : expr nécessaire, à la ligne : ", line);
+                throw new ErrorException("Lecture d'un non terminal If impossible : expr nécessaire, à la ligne : ", line);
             }
             //on vérifie le :
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 49) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException(": manquant ou mal placé après la condition ", line);
+                throw new ErrorException(": manquant ou mal placé après la condition ", line);
             }
-        } catch (SyntaxException error){
+        } catch (ErrorException error){
             addError(error);
             //on saute les tokens jusqu'à la prochaine ligne
             cutTokensToLine(tokens, line);
@@ -81,10 +81,10 @@ public class If extends NonTerminal{
             try {
                 myif.setSuite(Suite.read(tokens));
             } catch (NotThisRule e) {
-                addError(new SyntaxException("Instructions dans le if vides", line));
+                addError(new ErrorException("Instructions dans le if vides", line));
             }
         } else {
-            addError(new SyntaxException("Instructions dans le if vides", line));
+            addError(new ErrorException("Instructions dans le if vides", line));
         }
 
         myif.setIsThereElse(IsThereElse.read(tokens));

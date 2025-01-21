@@ -1,7 +1,6 @@
 package non_terminaux;
 
 import compiler.NotThisRule;
-import compiler.SyntaxException;
 import terminaux.Token;
 
 import java.util.ArrayList;

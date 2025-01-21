@@ -1,6 +1,6 @@
 package non_terminaux;
 
-import compiler.SyntaxException;
+import compiler.ErrorException;
 import terminaux.Token;
 
 import java.util.ArrayList;
@@ -56,23 +56,23 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
                 try {
                     isThereBracket.setExpr1(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new SyntaxException("Expression incorrecte après le [" , line);
+                    throw new ErrorException("Expression incorrecte après le [" , line);
                 }
             } else {
-                throw new SyntaxException("Expression incorrecte après le [" , line);
+                throw new ErrorException("Expression incorrecte après le [" , line);
             }
 
             //on vérifie le ]
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("] manquant ou mal placé", line);
+                throw new ErrorException("] manquant ou mal placé", line);
             }
             //on vérifie le =
             if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
                 tokens.removeFirst();
             } else {
-                throw new SyntaxException("Instruction incorrecte, = manquant ou mal placé", line);
+                throw new ErrorException("Instruction incorrecte, = manquant ou mal placé", line);
             }
 
             //on lit un expr
@@ -80,12 +80,12 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
                 try {
                     isThereBracket.setExpr2(Expr.read(tokens));
                 } catch (Exception e) {
-                    throw new SyntaxException("Expression incorrecte après le =", line);
+                    throw new ErrorException("Expression incorrecte après le =", line);
                 }
             } else {
-                throw new SyntaxException("Expression incorrecte après le =", line);
+                throw new ErrorException("Expression incorrecte après le =", line);
             }
-        } catch (SyntaxException error){
+        } catch (ErrorException error){
             addError(error);
             cutTokensToLine(tokens, line);
         }
