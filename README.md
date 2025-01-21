@@ -93,7 +93,7 @@ This command will:
 Open your web browser and navigate to the address above to see the interface:
 
 - **On the left:** A sample Mini Python code snippet.
-- **On the right:** The automatically generated AST.
+- **On the right:** The automatically generated AST or a list of the errors.
 
 ### Command-line / Advanced Usage
 
@@ -103,17 +103,18 @@ Although the primary usage is via the HTML interface, you can adapt the project 
 
 ## Examples
 
-Within the HTML interface, you’ll find various test scripts (Test 1, Test 2, etc.):
+Within the HTML interface, you’ll find various test scripts (Arbres, exemples d'erreurs etc.):
 
-- **Test 1:** Demonstrates a basic list initialization, arithmetic, and if/else.
-- **Test 2:** Showcases a for-loop example.
-- **Test 3 and Test 4:** Additional usage scenarios with errors.
+- **Arbre 1:** Demonstrates the base of the langage with list initialization, arithmetic, and if/else, loop...
+- **Arbre 2:** Showcases a simpler exemple.
+- **Erreurs Syntaxiques 3 and 4:** Additional usage scenarios with multiple syntax errors.
+- **Erreurs Lexicales:** Showcases mot of the lexical errors.
 
-You can quickly modify the code snippet on the left pane and observe the updated AST on the right.
+You can quickly modify the code snippet on the left pane and observe the updated AST or errors on the right.
 
 ---
 
-## Operation
+## Project Management
 
 In-depth details of the operation of the compiler are documented in the report located at `docs/gestion_de_projet/Rapport.pdf`, as well as the meeting reports in `CR_reunions.pdf`.
 
