@@ -1,36 +1,16 @@
 File
 	listStmts
 		
-			if
-				>
-					x
-					
-					10
+			
+		
+			=
+				x
 				
-					block
-						
-							
-						
-							=
-								y
-								x
-				else
-					
-						block
-							
-								For
-									i
-									call
-										range
-										listParams
-											
-											4
-									
-										block
-											
-												
-											
-												=
-													y
-													-
-														x
+				"ceci est un test"
+		
+			
+		
+			=
+				y
+				
+				None
