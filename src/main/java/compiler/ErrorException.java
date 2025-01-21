@@ -1,7 +1,7 @@
 package compiler;
 
 public class ErrorException extends Exception {
-    private int line;
+    private final int line;
 
     public ErrorException(String message) {
         super(message);

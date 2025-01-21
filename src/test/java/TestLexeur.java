@@ -2,7 +2,6 @@ import java.util.ArrayList;
 
 import compiler.ErrorException;
 import compiler.Lexeur;
-import compiler.LexicalException;
 import terminaux.Token;
 
 import java.nio.file.Files;

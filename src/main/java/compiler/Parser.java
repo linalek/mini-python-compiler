@@ -14,15 +14,13 @@ public class Parser {
     public File parse() {
         File file = null;
         File.initErrors();
-        while (!tokens.isEmpty()) {
-            try {
-                file = File.read(this.tokens);
-                return file;
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-                break;
-            }
+        try {
+            file = File.read(this.tokens);
+            return file;
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
+
         return file;
     }
 
