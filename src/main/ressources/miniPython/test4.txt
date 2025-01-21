@@ -1,3 +1,12 @@
-<head>
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-</head>
+def incorrect_function(a, b)   # : manquants
+    return a + b
+
+def bad_indentation():
+    if x > 5:
+    print("x est grand")  # Pas correctement indenté
+
+z = 10 + * 5  # Opérateur mal placé
+
+y = (5 + 3 * 2  # Manque une parenthèse fermante
+
+

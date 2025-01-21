@@ -105,7 +105,7 @@
             display: inline-block;
             font-size: 16px;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 25px;
             cursor: pointer;
             transition: background-color 0.3s ease, transform 0.2s ease;
             margin-top: 10px;        }
@@ -126,21 +126,51 @@
         #results img {
             max-width: 100%;
             margin-top: 20px;
-            cursor: zoom-in;
             transition: transform 0.3s ease;
         }
 
-        #results img.zoomed {
-            transform: scale(2); /* Zoom */
-            cursor: zoom-out;
-        }
-
         #results {
+            margin-top: 60px;
             background-color: white;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
             padding: 10px;
             overflow-y: auto;
+        }
+
+        .button-test {
+            margin-right: 10px;
+            padding: 8px 12px;
+            background-color: #aa8a77;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .button-clear{
+
+            margin-right: 10px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #dab39d;
+            color: white;
+        }
+
+        .button-clear:hover{
+            background-color: #bc9884;
+        }
+
+        .button-test:hover {
+            background-color: #806454;
+        }
+
+        .button-container{
+            margin-bottom: 20px;
         }
 
     </style>
@@ -158,11 +188,11 @@
     <div class="column">
         <h1 class="title">Code source</h1>
         <div class="button-container">
-            <button onclick="loadFile('miniPython/test1.txt')">Test 1</button>
-            <button onclick="loadFile('miniPython/test2.txt')">Test 2</button>
-            <button onclick="loadFile('miniPython/test3.txt')">Test 3</button>
-            <button onclick="loadFile('miniPython/test4.txt')">Test 4</button>
-            <button onclick="clearTextarea()">Effacer le texte</button>
+            <button onclick="loadFile('miniPython/test1.txt')" class="button-test" >Test 1</button>
+            <button onclick="loadFile('miniPython/test2.txt')" class="button-test" >Test 2</button>
+            <button onclick="loadFile('miniPython/test3.txt')" class="button-test" >Test 3</button>
+            <button onclick="loadFile('miniPython/test4.txt')" class="button-test" >Test 4</button>
+            <button onclick="clearTextarea()" class="button-clear">Effacer le code</button>
         </div>
         <div id="container" class="container">
             <div id="lineNumbers" class="container__lines"></div>
@@ -334,7 +364,8 @@
             }
             const text = await response.text(); // Récupère le contenu du fichier
             const textarea = document.getElementById('codeInput');
-            textarea.value += `--- Contenu de ${filePath} ---\n${text}\n\n`; // Ajoute au textarea
+            clearTextarea();
+            textarea.value += `${text}`; // Ajoute au textarea
         } catch (error) {
             alert(`Impossible de charger le fichier : ${error.message}`);
         }

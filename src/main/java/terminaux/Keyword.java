@@ -6,7 +6,7 @@ public class Keyword extends Token {
     }
 
     public String toString(int n){
-        return "\t".repeat(n) + this.value;
+        return "\t".repeat(n) + this.value + "\n";
     }
     
 }

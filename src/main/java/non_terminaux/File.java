@@ -60,7 +60,7 @@ public class File extends NonTerminal{
             try {
                 file.addStmt(Stmt.read(tokens));
             } catch (NotThisRule e) {
-                if (tokens.size() > 1) {
+                if (tokens.size() > 1 && !tokens.isEmpty()) {
                     addError(new ErrorException("Instruction non reconnue", tokens.getFirst().getLine()));
                 }
                 break;
@@ -81,7 +81,7 @@ public class File extends NonTerminal{
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
         res.append("\t".repeat(indentation));
-        res.append("File\n");
+        res.append("file\n");
         //fait un noeud liste de fonctions si on a au moins une fonction déinie
         if (!defs.isEmpty()) {
             res.append("\t".repeat(indentation+1));

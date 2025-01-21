@@ -49,8 +49,9 @@ public class Stmt extends NonTerminal implements AlternativeRule {
         }
 
         if (tokens.getFirst().getCode() == 29){
-            addError(new ErrorException("Les déclarations de fonctions doivent se faire en debut de fichier", tokens.getFirst().getLine()));
-            cutTokensToLine(tokens, tokens.getFirst().getLine());
+            addError(new ErrorException("Les déclarations de fonctions doivent se faire en début de fichier", tokens.getFirst().getLine()));
+            cutTokensToLine(tokens, tokens.getLast().getLine()+1);
+            throw new NotThisRule("Pas de stmt");
         }
 
         Stmt stmt = new Stmt();

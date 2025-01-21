@@ -1,4 +1,6 @@
-for i in range(5):
-    print(i)
-L=[2,5,5]
-L[8] = 1
+for in range(5):
+    print i    # Oublie des paranthèses
+L=[2,5,5     # Crochet manquant
+
+def afficher(x):   # Déclaration de fonctions après des instructions
+   print(x)

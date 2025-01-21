@@ -1,72 +1,104 @@
-File
-	listStmts
-		
-			
-		
-			=
-				x
-				or
-					and
-						>
-							
-							2
-							
-							1
-						not
-							
-							0
-					<=
-						+
-							%
-								( )
-									*
-										
-										5
-										
-										3
+file
+	listFunctions
+		function
+			name
+				myFunc
+			functionParams
+				a
+				b
+			block
+				
+					
+				
+					=
+						c
+						list
+							-
+								a
+							b
+							+
+								*
+									
+									1
+									
+									2
+								%
+									
+									3
+									
+									4
+							d
+				
+					if
+						or
+							>
+								indexation []
+									c
+									
+									0
 								
-								4
+								10
+							not
+								==
+									a
+									b
+						block
 							
-							7
-						==
-							//
 								
-								12
+							
+								call
+									print
+									listParams
+										
+										"Condition is True"
+						else
+							block
+								
+									
+								
+									call
+										print
+										listParams
+											
+											"Condition is False"
+				
+					for
+						x
+						call
+							range
+							listParams
+								
+								5
+						block
+							
+								
+							
+								call
+									print
+									listParams
+										x
+				
+					
+				
+					return
+						//
+							indexation []
+								c
 								
 								2
-							*
-								
-								6
-								
-								1
-		
-			
-		
-			call
-				test
-				listParams
-					
-					4
-					
-					2
-		
-			
-		
-			indexation []
-				rrr
-				
-				1
-		
-			
-		
-			return
-				
-				2
+							
+							2
+	listStmts
 		
 			
 		
 			call
 				print
 				listParams
-					
-					4
+					call
+						myFunc
+						listParams
+							
+							3
+							
+							3
