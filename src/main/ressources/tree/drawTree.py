@@ -11,10 +11,18 @@ class TreeNode:
         self.children.append(child)
 
     def display(self, graph):
-        graph.node(str(self.id), self.name)  # Utilise ID unique pour différencier les nœuds
+        # Si le nœud est une feuille, applique un style différent
+        if not self.children:
+            # Nœud sans contour (ou avec contour blanc)
+            graph.node(str(self.id), self.name, style='filled', color='white', fontcolor='black')
+        else:
+            # Nœud normal
+            graph.node(str(self.id), self.name)
+
         for child in self.children:
             graph.edge(str(self.id), str(child.id))  # Établit un lien entre les nœuds via leurs IDs
             child.display(graph)
+
 
 def parse_tree(file_path):
     with open(file_path, 'r') as file:
