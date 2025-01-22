@@ -1,6 +1,9 @@
 for in range(5):
     print i    # Oublie des parenthèses
+
 L=[2,5,5     # Crochet manquant
+
+a[5][] = 5  # Crochets vides
 
 def afficher(x):   # Déclaration de fonctions après des instructions
    print(x)
