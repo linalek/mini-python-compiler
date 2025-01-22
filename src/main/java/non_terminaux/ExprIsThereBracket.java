@@ -25,12 +25,12 @@ public class ExprIsThereBracket extends NonTerminal {
     public Expr getExpr(){
         return this.expr;
     }
+
     public IsThereBracket getIsThereBracket(){
         return this.isThereBracket;
     }
 
     public static ExprIsThereBracket read(ArrayList<Token> tokens) throws NotThisRule{
-        int line = tokens.getFirst().getLine();
 
         ExprIsThereBracket exprIsThereBracket = new ExprIsThereBracket();
 
@@ -57,14 +57,18 @@ public class ExprIsThereBracket extends NonTerminal {
     }
     public String toString(int indentation) {
         StringBuilder res = new StringBuilder();
-        if (isThereBracket != null) {
-            res.append(this.expr.toString(indentation));
+        if (isThereBracket.getExpr1() != null) {
+            res.append("\t".repeat(indentation)).append("=\n");
+            res.append("\t".repeat(indentation+1)).append("indexation []\n");
+            res.append(this.expr.toString(indentation+2));
+            res.append(isThereBracket.getExpr1().toString(indentation+2));
+            res.append(this.isThereBracket.getExpr2().toString(indentation+1));
         }
         else {
             res.append("\t".repeat(indentation));
-            res.append("exprIsThereBracket\n");
+            res.append("=\n");
             res.append(this.expr.toString(indentation+1));
-            res.append(this.isThereBracket.toString(indentation+1));
+            res.append(this.isThereBracket.getExpr2().toString(indentation+1));
         }
         return  res.toString();
     }

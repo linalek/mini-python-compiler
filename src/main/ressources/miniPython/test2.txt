@@ -1,8 +1,8 @@
 def myFunc(a, b):
 
     # Déclaration et initialisation d'une liste
-    c = [-a, b, 1 * 2 + 3 % 4, d]
-
+    c = [-a, [b,e], 1 * 2 + 3 % 4, d]
+    c[1][0] = 4
 
     # If / else avec un 'or' logique et un 'not'
     if c[0] > 10 or not a == b:

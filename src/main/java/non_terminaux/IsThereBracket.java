@@ -40,64 +40,90 @@ public class IsThereBracket extends NonTerminal implements CanBeEmpty{
         int line = tokens.getFirst().getLine();
 
         IsThereBracket isThereBracket = new IsThereBracket();
+        if (!tokens.isEmpty() && !(tokens.getFirst().getCode()==50)){
+            //on vérifie le [ en testant si on a le mot vide ou non
+            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 46) {
+                tokens.removeFirst();
+            } else {
+                return isThereBracket; //on est au mot vide
+            }
 
-        //on vérifie le [ en testant si on a le mot vide ou non
-        if (!tokens.isEmpty() && tokens.getFirst().getCode() == 46) {
-            tokens.removeFirst();
-        } else {
-            return isThereBracket; //on est au mot vide
-        }
-
-        //on continue, on sait que on est dans cette règle car on a lu le [
-        try {
-            //on lit un expr
-            if (!tokens.isEmpty()) {
-                try {
-                    isThereBracket.setExpr1(Expr.read(tokens));
-                } catch (NotThisRule e) {
+            //on continue, on sait que on est dans cette règle car on a lu le [
+            try {
+                //on lit un expr
+                if (!tokens.isEmpty()) {
+                    try {
+                        isThereBracket.setExpr1(Expr.read(tokens));
+                    } catch (NotThisRule e) {
+                        throw new ErrorException("Expression incorrecte après le [" , line);
+                    }
+                } else {
                     throw new ErrorException("Expression incorrecte après le [" , line);
                 }
-            } else {
-                throw new ErrorException("Expression incorrecte après le [" , line);
-            }
 
-            //on vérifie le ]
-            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
-                tokens.removeFirst();
-            } else {
-                throw new ErrorException("] manquant ou mal placé", line);
-            }
-            //on vérifie le =
-            if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
-                tokens.removeFirst();
-            } else {
-                throw new ErrorException("Instruction incorrecte, = manquant ou mal placé", line);
-            }
+                //on vérifie le ]
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 47) {
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("] manquant ou mal placé", line);
+                }
+                //on vérifie le =
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("Instruction incorrecte, = manquant ou mal placé", line);
+                }
 
-            //on lit un expr
-            if (!tokens.isEmpty()) {
-                try {
-                    isThereBracket.setExpr2(Expr.read(tokens));
-                } catch (NotThisRule e) {
+                //on lit un expr
+                if (!tokens.isEmpty()) {
+                    try {
+                        isThereBracket.setExpr2(Expr.read(tokens));
+                    } catch (NotThisRule e) {
+                        throw new ErrorException("Expression incorrecte après le =", line);
+                    }
+                } else {
                     throw new ErrorException("Expression incorrecte après le =", line);
                 }
-            } else {
-                throw new ErrorException("Expression incorrecte après le =", line);
+            } catch (ErrorException error){
+                addError(error);
+                cutTokensToLine(tokens, line);
             }
-        } catch (ErrorException error){
-            addError(error);
-            cutTokensToLine(tokens, line);
+        } else {
+            try{
+                //on vérifie le =
+                if (!tokens.isEmpty() && tokens.getFirst().getCode() == 50) {
+                    tokens.removeFirst();
+                } else {
+                    throw new ErrorException("Instruction incorrecte, = manquant ou mal placé", line);
+                }
+
+                //on lit un expr
+                if (!tokens.isEmpty()) {
+                    try {
+                        isThereBracket.setExpr2(Expr.read(tokens));
+                    } catch (NotThisRule e) {
+                        throw new ErrorException("Expression incorrecte après le =", line);
+                    }
+                } else {
+                    throw new ErrorException("Expression incorrecte après le =", line);
+                }
+            } catch (ErrorException error){
+                addError(error);
+                cutTokensToLine(tokens, line);
+            }
         }
+
 
         return isThereBracket;
     }
 
     public String toString(int indentation) {
-        if (!isItEmpty()){
+        if (expr1 != null){
             StringBuilder res = new StringBuilder();
             res.append("\t".repeat(indentation));
             res.append("=\n");
-            res.append("[]\n");
+            res.append("\t".repeat(indentation+1));
+            res.append("indexation\n");
             res.append(expr1.toString(indentation+2));
             res.append(expr2.toString(indentation+1));
             return res.toString();

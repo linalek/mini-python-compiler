@@ -13,7 +13,7 @@ Below is a screenshot of our **Mini Python Compiler** interface. On the left sid
 3. [Installation](#installation)  
 4. [Usage](#usage)  
 5. [Examples](#examples)  
-6. [Operation](#operation)  
+6. [Project Management](#project-management)  
 7. [Acknowledgements](#acknowledgements)  
 
 ---
@@ -108,7 +108,7 @@ Within the HTML interface, you’ll find various test scripts (Arbres, exemples 
 - **Arbre 1:** Demonstrates the base of the langage with list initialization, arithmetic, and if/else, loop...
 - **Arbre 2:** Showcases a simpler exemple.
 - **Erreurs Syntaxiques 3 and 4:** Additional usage scenarios with multiple syntax errors.
-- **Erreurs Lexicales:** Showcases mot of the lexical errors.
+- **Erreurs Lexicales:** Showcases most of the lexical errors.
 
 You can quickly modify the code snippet on the left pane and observe the updated AST or errors on the right.
 

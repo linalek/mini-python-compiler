@@ -13,6 +13,7 @@ x = 10 * 5 // (4  + -1)
 
 # Tableau 
 arr = [1, 2, 3]
+arr[2] = 4
 
 # Boucle simple avec condition
 for i in arr:
