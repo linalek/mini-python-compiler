@@ -62,8 +62,8 @@ However, **Graphviz** must be installed on your system for generating the graphi
 
 Clone the repository:
 ```
-git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/compil/pcl-grp28.git
-cd pcl-grp28
+git clone [URL of project]
+cd mini-python-compiler
 ```
 Ensure that the prerequisites are met, particularly that Java and Graphviz are properly installed.  
 
